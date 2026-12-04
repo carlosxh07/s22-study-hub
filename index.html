@@ -6267,13 +6267,92 @@ Interpretation: we can be 95% confident that the mean number of chips in all 18-
 
 (b) **Yes** — the whole interval lies above 1,000, so 1,000 is not a plausible value for the mean; the average bag contains (well) more than 1,000 chips.`,
 warn:R`The tutorial slide writes the upper bound of the interval with $z_{\alpha/2}$ — both bounds use the same $t_{\alpha/2} = 2.02$.`}
+]},
+{n:9, topic:'st-8', title:'Repetition: mixed exam-style exercises', src:'self',
+intro:R`Sheet 9 (uploaded 03.12.2026) is a revision sheet: four mixed exercises across chapters 2–8 (contingency table + conditional probability, five-number summary + grouping, sample statistics + z-interval + normal areas, binomial). No official solution slides yet → all solutions self-written and double-checked; compare with Tut9 S once it is on Canvas. Exercise 3 is on the prof's exam-prep list.`,
+tasks:[
+{id:'1', q:R`(Review 1) 50 students by gender and eye colour. Known: Male–Blue 2, Male–Green 6, Female–Blue 10, Female–Brown 16, column total Green 10. (a) Fill in the missing entries. (b) Find i. $P(\text{Female})$ ii. $P(\text{Blue})$ iii. $P(\text{Blue \& Female})$ iv. $P(\text{Blue or Female})$ v. $P(\text{Female}|\text{Blue})$ vi. $P(\text{Blue}|\text{Female})$. (c) Are Blue and Female independent?`,
+sol:R`(a) Fill the table from what is already known:
+- Female–Green = 10 − 6 = **4** (Green column total)
+- Female total = 10 + 4 + 16 = **30**, so Male total = 50 − 30 = **20**
+- Male–Brown = 20 − 2 − 6 = **12**
+- Blue total = 2 + 10 = **12**, Brown total = 12 + 16 = **28**
+
+[[t:Completed table
+ |Blue|Green|Brown|Σ
+Male|2|6|12|20
+Female|10|4|16|30
+Σ|12|10|28|50]]
+
+(b) Without "|" the denominator is always the grand total 50. With "|" the denominator is the total of the given condition.
+- i. $P(F) = 30/50 = 0.6$
+- ii. $P(B) = 12/50 = 0.24$
+- iii. $P(B \,\&\, F) = 10/50 = 0.2$
+- iv. general addition rule: $P(B \text{ or } F) = 0.24 + 0.6 − 0.2 = 0.64$ (check: 12 + 30 − 10 = 32 students, 32/50)
+- v. $P(F|B) = 10/12 ≈ 0.8333$ (only the 12 blue-eyed students count)
+- vi. $P(B|F) = 10/30 ≈ 0.3333$ (only the 30 female students count)
+
+(c) **Not independent.** $P(B|F) = 0.333 \ne P(B) = 0.24$. Equivalent check: $P(B)\cdot P(F) = 0.24 \cdot 0.6 = 0.144 \ne P(B \,\&\, F) = 0.2$. Knowing that a student is female changes the probability of blue eyes.`},
+{id:'2', q:R`(Review 2) Shoe sizes of 8 people: 40, 42, 41, 40, 45, 45, 48, 39. (a) Order the observations. (b) Five-number summary. (c) Box plot. (d) Complete the grouping table: 38–40 with rel. freq. 0.375; 41–43 with abs. freq. 2; a third class; a fourth class with abs. freq. 1 and rel. freq. 0.125. (e) Name of the grouping method?`,
+sol:R`(a) 39, 40, 40, 41, 42, 45, 45, 48
+
+(b) n = 8 is even.
+- Min = **39**, Max = **48**
+- Median = mean of the 4th and 5th values = (41 + 42)/2 = **41.5**
+- Q1 = median of the lower half (39, 40, 40, 41) = **40**
+- Q3 = median of the upper half (42, 45, 45, 48) = **45**
+- Five-number summary: 39, 40, 41.5, 45, 48
+
+(c) Box from Q1 = 40 to Q3 = 45, line at 41.5. IQR = 5, so the fences are 40 − 7.5 = 32.5 and 45 + 7.5 = 52.5. There are no outliers, so the whiskers run to 39 and 48.
+
+(d) All classes have width 3 (38–40, 41–43, …), so the next ones are 44–46 and 47–49.
+[[t:Grouping
+Class|Abs. freq.|Rel. freq.
+38–40|3|0.375
+41–43|2|0.25
+44–46|2|0.25
+47–49|1|0.125]]
+Check: 0.375 · 8 = 3, the counts add up to 8 and the rel. frequencies add up to 1.
+
+(e) **Limit grouping**: each class is given by its lowest and highest possible value. Use it for discrete data with many values, like shoe sizes.`},
+{id:'3', q:R`IQ is normal with unknown $\mu$ and $\sigma = 15$. Sample of 5 students: 80, 120, 105, 110, 95. (a) Range? (b) Median? (c) Point estimate $\bar x$ for $\mu$. (d) 90% confidence interval for $\mu$ (σ known). (e) Now $\mu = 100$: i. $P(X > 130)$ ii. $P(90 < X < 100)$.`,
+sol:R`(a) Range = max − min = 120 − 80 = **40**
+
+(b) Ordered: 80, 95, 105, 110, 120. n = 5 is odd, so the median is the 3rd value = **105**.
+
+(c) $\bar x = 510/5 = $ **102**
+
+(d) σ is known and the population is normal, so use the z-interval. It works for any n, even n = 5.
+- 90% → $\alpha = 0.10$, $z_{\alpha/2} = z_{0.05} = 1.645$
+- $\sigma/\sqrt n = 15/\sqrt5 ≈ 6.708$
+- $E = 1.645 \cdot 6.708 ≈ 11.03$
+- CI = 102 ± 11.03 = **[90.97, 113.03]**
+- Interpretation: we can be 90% confident that the mean IQ μ lies between 90.97 and 113.03.
+
+(e) Now one person, not a sample mean. So use σ = 15 directly, not σ/√n.
+- i. $z = (130 − 100)/15 = 2.00$ → $P(X > 130) = 1 − 0.9772 = $ **0.0228**
+- ii. $z_1 = (90 − 100)/15 = −0.67$, $z_2 = 0$ → $P = 0.5000 − 0.2514 = $ **0.2486**
+- Calculator (MENU 4 → Kumul. Normal-V): lower 90, upper 100, σ 15, μ 100 → 0.2475 (exact z, not rounded)`,
+warn:R`(e ii) The table answer with z rounded to −0.67 is 0.2486. The calculator gives 0.2475 because it does not round z. Both are fine; in the exam say which one you used.`},
+{id:'4', q:R`5% of all emails are spam, independent arrivals. X = number of spam emails. (a) 10 emails: P(exactly 3 spam)? (b) 15 emails: P(at most 1 spam)? (c) 150 emails next month: expected number of spam emails? Is that what you actually expect to happen?`,
+sol:R`X is binomial: fixed n, two outcomes (spam / not spam), p = 0.05 is constant, and the emails are independent.
+
+(a) n = 10, p = 0.05:
+$P(X=3) = \binom{10}{3} 0.05^3 \cdot 0.95^7 = 120 \cdot 0.000125 \cdot 0.6983 ≈ $ **0.0105**
+
+(b) n = 15. "At most 1" means X = 0 or X = 1:
+- $P(X=0) = 0.95^{15} ≈ 0.4633$
+- $P(X=1) = 15 \cdot 0.05 \cdot 0.95^{14} ≈ 0.3658$
+- $P(X \le 1) ≈ $ **0.8290** (calculator: Kumul. Binomial-V, x = 1, N = 15, p = 0.05)
+
+(c) $E(X) = np = 150 \cdot 0.05 = $ **7.5**
+**No.** You cannot get 7.5 spam emails, because X is a whole number. 7.5 is the long-run average over many months. In one month the number varies around it ($\sigma = \sqrt{np(1−p)} = \sqrt{7.125} ≈ 2.67$). So 5 to 10 spam emails would be quite normal.`}
 ]}
 
 ];
 
 // Prof's exam-prep selection (handwritten list, 04.12.2026): these tutorial tasks are needed for the exam.
 // TUT 5 ② was marked "Theoretical review in class" → review question 2 (binomial), not exercise 5.80.
-// TUT 9 ③ is on the list too, but sheet 9 is not in the hub yet (add {n:9,…} to ST_TUTS, then it shows up here automatically).
 const ST_TUT_PROF = [[4,'1'],[4,'2'],[4,'3'],[4,'4'],[4,'5'],[4,'7'],[5,'r2'],[6,'3'],[8,'1'],[8,'4'],[9,'3']];
 
 /* ============================================================ FINANCIAL STATEMENT ANALYSIS DATA (Langenhövel, slides WS 26/27) ============================================================ */
@@ -19854,7 +19933,7 @@ navTo('home');
 /* ============================================================ AUTO-UPDATE ============================================================ */
 // Every open (and every return to the tab) asks the server for the newest index.html, bypassing all caches.
 // If a newer build is online, the page reloads itself; progress, highlights and plan ticks live in localStorage and stay.
-const HUB_BUILD = '20261204141027';
+const HUB_BUILD = '20261204141545';
 let hubHiddenAt = 0;
 async function hubCheckUpdate(silent){
   try{
