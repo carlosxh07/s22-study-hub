@@ -880,22 +880,33 @@ function buildSTTut(){
         <div class="st-tut-body"></div>
       </div>`;
     const chips = div.querySelector('.st-tut-chips'), body = div.querySelector('.st-tut-body');
-    const drawChips = ()=>{ chips.innerHTML = ST_TUTS.map(tu=>{ const p = stTutScore(tu); return `<button class="chip${tu.n===stTutSel?' active':''}" data-n="${tu.n}">TUT ${tu.n}${p!=null?` · ${Math.round(p*100)}%`:''}</button>`; }).join(''); };
+    const profKeys = new Set(ST_TUT_PROF.map(([n,id])=>n+'-'+id));
+    const drawChips = ()=>{ const pv = ST_TUT_PROF.map(([n,id])=>stTutState()[n+'-'+id]).filter(x=>x!=null); chips.innerHTML = `<button class="chip st-prof-chip${stTutSel==='prof'?' active':''}" data-n="prof">★ Prof-Auswahl (Klausur)${pv.length?` · ${Math.round(pv.reduce((a,b)=>a+b,0)/pv.length*100)}%`:''}</button>` + ST_TUTS.map(tu=>{ const p = stTutScore(tu); return `<button class="chip${tu.n===stTutSel?' active':''}" data-n="${tu.n}">TUT ${tu.n}${p!=null?` · ${Math.round(p*100)}%`:''}</button>`; }).join(''); };
     const rateRow = key=>{ const v = stTutState()[key]; return `<div class="bk-rate"><span>How did you do?</span>${[[1,'Got it'],[.5,'Partly'],[0,'Not yet']].map(([val,l])=>`<button class="chip${v===val?' active':''}" data-rate="${val}">${l}</button>`).join('')}</div>`; };
     const show = n=>{
-      stTutSel = n || stTutSel || ls('st-tut-sel', 1); lsSet('st-tut-sel', stTutSel);
-      const tu = ST_TUTS.find(x=>x.n===stTutSel) || ST_TUTS[0];
-      const t = ST_TOPICS.find(x=>x.id===tu.topic);
+      stTutSel = n || stTutSel || ls('st-tut-sel', 'prof'); lsSet('st-tut-sel', stTutSel);
       const answers = ls('st-tut-ans', {});
-      drawChips();
-      body.innerHTML = `<div class="bk-tut-head"><h3>TUT ${tu.n} · ${esc(tu.title)}</h3><div class="chip-row"><span class="st-src ${tu.src==='official'?'off':''}">${tu.src==='official'?'✓ Checked against the official tutorial solutions':'Self-written solutions (official slides leave the answers blank)'}</span><button class="chip" onclick="navTo('${t.id}')">Chapter ${t.ch} · ${esc(t.title)}</button></div></div>
-        <div class="bk-tut-intro glass">${stRich(tu.intro)}</div>
-        ${tu.tasks.map(k=>{ const key = tu.n+'-'+k.id; return `<div class="drill-card glass bk-tut-task" data-key="${key}">
+      const taskCard = (tu, k, label)=>{ const key = tu.n+'-'+k.id; return `<div class="drill-card glass bk-tut-task" data-key="${key}">
+          ${label||profKeys.has(key)?`<div class="chip-row" style="margin-bottom:.4rem">${label?`<button class="chip" onclick="stTutOpen(${tu.n})">${label}</button>`:''}${profKeys.has(key)?'<span class="st-src off">★ Prof: klausurrelevant</span>':''}</div>`:''}
           <div class="bk-tut-q">${tutQ(stRich(k.q))}</div>
           <textarea class="bk-tut-ans" rows="3" placeholder="Your answer (saved on this device)">${esc(answers[key]||'')}</textarea>
           <div class="ans-actions"><button class="btn" data-a="sol">Show solution</button></div>
           <div class="bk-tut-sol" hidden>${stRich(k.sol)}${k.warn?`<div class="bk-warn"><b>Note:</b> ${mathText(k.warn)}</div>`:''}${rateRow(key)}</div>
-        </div>`; }).join('')}`;
+        </div>`; };
+      if(stTutSel==='prof'){
+        drawChips();
+        const missing = [...new Set(ST_TUT_PROF.filter(([n,id])=>!(ST_TUTS.find(x=>x.n===n)||{tasks:[]}).tasks.some(k=>k.id===id)).map(([n,id])=>`TUT ${n} Ex. ${id}`))];
+        body.innerHTML = `<div class="bk-tut-head"><h3>★ Prof-Auswahl für die Klausur</h3></div>
+        <div class="bk-tut-intro glass"><p>Laut Prof. Hosseinkouchack braucht ihr diese Tutorial-Aufgaben für die Klausurvorbereitung: <b>TUT 4</b> Ex. 1–5 und 7 · <b>TUT 5</b> Review 2 (Binomialverteilung) · <b>TUT 6</b> Ex. 3 · <b>TUT 8</b> Ex. 1 und 4 · <b>TUT 9</b> Ex. 3.</p>${missing.length?`<div class="bk-warn"><b>Fehlt noch:</b> ${missing.join(', ')}. Das Blatt ist noch nicht im Hub.</div>`:''}</div>
+        ${ST_TUT_PROF.map(([n,id])=>{ const tu = ST_TUTS.find(x=>x.n===n); const k = tu && tu.tasks.find(x=>x.id===id); return k ? taskCard(tu, k, `TUT ${n} · ${/^r/.test(id)?'Review '+id.slice(1):'Ex. '+id}`) : ''; }).join('')}`;
+        return;
+      }
+      const tu = ST_TUTS.find(x=>x.n===stTutSel) || ST_TUTS[0];
+      const t = ST_TOPICS.find(x=>x.id===tu.topic);
+      drawChips();
+      body.innerHTML = `<div class="bk-tut-head"><h3>TUT ${tu.n} · ${esc(tu.title)}</h3><div class="chip-row"><span class="st-src ${tu.src==='official'?'off':''}">${tu.src==='official'?'✓ Checked against the official tutorial solutions':'Self-written solutions (official slides leave the answers blank)'}</span><button class="chip" onclick="navTo('${t.id}')">Chapter ${t.ch} · ${esc(t.title)}</button></div></div>
+        <div class="bk-tut-intro glass">${stRich(tu.intro)}</div>
+        ${tu.tasks.map(k=>taskCard(tu, k)).join('')}`;
     };
     body.addEventListener('input', ev=>{ const ta = ev.target.closest('.bk-tut-ans'); if(!ta) return; const a = ls('st-tut-ans', {}); a[ta.closest('.bk-tut-task').dataset.key] = ta.value; lsSet('st-tut-ans', a); });
     body.addEventListener('click', ev=>{
@@ -904,7 +915,7 @@ function buildSTTut(){
       if(b.dataset.a==='sol'){ const sol = task.querySelector('.bk-tut-sol'); sol.hidden = !sol.hidden; b.textContent = sol.hidden ? 'Show solution' : 'Hide solution'; }
       if(b.dataset.rate!=null){ const st = stTutState(); st[task.dataset.key] = +b.dataset.rate; lsSet('st-tut-state', st); task.querySelectorAll('[data-rate]').forEach(c=>c.classList.toggle('active', c===b)); drawChips(); }
     });
-    chips.addEventListener('click', ev=>{ const c = ev.target.closest('.chip'); if(!c) return; show(+c.dataset.n); window.scrollTo({top:0, behavior:'smooth'}); });
+    chips.addEventListener('click', ev=>{ const c = ev.target.closest('.chip'); if(!c) return; show(c.dataset.n==='prof' ? 'prof' : +c.dataset.n); window.scrollTo({top:0, behavior:'smooth'}); });
     div.__show = show;
     show(stTutSel);
   });

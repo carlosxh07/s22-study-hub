@@ -733,3 +733,8 @@ warn:R`The tutorial slide writes the upper bound of the interval with $z_{\alpha
 ]}
 
 ];
+
+// Prof's exam-prep selection (handwritten list, 04.12.2026): these tutorial tasks are needed for the exam.
+// TUT 5 ② was marked "Theoretical review in class" → review question 2 (binomial), not exercise 5.80.
+// TUT 9 ③ is on the list too, but sheet 9 is not in the hub yet (add {n:9,…} to ST_TUTS, then it shows up here automatically).
+const ST_TUT_PROF = [[4,'1'],[4,'2'],[4,'3'],[4,'4'],[4,'5'],[4,'7'],[5,'r2'],[6,'3'],[8,'1'],[8,'4'],[9,'3']];
