@@ -8,6 +8,12 @@ const BK_MOCK_FORMAT = R`**Exam format (from the mock, 21.11.)**
 - Defaults :: VAT ignored unless stated, financial year = calendar year, **gross principle** (sales revenue and cost of goods sold are never netted)
 - Structure :: 7 number cases × 15 P (Task 1 = 30 P) + 2 theory tasks × 7.5 P (banking system, legal forms & merchant status)
 
+**Update from Cloer's online tutorial (28.11.):**
+- Real exam :: **multiple choice, 90 minutes**. The mock is built for 130+ minutes, so it is harder and broader than the real exam
+- Level :: "That is the level of difficulty. And that is the contents." Understand the mock and its key and you pass
+- Still learn it :: multiple choice does not mean easy
+- Coming :: a **revised solution key** on Canvas and a **Q&A session** about one week before the exam
+
 **Points per topic:** classification + entries 30 · VAT with discount 15 · merchandise accounts 15 · provisions 15 · deferrals/accruals 15 · production GKV/UKV 15 · depreciation + disposal 15 · banking 7.5 · legal form 7.5.`;
 
 const BK_MOCK = [
@@ -170,7 +176,9 @@ Net sales|205,000 − 10,000 = 195,000
 Cost of goods sold|105,000
 Gross profit|195,000 − 105,000 = 90,000]]
 
-**Watch out:** Cloer's numbers only add up if the 42,500 was counted **before** the returned goods came back. The real closing stock is then 42,500 + 6,500 = 49,000, and the inventory account confirms it: 154,000 + 6,500 − 111,500 = 49,000. If the 42,500 already includes the returned goods, they would be counted twice: then COGS = 111,500 and gross profit = 83,500, and you skip the 6,500 entry. **In the exam write one sentence stating your assumption.**`}
+**Watch out:** Cloer's numbers only add up if the 42,500 was counted **before** the returned goods came back. The real closing stock is then 42,500 + 6,500 = 49,000, and the inventory account confirms it: 154,000 + 6,500 − 111,500 = 49,000. If the 42,500 already includes the returned goods, they would be counted twice: then COGS = 111,500 and gross profit = 83,500, and you skip the 6,500 entry. **In the exam write one sentence stating your assumption.**
+
+**Online tutorial 28.11.:** on the board Cloer kept **COGS 111,500** and **profit 83,500** (195,000 − 111,500). He said the customer returns reduce sales **and** change the cost of goods sold (book value 6,500), and called the task "a little bit tricky". Whether the 6,500 is already inside the 42,500 stays open until the revised key. If it is not, the 105,000 / 90,000 above is right.`}
 ]},
 
 {n:4, pts:15, topic:'bk-13', title:'Provisions and subsequent utilisation',
@@ -225,7 +233,9 @@ Type|Rule|Items here|Balance sheet account
 Transitory|Money first, expense/revenue later|Insurance, maintenance|Prepaid expenses (asset) / Deferred income (liability)
 Anticipatory|Expense/revenue first, money later|Electricity|Accrued liability (other liability), not a deferral account]]
 
-**Memory rule:** money already moved → deferral account. Money still to come → liability or receivable. Reversing the full amount on 1 January is Cloer's simplified method. Strictly, of the 26,000 only 24,000 belongs to 20X2 and 2,000 to 20X3.`}
+**Memory rule:** money already moved → deferral account. Money still to come → liability or receivable. Reversing the full amount on 1 January is Cloer's simplified method. Strictly, of the 26,000 only 24,000 belongs to 20X2 and 2,000 to 20X3.
+
+**Online tutorial 28.11.:** the board showed **12,000** for the deferral. Cloer himself said only 12,000 belongs to this year and "the remainder is in the subsequent one", so the deferral is the remaining **36,000**, as above.`}
 ]},
 
 {n:6, pts:15, topic:'bk-10', title:'Production, inventory and both P&L methods',

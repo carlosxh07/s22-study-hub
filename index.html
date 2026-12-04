@@ -8466,7 +8466,7 @@ const CB_SESSIONS = [
   {n:8, date:'Wed 11 Nov', title:'LS 5 · Consumer Learning', reading:'cb-r5'},
   {n:9, date:'Tue 17 Nov', title:'Guest talk: "The Case of Gaming: Using Customer Data to Define Strategy" — Hendrik Walter, Andreas Teller, Matthias Mück, OC&C (Schloss Forum)'},
   {n:10, date:'Wed 18 Nov', title:'LS 6 · Affect, Attitudes & Motivation', reading:'cb-r6'},
-  {n:'11+12', date:'Mon 23 Nov', title:'Guest talk: "The Impact of Technology & AI on Consumer Behavior" — Dr. Philip Bradonjic, Oracle (Schloss Forum)'},
+  {n:'11+12', date:'Mon 23 Nov', title:'Guest talk: "The Impact of Technology & AI on Consumer Behavior" — Dr. Philip Bradonjic, Oracle (Schloss Forum)', topic:'cb-g3'},
   {n:13, date:'Wed 2 Dec', title:'LS 7 · Intersection of Technology & Consumer Choice', reading:'cb-r7'},
   {n:14, date:'Tue 8 Dec', title:'LS 8 · Exam prep & Q&A session'},
   {n:15, date:'Wed 16 Dec', title:'WRITTEN EXAM'}
@@ -8494,7 +8494,8 @@ const CB_AREAS = [
   {id:'senses', lec:'cb-3', label:'Sight, smell, touch, sound'},
   {id:'multi', lec:'cb-3', label:'Multi-sensory, Lambda hypothesis & thresholds'},
   {id:'fop', lec:'cb-3', label:'Front-of-pack claims & labels'},
-  {id:'dig', lec:'cb-4', label:'Analytics types, data & digital analytics'}
+  {id:'dig', lec:'cb-4', label:'Analytics types, data & digital analytics'},
+  {id:'aig', lec:'cb-g3', label:'Guest talk: AI & consumers (Oracle)'}
 ];
 
 const CB_TOPICS = [
@@ -9316,12 +9317,81 @@ quiz:[
 {q:R`In which order do the mechanisms work according to the study?`, opts:[R`Credibility → transparency → intention to follow`,R`Transparency → credibility → intention to follow`,R`Intention to follow → transparency → credibility`,R`Product type → intention → transparency`], correct:1, exp:R`Perceived transparency of the source leads to higher credibility, which in turn increases the intention to follow the recommendation.`, area:'ai'},
 {q:R`When does the preference shift from AI to a human recommender?`, opts:[R`For search products, when the human has a large social media following`,R`For experience products, when the human recommender is highly experienced`,R`For any product, as soon as the AI makes a single visible mistake`,R`For cheap products, because consumers do not trust AI for small purchases`], correct:1, exp:R`For experience products, consumers follow a well-qualified human expert over AI, attributing more transparency and credibility to lived experience.`, area:'ai'},
 {q:R`How does the article define credibility?`, opts:[R`The ability to give complete and reliable information`,R`Relevant expertise plus trust to be objective`,R`The number of positive reviews a source has received online`,R`The speed at which a source answers a question`], correct:1, exp:R`Credibility = perceived relevant expertise and trust to offer an objective opinion. Complete and reliable information is transparency.`, area:'ai'}
+]},
+{id:'cb-g3', kind:'guest', ch:'G3', title:'Guest Talk Oracle: AI & Consumer Behaviour', date:'Mon 23 Nov',
+source:'Recording of the guest talk by Dr. Philip Bradonjic (Oracle), Schloss Forum, 23 Nov 2026 · slides promised but not shared yet',
+examWeight:'Guest talks can be asked in the exam. Core ideas: AI is ~70 years old and was propelled by the internet and data; classical AI vs generative AI vs AI agents; application types; data centres as infrastructure; concrete effects of AI on consumer behaviour (recommendations, voice assistants, banking apps, targeting, retail); data protection; AI and jobs.',
+summary:R`**Source:** recording of the guest talk (slides not shared yet). The speaker works at Oracle and did his PhD together with Prof. Krause.
+
+**What is AI?** The audience said: tool, productivity booster, lifesaver, coworker. The speaker's framing (after Oracle founder Larry Ellison): AI is a technology that helps us solve problems we cannot solve today, e.g. detecting illnesses earlier than doctors. Risk side (Elon Musk's view): AI agents can impersonate people, hack bank accounts or overload old systems with generated data.
+
+**AI is not new.**
+- 1950s :: first ideas of artificial intelligence, after the Second World War
+- 1990s :: the internet makes everything digital and creates huge amounts of data, the key propeller of AI
+- Today :: ChatGPT made it visible, but the field is 70 years old. Some start-ups label simple algorithms "AI" to attract investors and customers
+- Pace :: industrial revolutions used to come about every 100 years; now they arrive much faster
+
+**Three core concepts:**
+- Classical AI :: recognises patterns and predicts with probabilities, e.g. a torn ligament or cancer on an MRI "with 80% confidence". It identifies a dog
+- Generative AI :: creates new content (text, images, summaries). It generates a picture of a dog
+- AI agents :: combine recognition and generation to act, e.g. several agents summarise a meeting, draft an email, approve and send it
+- Caution :: a chatbot gives the most probable answer, which can still be unlikely to be right, so always double-check
+
+**Application types:** vision · document understanding · speech · language · anomaly detection · forecasting.
+- Anomaly detection :: faulty parts in manufacturing
+- Image classification :: scanning number plates for the Austrian toll
+- Simulation :: Oracle Red Bull Racing runs 25% more simulations
+
+**Infrastructure.** AI runs in huge data centres (many in the US) that need energy, land and water for cooling. Cloud firms like Oracle, Amazon and Google become players in energy, real estate and water; Californian farmers reportedly lost water to data centres. New sites meet "not in my backyard" resistance, as with wind farms in Germany; ideas include data centres on the ocean floor (Microsoft) or in space.
+
+**Impact on consumer behaviour (exam focus):**
+- Everyday AI :: voice assistants ordering a ride, Amazon book suggestions, N26 analysing your spending, fraud checks on transfers, targeted ads after browsing, the car's navigation system
+- In-store AI :: could read browsing patterns and prompt staff to approach likely buyers
+- Retail shift :: online shopping hollows out physical stores and shopping centres; demand moves to IT, logistics and warehouses
+- Prediction :: retailers combine location, timing and basket data to predict needs, e.g. suggest a refill of a household's usual basket
+- Data protection :: German rules limit automation (e.g. recording meetings) more than in the US, which is both a hindrance and a safeguard
+- Human edge :: reading the room and body language remain human strengths, though emotion analysis is advancing
+
+**Business adoption.** Cited: over 90% of large companies see a positive ROI on data and AI; 60% of enterprises planned to operationalise AI by end of 2026. Making 20-year-old systems "AI ready" is like modernising an old house, so younger firms have an architecture advantage.
+
+**Jobs and careers (Q&A).** AI frees time (meeting prep, research, emails, code) but raises expectations: the speaker handled one large customer two years ago and four now. Clear thinking matters more, because the quality of the question drives the quality of the output. Entry-level legal and coding jobs shrink, but AI-written code often fails and needs human judgment; McKinsey still raises entry-level pay, firms still hire SDRs, hands-on jobs like physiotherapy seem safer.
+=> Humans with AI will replace humans without AI → curiosity and adaptability decide who thrives
+
+**Link to the course:** Reading LS 7 (AI vs human recommenders: algorithm aversion, search vs experience products) and LS 4 (data, digital analytics, targeting).`,
+cards:[
+{q:R`Classical AI vs generative AI vs AI agents`, a:R`Classical: recognises patterns, predicts with probabilities (identifies a dog). Generative: creates new content (draws a dog). Agents: combine both to act (draft, approve, send an email).`},
+{q:R`How old is AI, and what propelled it?`, a:R`First ideas in the 1950s; the internet (1990s) and the resulting data volumes propelled it.`},
+{q:R`Six application types`, a:R`Vision, document understanding, speech, language, anomaly detection, forecasting.`},
+{q:R`AI in everyday consumer behaviour`, a:R`Recommendations (Amazon), voice assistants, banking apps (N26 spend analysis, fraud checks), targeted ads, predicted refills of the usual basket.`},
+{q:R`Key career message`, a:R`Humans with AI will replace humans without AI; curiosity, adaptability and clear questions matter.`}
+],
+quiz:[
+{q:R`According to the guest talk, when were the first ideas of AI conceptualised?`, opts:[R`In the 1950s`,R`In the 1980s`,R`With the internet in the 1990s`,R`With ChatGPT`], correct:0, exp:R`1950s; the internet later propelled it through data.`},
+{q:R`An MRI tool flags a torn ligament "with 80% confidence". Which type of AI is this?`, opts:[R`Classical AI (pattern recognition and prediction)`,R`Generative AI`,R`An AI agent`,R`Not AI, just a database`], correct:0, exp:R`Classical AI recognises patterns and gives probabilities; GenAI would create new content.`},
+{q:R`Several AI systems summarise a meeting, draft an email, approve it and send it. What is this?`, opts:[R`AI agents`,R`Classical AI`,R`Anomaly detection`,R`Forecasting`], correct:0, exp:R`Agents combine recognition and generation to take actions.`},
+{q:R`Why should you double-check chatbot answers, according to the speaker?`, opts:[R`It returns the most probable answer, which can still be unlikely to be correct`,R`It always invents sources`,R`It is not allowed to use the internet`,R`It only works in English`], correct:0, exp:R`Most probable ≠ right.`},
+{q:R`Which shift in retail did the speaker describe?`, opts:[R`Online shopping hollows out physical stores; demand moves to IT, logistics and warehouses`,R`Physical stores grow because of AI`,R`Warehouses become less important`,R`Data protection stops online shopping in Germany`], correct:0, exp:R`Shopping centres empty out; logistics and IT gain.`},
+{q:R`What was the key career message of the talk?`, opts:[R`Humans with AI will replace humans without AI`,R`AI will replace all entry-level jobs`,R`Only programmers will profit from AI`,R`AI lowers expectations at work`], correct:0, exp:R`Curiosity and working with AI decide; expectations actually rise (1 → 4 large customers).`}
 ]}
 ];
 
 // Exam-format trainer: Krause’s MC format — 5 statements, any number (1–5) can be correct, 2.5 points per question.
 // Self-written in the format from the admin slide; s = [statement, true/false, why]
 const CB_MC = [
+{lec:'cb-g3', area:'aig', q:R`Which statements about the guest talk on AI and consumer behaviour (Oracle, 23 Nov) are correct?`, s:[
+ [R`The first ideas of artificial intelligence go back to the 1950s.`, true, R`AI is a 70-year-old discipline; ChatGPT only made it visible.`],
+ [R`Generative AI recognises patterns and predicts outcomes with probabilities, e.g. a diagnosis on an MRI.`, false, R`That is classical AI; generative AI creates new content.`],
+ [R`AI agents combine pattern recognition and content generation in order to take actions.`, true, R`E.g. summarising a meeting, drafting, approving and sending an email.`],
+ [R`A chatbot's answer is the most probable one and therefore always correct.`, false, R`Most probable can still be unlikely to be right; double-check.`],
+ [R`The internet was a key propeller of AI because it created huge amounts of data.`, true, R`Data from the 1990s onwards drove AI.`]
+]},
+{lec:'cb-g3', area:'aig', q:R`Which statements describe effects of AI on consumers and companies as presented in the guest talk?`, s:[
+ [R`Retailers can combine location, timing and basket data to predict a household's needs.`, true, R`E.g. suggesting a refill of the usual basket.`],
+ [R`Online shopping strengthens physical shopping centres.`, false, R`It hollows them out; demand moves to IT, logistics and warehouses.`],
+ [R`German data protection rules limit some forms of automation more than in the US.`, true, R`Seen as both hindrance and safeguard (e.g. recording meetings).`],
+ [R`Older companies have an architecture advantage when becoming "AI ready".`, false, R`Younger firms have the advantage; 20-year-old systems are like an old house to modernise.`],
+ [R`According to the speaker, AI raises expectations at work rather than only saving time.`, true, R`He went from one large customer to four.`]
+]},
 {lec:'cb-1', area:'why', q:R`Which statements about consumer behaviour and why it matters are correct?`, s:[
  [R`Consumer behaviour is the process whereby individuals decide what, when, where, how and from whom to purchase goods or services.`, true, R`The course definition.`],
  [R`According to Stiftung Warentest, about 85% of tested products are rated "good".`, true, R`Fact I of the interchangeability slide.`],
@@ -9566,6 +9636,7 @@ const CB_MC = [
 
 // open-answer part (15 points): self-written practice questions with model answers
 const CB_OPEN = [
+{lec:'cb-g3', q:R`Using examples from the guest talk, explain how AI changes consumer behaviour. Distinguish classical AI, generative AI and AI agents.`, a:R`Classical AI recognises patterns and predicts with probabilities (e.g. Amazon suggesting books from past purchases, fraud checks on bank transfers, an MRI diagnosis "with 80% confidence"). Generative AI creates new content such as texts, images or summaries. AI agents combine both and act, e.g. drafting and sending an email or ordering a ride via a voice assistant. For consumers this means more personalised offers (targeted ads after browsing, predicted refills of the usual basket), more convenience (voice assistants, banking apps like N26) and a shift from physical stores to online shopping. Limits: answers are only the most probable ones and must be checked, and data protection (stricter in Germany than the US) restricts some uses.`},
 {lec:'cb-1', q:R`Explain why brands are increasingly interchangeable and what this means for competition.`, a:R`About 85% of products tested by Stiftung Warentest are rated "good", and 64% of German consumers perceive brands as interchangeable. Products of different brands (e.g. smartphones, coffee) look and perform almost the same. As a result consumers show less interest in product information, lower loyalty and become price-oriented. Competition therefore shifts from product competition to communication competition: brands differentiate through communication, meaning and emotional connection rather than through product features — which is why understanding consumers and creating customer insight is essential.`},
 {lec:'cb-1', q:R`Describe the three types of consumer decision making and place them on the continuum from impulsive to extensive buying decisions.`, a:R`Cognitive decisions are deliberate, rational and sequential; habitual decisions are behavioural, unconscious and automatic; affective decisions are emotional and instantaneous. Where a purchase lies depends on four dimensions: perceived product differences (low → impulsive, high → extensive), frequency of the same buying decision (high → impulsive, low → extensive), time pressure (high → impulsive, low → extensive) and involvement (low → impulsive, high → extensive). Katona orders impulsive, habitualised, limited and extensive decisions by increasing cognitive control; limited and extensive decisions are the cognitive buying decisions.`},
 {lec:'cb-1', q:R`Explain heuristics and two biases with one example each. Why should marketers know them?`, a:R`Heuristics are mental rules of thumb used in habitual decisions because we cannot run the full five-stage process (need → search → evaluation → purchase → post-purchase evaluation) for every choice. Examples: country of origin ("made in Germany" = quality), higher price = higher quality, familiar brand names, covariation (a solid door sound signals a well-built car). They are usually helpful but can cause errors. Biases: loss aversion — losing USD 10 hurts more than finding USD 10 pleases; sunk cost fallacy — staying in a bad movie because tickets were expensive; mere exposure — repeated exposure increases liking. Marketers who know them understand why consumers deviate from "rational" choice and can design offers, prices and communication accordingly.`},
@@ -10771,6 +10842,86 @@ quiz:[
 {q:R`A portfolio holds 10 stocks. How many boxes in its variance box are covariance terms?`, opts:[R`90`,R`10`,R`100`,R`45`], correct:0, exp:R`10 × 10 = 100 boxes, 10 on the diagonal (own risk), 90 covariance boxes. With more stocks the covariances dominate.`},
 {q:R`1 invested in US stocks at the end of 1926 grew to about … by 2025, versus about 25 in Treasury bills.`, opts:[R`160`,R`1,600`,R`16,000`,R`160,000`], correct:2, exp:R`About 16,000 — with much higher year-to-year swings.`}
 ]},
+{id:'dt-c11', ch:11, title:'Decision Theory: Rules under Uncertainty & Risk', date:'Class 11 (1 Dec)', drills:['dec'],
+examWeight:'The decision-theory part of the exam: 30 of 90 points, and a decision-rule task comes with 100% certainty. Build the outcome matrix, cross out dominated actions, then Maximin, Maximax, Hurwicz, Laplace (no probabilities) and expected value / expected utility (with probabilities). This was the last new exam material; the remaining classes are exam strategy.',
+summary:R`**Source:** recording of the 1 Dec lecture (not filmed, no video) plus the new Class 11 slides on Canvas, where slide 5 shows what the exam asks.
+
+**Exam facts from Karapandža**
+- One exam :: finance part 60 points + decision theory 30 points = 90 points
+- Certain to appear :: a decision-theory problem comes "with 100% probability". You will have to do **all** rules: matrix, Maximin, Maximax, Hurwicz, Laplace, expected value, expected utility
+- Numbers :: the exam always gives the full story with all numbers and α. You never have to invent figures
+- Hardest step :: turning the story into the outcome matrix. There is no recipe, so practise it on past exams
+- After this class :: no new theory. The last three classes are about solving the exam fast and correctly
+
+**What "rational" means.** The lecture is *prescriptive*: how you should decide **if** you want to be rational. Formally, rational means (1) you can rank all choices (prefer A to B, B to A, or be indifferent) and (2) the ranking is **transitive**: A over B and B over C means A over C.
+- Intransitive preferences :: a circle like coffee > tea > Coke > coffee turns you into a **money pump**: you would pay a little at every swap and go round forever
+- His example :: a California licence was not accepted in Germany, but California → New York → Germany worked. It feels wrong because transitivity is broken
+- AI aside :: transformer LLMs aggregate texts from people with different preferences, like a voting system. Condorcet showed that voting among transitive individuals can produce cycles, so in his view LLMs can never be fully rational
+
+**Step 1: the outcome matrix**
+- Actions :: what **you** choose, decided now, mutually exclusive (coffee, ice cream, both; doing nothing can be one)
+- States of nature :: what you **cannot** choose (sun or rain), together covering every case
+- Outcome :: the result where an action meets a state. Rows or columns do not matter
+
+Example festival stand (order costs: coffee 500, ice cream 1,900, both 1,400):
+
+- A1 Coffee :: sun 2,500 · rain 2,500
+- A2 Ice cream :: sun 8,100 · rain 100
+- A3 Both :: sun 6,400 · rain 1,600
+
+**Step 2: cross out dominated actions.** An action is dominated if at least one other action is **better or equal in every state**. No rational rule ever picks it, so cross it out and skip all calculations for it. Example: a lemonade action with 2,000 / 2,000 is dominated by coffee (2,500 / 2,500), even though it beats ice cream in rain.
+
+**Step 3a: decision under uncertainty (no probabilities)**
+- Maximin (pessimist) :: take each action's **worst** outcome and pick the best of these. Coffee 2,500 vs 100 vs 1,600 → **A1 coffee**
+- Maximax (optimist) :: take each action's **best** outcome and pick the best. 2,500 vs 8,100 vs 6,400 → **A2 ice cream**
+- Hurwicz :: $H = \alpha\cdot\text{best} + (1-\alpha)\cdot\text{worst}$, α = optimism index (given in the exam). Uses **only the extremes**, middle outcomes are ignored. α = 0.4: coffee 2,500 · ice cream 0.4·8,100 + 0.6·100 = 3,300 · both 0.4·6,400 + 0.6·1,600 = 3,520 → **A3 both**
+- Laplace :: average of **all** outcomes per action (equal probabilities). Coffee 2,500 · ice cream (8,100 + 100)/2 = 4,100 · both 4,000 → **A2 ice cream**
+- All four rules are rational, yet they can pick different actions. It depends on who decides. In practice α can be estimated from past votes, e.g. of board members
+
+**Step 3b: decision under risk (probabilities known)**
+- Expected value :: $EV = \sum p_s x_s$. Sun 0.6, rain 0.4: coffee 2,500 · ice cream 0.6·8,100 + 0.4·100 = 4,900 · both 0.6·6,400 + 0.4·1,600 = 4,480 → **ice cream**
+- Expected utility :: first turn every outcome into utility, **then** weight. $U = \sqrt{x}$: coffee 50 · ice cream 0.6·90 + 0.4·10 = 58 · both 0.6·80 + 0.4·40 = 64 → **both**. The risk-averse decision maker avoids the 100 in rain
+- Laplace ≠ expected value :: Laplace is only used when you know **no** probabilities
+- 5 for sure vs 0/10 :: same EV of 5, but most people (especially with millions) take the sure 5. Descriptively that is risk aversion; prescriptively both choices are rational
+
+**Worked example: 25,000 from your grandparents.** Actions: 100% bonds, 100% stocks, 60/40 and 40/60 (bonds/stocks). States: recession 0.45, stable 0.30, boom 0.25. Bonds +3.5% in every state; stocks −20% / +12% / +35%. Mixes are the weighted returns. *(Values below are our own calculation from the lecture's inputs.)*
+
+- 100% bonds :: recession 25,875 · stable 25,875 · boom 25,875
+- 100% stocks :: recession 20,000 · stable 28,000 · boom 33,750
+- 60/40 :: recession 23,525 · stable 26,725 · boom 29,025
+- 40/60 :: recession 22,350 · stable 27,150 · boom 30,600
+
+- Maximin → bonds (25,875) · Maximax → stocks (33,750)
+- Hurwicz α = 0.4 → bonds 25,875 · stocks 25,500 · 60/40 25,725 · 40/60 25,650 → **bonds**
+- Laplace → stocks 27,250 · 40/60 26,700 · 60/40 26,425 · bonds 25,875 → **stocks**
+- Expected value → bonds 25,875 · 60/40 25,860 · 40/60 25,852.5 · stocks 25,837.5 → **bonds** (very close)
+- Worst outcomes need not all be in the same column. Sometimes probabilities must be read from the text, but that is usually trivial
+
+**Exam routine:** story → matrix → cross out dominated actions → Maximin → Maximax → Hurwicz (α given) → Laplace → EV → EU. Write the chosen action after every rule.`,
+cards:[
+{q:R`Rational (formal definition)`, a:R`You can rank all choices (preference or indifference) and the ranking is transitive: A ≻ B and B ≻ C ⇒ A ≻ C.`},
+{q:R`Money pump`, a:R`With intransitive (circular) preferences you would pay a little at every swap and go round forever.`},
+{q:R`Dominated action`, a:R`Another action is better or equal in every state. Cross it out; no rational rule picks it.`},
+{q:R`Maximin vs Maximax`, a:R`Maximin (pessimist): best of the worst outcomes. Maximax (optimist): best of the best outcomes.`},
+{q:R`Hurwicz`, a:R`$\alpha\cdot\text{best} + (1-\alpha)\cdot\text{worst}$, α = optimism index (given). Only the extremes count.`},
+{q:R`Laplace`, a:R`Average of all outcomes per action = equal probabilities. Only when no probabilities are known.`},
+{q:R`Expected value vs expected utility`, a:R`EV weights the outcomes; EU first turns outcomes into utility (e.g. √x), then weights. Concave U = risk-averse.`},
+{q:R`Uncertainty vs risk`, a:R`Uncertainty: no probabilities → Maximin, Maximax, Hurwicz, Laplace. Risk: probabilities known → EV, EU.`}
+],
+quiz:[
+{q:R`How many points is the decision-theory part of the exam worth?`, opts:[R`30 of 90`,R`60 of 90`,R`25 of 90`,R`15 of 90`], correct:0, exp:R`Finance 60 + decision theory 30 = 90. A decision-theory task comes with certainty.`},
+{q:R`Which condition is part of the formal definition of rationality?`, opts:[R`Transitive preferences`,R`Always choosing the highest expected value`,R`Being risk-neutral`,R`Never being indifferent`], correct:0, exp:R`You can rank all choices, and the ranking is transitive. Indifference is allowed; EV maximisation is one rational rule among several.`},
+{q:R`Coffee 2,500 / 2,500 and lemonade 2,000 / 2,000 (sun / rain). What do you do with lemonade?`, opts:[R`Cross it out: coffee dominates it`,R`Keep it for Maximin`,R`Keep it because it beats ice cream in rain`,R`Use it only for Laplace`], correct:0, exp:R`Dominated = another action is better or equal in every state. One dominating action is enough.`},
+{q:R`Outcomes: coffee 2,500 / 2,500, ice cream 8,100 / 100, both 6,400 / 1,600. Maximin picks …`, opts:[R`coffee`,R`ice cream`,R`both`,R`it is undefined without probabilities`], correct:0, exp:R`Worst outcomes 2,500 / 100 / 1,600 → best of them is coffee.`},
+{q:R`Same matrix, Hurwicz with α = 0.4. Which action wins?`, opts:[R`Both (3,520)`,R`Ice cream (3,300)`,R`Coffee (2,500)`,R`Ice cream (4,100)`], correct:0, exp:R`Ice cream 0.4·8,100 + 0.6·100 = 3,300; both 0.4·6,400 + 0.6·1,600 = 3,520; coffee 2,500.`},
+{q:R`Same matrix, Laplace. Which action wins?`, opts:[R`Ice cream (4,100)`,R`Both (4,000)`,R`Coffee (2,500)`,R`Both (3,520)`], correct:0, exp:R`Averages: 2,500 / 4,100 / 4,000.`},
+{q:R`What does Hurwicz ignore that Laplace uses?`, opts:[R`The middle outcomes`,R`The best outcome`,R`The worst outcome`,R`Nothing — they are identical with two states`], correct:0, exp:R`Hurwicz weights only best and worst; Laplace averages all outcomes. (With two states only, both use the same two numbers but different weights.)`},
+{q:R`Sun 0.6, rain 0.4, U = √x. Expected utility of ice cream (8,100 / 100)?`, opts:[R`58`,R`4,900`,R`50`,R`64`], correct:0, exp:R`0.6·90 + 0.4·10 = 58. "Both" gives 0.6·80 + 0.4·40 = 64 and wins.`},
+{q:R`When do you use the Laplace rule?`, opts:[R`When no probabilities are known`,R`When probabilities are given`,R`Only with three or more states`,R`Only for risk-averse decision makers`], correct:0, exp:R`Laplace = equal weights when you cannot assign probabilities. With probabilities you use EV or EU.`},
+{q:R`Safe 5 vs 0 or 10 at 50% each. Which statement fits the lecture?`, opts:[R`Both choices are rational; most people take the safe 5`,R`Only the gamble is rational because EV is equal`,R`Only the safe 5 is rational`,R`Neither is rational without a utility function`], correct:0, exp:R`Same EV. Prescriptively both are rational; descriptively most people are risk-averse.`},
+{q:R`Who gives you α in a Hurwicz exam task?`, opts:[R`The exam — it is always given`,R`You estimate it from the matrix`,R`It is always 0.5`,R`It equals the probability of the best state`], correct:0, exp:R`In the exam α is given. In practice it is estimated from past decisions.`},
+{q:R`Which is the first step of every decision-theory exam task?`, opts:[R`Build the outcome matrix from the story`,R`Compute expected values`,R`Choose α`,R`Draw a decision tree`], correct:0, exp:R`Story → matrix (actions × states), then cross out dominated actions.`}
+]},
 /* ------------------------------------------------------------ OLDER PRACTICE EXAMS ------------------------------------------------------------ */
 // MockupExam (1).pdf and exam2012 (1).pdf from Canvas (online since July 2026) — older exam layout, worked solutions recomputed; key errors flagged.
 {id:'dt-cx', ch:'X', title:'Older Exams: Mockup & 2012 (worked)', date:'Practice', drills:['pvadd','fwd','bond','proj','rates','port','capm'],
@@ -11847,6 +11998,12 @@ const BK_MOCK_FORMAT = R`**Exam format (from the mock, 21.11.)**
 - Defaults :: VAT ignored unless stated, financial year = calendar year, **gross principle** (sales revenue and cost of goods sold are never netted)
 - Structure :: 7 number cases × 15 P (Task 1 = 30 P) + 2 theory tasks × 7.5 P (banking system, legal forms & merchant status)
 
+**Update from Cloer's online tutorial (28.11.):**
+- Real exam :: **multiple choice, 90 minutes**. The mock is built for 130+ minutes, so it is harder and broader than the real exam
+- Level :: "That is the level of difficulty. And that is the contents." Understand the mock and its key and you pass
+- Still learn it :: multiple choice does not mean easy
+- Coming :: a **revised solution key** on Canvas and a **Q&A session** about one week before the exam
+
 **Points per topic:** classification + entries 30 · VAT with discount 15 · merchandise accounts 15 · provisions 15 · deferrals/accruals 15 · production GKV/UKV 15 · depreciation + disposal 15 · banking 7.5 · legal form 7.5.`;
 
 const BK_MOCK = [
@@ -12009,7 +12166,9 @@ Net sales|205,000 − 10,000 = 195,000
 Cost of goods sold|105,000
 Gross profit|195,000 − 105,000 = 90,000]]
 
-**Watch out:** Cloer's numbers only add up if the 42,500 was counted **before** the returned goods came back. The real closing stock is then 42,500 + 6,500 = 49,000, and the inventory account confirms it: 154,000 + 6,500 − 111,500 = 49,000. If the 42,500 already includes the returned goods, they would be counted twice: then COGS = 111,500 and gross profit = 83,500, and you skip the 6,500 entry. **In the exam write one sentence stating your assumption.**`}
+**Watch out:** Cloer's numbers only add up if the 42,500 was counted **before** the returned goods came back. The real closing stock is then 42,500 + 6,500 = 49,000, and the inventory account confirms it: 154,000 + 6,500 − 111,500 = 49,000. If the 42,500 already includes the returned goods, they would be counted twice: then COGS = 111,500 and gross profit = 83,500, and you skip the 6,500 entry. **In the exam write one sentence stating your assumption.**
+
+**Online tutorial 28.11.:** on the board Cloer kept **COGS 111,500** and **profit 83,500** (195,000 − 111,500). He said the customer returns reduce sales **and** change the cost of goods sold (book value 6,500), and called the task "a little bit tricky". Whether the 6,500 is already inside the 42,500 stays open until the revised key. If it is not, the 105,000 / 90,000 above is right.`}
 ]},
 
 {n:4, pts:15, topic:'bk-13', title:'Provisions and subsequent utilisation',
@@ -12064,7 +12223,9 @@ Type|Rule|Items here|Balance sheet account
 Transitory|Money first, expense/revenue later|Insurance, maintenance|Prepaid expenses (asset) / Deferred income (liability)
 Anticipatory|Expense/revenue first, money later|Electricity|Accrued liability (other liability), not a deferral account]]
 
-**Memory rule:** money already moved → deferral account. Money still to come → liability or receivable. Reversing the full amount on 1 January is Cloer's simplified method. Strictly, of the 26,000 only 24,000 belongs to 20X2 and 2,000 to 20X3.`}
+**Memory rule:** money already moved → deferral account. Money still to come → liability or receivable. Reversing the full amount on 1 January is Cloer's simplified method. Strictly, of the 26,000 only 24,000 belongs to 20X2 and 2,000 to 20X3.
+
+**Online tutorial 28.11.:** the board showed **12,000** for the deferral. Cloer himself said only 12,000 belongs to this year and "the remainder is in the subsequent one", so the deferral is the remaining **36,000**, as above.`}
 ]},
 
 {n:6, pts:15, topic:'bk-10', title:'Production, inventory and both P&L methods',
@@ -18013,8 +18174,8 @@ const CB_NAV = [
 ];
 const CB_POINTS = [0, 0.25, 0.5, 1, 1.5, 2.5]; // points for 0…5 correctly judged statements
 function cbDaysLeft(){ return Math.max(0, Math.ceil((PLAN_EXAM_CB - new Date().setHours(0,0,0,0))/86400000)); }
-function cbLabel(t){ return t.kind==='read' ? `Reading LS ${t.ch}` : `Lecture ${t.ch}`; }
-function cbShort(t){ return t.kind==='read' ? `R${t.ch}` : `L${t.ch}`; }
+function cbLabel(t){ return t.kind==='read' ? `Reading LS ${t.ch}` : t.kind==='guest' ? 'Guest talk' : `Lecture ${t.ch}`; }
+function cbShort(t){ return t.kind==='read' ? `R${t.ch}` : t.kind==='guest' ? `${t.ch}` : `L${t.ch}`; }
 
 /* ---------- sidebar / search / home ---------- */
 const __buildSidebarNavDT = buildSidebarNav;
@@ -18026,7 +18187,7 @@ buildSidebarNav = function(subjId){
     html += `<div class="nav-section-label">${section.sec}</div>`;
     section.items.forEach(it=>{ html += `<div class="nav-item" data-page="${it.id}" onclick="navTo('${it.id}')">${icon(it.icon)}<span>${esc(it.label)}</span></div>`; });
   });
-  [['lec','Lectures'],['read','Readings (exam-relevant)']].forEach(([kind, sec])=>{
+  [['lec','Lectures'],['read','Readings (exam-relevant)'],['guest','Guest talks (exam-relevant)']].forEach(([kind, sec])=>{
     html += `<div class="nav-section-label">${sec}</div>`;
     CB_TOPICS.filter(t=>t.kind===kind).forEach(t=>{ html += `<div class="nav-item" data-page="${t.id}" onclick="navTo('${t.id}')">${icon(kind==='read'?'doc':'summary')}<span>${cbShort(t)}. ${esc(t.title)}</span></div>`; });
   });
@@ -18232,6 +18393,8 @@ function buildCBHome(){
         <div class="topic-grid">${CB_TOPICS.filter(t=>t.kind==='lec').map(card).join('')}</div>
         <div class="nav-section-label" style="padding-left:0;margin-top:28px;">Readings — prepare before the session, exam-relevant</div>
         <div class="topic-grid">${CB_TOPICS.filter(t=>t.kind==='read').map(card).join('')}</div>
+        <div class="nav-section-label" style="padding-left:0;margin-top:28px;">Guest talks — exam-relevant</div>
+        <div class="topic-grid">${CB_TOPICS.filter(t=>t.kind==='guest').map(card).join('')}</div>
         <div class="nav-section-label" style="padding-left:0;margin-top:28px;">Tools</div>
         <div class="tool-tiles">
           <div class="tool-tile" onclick="navTo('cb-mc')"><div class="ic">${icon('quiz')}</div><h4>Exam-Format Trainer</h4><p>${CB_MC.length} questions in Krause’s format: tick every true statement, get the exam’s partial points.</p></div>
@@ -18439,7 +18602,7 @@ const MKCB_GUESTS = [
   {id:'cb-aybee', subj:'Consumer Behaviour', date:'Tue 10 Nov', who:'Florian Knieß, co-founder & CRO/CMO, Aybee', topic:'The Power of A and B testing', link:'Reading LS 4 (Ascarza: A/B testing, targeting by sensitivity)'},
   {id:'cb-occ', subj:'Consumer Behaviour', date:'Tue 17 Nov', who:'Hendrik Walter, Andreas Teller, Matthias Mück, OC&C', topic:'The Case of Gaming: Using Customer Data to Define Strategy', link:'Customer analytics, personas, segmentation (lecture 1)'},
   {id:'mk-groupone', subj:'Marketing', date:'Fri 20 Nov', who:'Daniel Hagemeier, multiple entrepreneur & CEO of group.one', topic:'(topic not announced yet)', link:''},
-  {id:'cb-oracle', subj:'Consumer Behaviour', date:'Mon 23 Nov', who:'Dr. Philip Bradonjic, Oracle', topic:'The Impact of Technology & AI on Consumer Behavior', link:'Reading LS 7 (humans or AI as recommenders)'},
+  {id:'cb-oracle', subj:'Consumer Behaviour', date:'Mon 23 Nov', who:'Dr. Philip Bradonjic, Oracle', topic:'The Impact of Technology & AI on Consumer Behavior', link:'Reading LS 7 (humans or AI as recommenders) · summary from the recording: page "Guest Talk Oracle"'},
   {id:'mk-dhl', subj:'Marketing', date:'Mon 30 Nov', who:'Simon Buehler, Global Employer Branding Lead at DHL', topic:'(employer branding — topic not announced yet)', link:''},
   {id:'mk-jvm', subj:'Marketing', date:'Mon 7 Dec', who:'Carl Kuhn, Head of Esports & board member at Jung von Matt SPORTS', topic:'(topic not announced yet)', link:''}
 ];
@@ -19675,7 +19838,7 @@ navTo('home');
 /* ============================================================ AUTO-UPDATE ============================================================ */
 // Every open (and every return to the tab) asks the server for the newest index.html, bypassing all caches.
 // If a newer build is online, the page reloads itself; progress, highlights and plan ticks live in localStorage and stay.
-const HUB_BUILD = '20261123155645';
+const HUB_BUILD = '20261204093531';
 let hubHiddenAt = 0;
 async function hubCheckUpdate(silent){
   try{

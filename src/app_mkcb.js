@@ -78,7 +78,7 @@ const MKCB_GUESTS = [
   {id:'cb-aybee', subj:'Consumer Behaviour', date:'Tue 10 Nov', who:'Florian Knieß, co-founder & CRO/CMO, Aybee', topic:'The Power of A and B testing', link:'Reading LS 4 (Ascarza: A/B testing, targeting by sensitivity)'},
   {id:'cb-occ', subj:'Consumer Behaviour', date:'Tue 17 Nov', who:'Hendrik Walter, Andreas Teller, Matthias Mück, OC&C', topic:'The Case of Gaming: Using Customer Data to Define Strategy', link:'Customer analytics, personas, segmentation (lecture 1)'},
   {id:'mk-groupone', subj:'Marketing', date:'Fri 20 Nov', who:'Daniel Hagemeier, multiple entrepreneur & CEO of group.one', topic:'(topic not announced yet)', link:''},
-  {id:'cb-oracle', subj:'Consumer Behaviour', date:'Mon 23 Nov', who:'Dr. Philip Bradonjic, Oracle', topic:'The Impact of Technology & AI on Consumer Behavior', link:'Reading LS 7 (humans or AI as recommenders)'},
+  {id:'cb-oracle', subj:'Consumer Behaviour', date:'Mon 23 Nov', who:'Dr. Philip Bradonjic, Oracle', topic:'The Impact of Technology & AI on Consumer Behavior', link:'Reading LS 7 (humans or AI as recommenders) · summary from the recording: page "Guest Talk Oracle"'},
   {id:'mk-dhl', subj:'Marketing', date:'Mon 30 Nov', who:'Simon Buehler, Global Employer Branding Lead at DHL', topic:'(employer branding — topic not announced yet)', link:''},
   {id:'mk-jvm', subj:'Marketing', date:'Mon 7 Dec', who:'Carl Kuhn, Head of Esports & board member at Jung von Matt SPORTS', topic:'(topic not announced yet)', link:''}
 ];

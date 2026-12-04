@@ -14,8 +14,8 @@ const CB_NAV = [
 ];
 const CB_POINTS = [0, 0.25, 0.5, 1, 1.5, 2.5]; // points for 0…5 correctly judged statements
 function cbDaysLeft(){ return Math.max(0, Math.ceil((PLAN_EXAM_CB - new Date().setHours(0,0,0,0))/86400000)); }
-function cbLabel(t){ return t.kind==='read' ? `Reading LS ${t.ch}` : `Lecture ${t.ch}`; }
-function cbShort(t){ return t.kind==='read' ? `R${t.ch}` : `L${t.ch}`; }
+function cbLabel(t){ return t.kind==='read' ? `Reading LS ${t.ch}` : t.kind==='guest' ? 'Guest talk' : `Lecture ${t.ch}`; }
+function cbShort(t){ return t.kind==='read' ? `R${t.ch}` : t.kind==='guest' ? `${t.ch}` : `L${t.ch}`; }
 
 /* ---------- sidebar / search / home ---------- */
 const __buildSidebarNavDT = buildSidebarNav;
@@ -27,7 +27,7 @@ buildSidebarNav = function(subjId){
     html += `<div class="nav-section-label">${section.sec}</div>`;
     section.items.forEach(it=>{ html += `<div class="nav-item" data-page="${it.id}" onclick="navTo('${it.id}')">${icon(it.icon)}<span>${esc(it.label)}</span></div>`; });
   });
-  [['lec','Lectures'],['read','Readings (exam-relevant)']].forEach(([kind, sec])=>{
+  [['lec','Lectures'],['read','Readings (exam-relevant)'],['guest','Guest talks (exam-relevant)']].forEach(([kind, sec])=>{
     html += `<div class="nav-section-label">${sec}</div>`;
     CB_TOPICS.filter(t=>t.kind===kind).forEach(t=>{ html += `<div class="nav-item" data-page="${t.id}" onclick="navTo('${t.id}')">${icon(kind==='read'?'doc':'summary')}<span>${cbShort(t)}. ${esc(t.title)}</span></div>`; });
   });
@@ -233,6 +233,8 @@ function buildCBHome(){
         <div class="topic-grid">${CB_TOPICS.filter(t=>t.kind==='lec').map(card).join('')}</div>
         <div class="nav-section-label" style="padding-left:0;margin-top:28px;">Readings — prepare before the session, exam-relevant</div>
         <div class="topic-grid">${CB_TOPICS.filter(t=>t.kind==='read').map(card).join('')}</div>
+        <div class="nav-section-label" style="padding-left:0;margin-top:28px;">Guest talks — exam-relevant</div>
+        <div class="topic-grid">${CB_TOPICS.filter(t=>t.kind==='guest').map(card).join('')}</div>
         <div class="nav-section-label" style="padding-left:0;margin-top:28px;">Tools</div>
         <div class="tool-tiles">
           <div class="tool-tile" onclick="navTo('cb-mc')"><div class="ic">${icon('quiz')}</div><h4>Exam-Format Trainer</h4><p>${CB_MC.length} questions in Krause’s format: tick every true statement, get the exam’s partial points.</p></div>

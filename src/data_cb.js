@@ -15,7 +15,7 @@ const CB_SESSIONS = [
   {n:8, date:'Wed 11 Nov', title:'LS 5 · Consumer Learning', reading:'cb-r5'},
   {n:9, date:'Tue 17 Nov', title:'Guest talk: "The Case of Gaming: Using Customer Data to Define Strategy" — Hendrik Walter, Andreas Teller, Matthias Mück, OC&C (Schloss Forum)'},
   {n:10, date:'Wed 18 Nov', title:'LS 6 · Affect, Attitudes & Motivation', reading:'cb-r6'},
-  {n:'11+12', date:'Mon 23 Nov', title:'Guest talk: "The Impact of Technology & AI on Consumer Behavior" — Dr. Philip Bradonjic, Oracle (Schloss Forum)'},
+  {n:'11+12', date:'Mon 23 Nov', title:'Guest talk: "The Impact of Technology & AI on Consumer Behavior" — Dr. Philip Bradonjic, Oracle (Schloss Forum)', topic:'cb-g3'},
   {n:13, date:'Wed 2 Dec', title:'LS 7 · Intersection of Technology & Consumer Choice', reading:'cb-r7'},
   {n:14, date:'Tue 8 Dec', title:'LS 8 · Exam prep & Q&A session'},
   {n:15, date:'Wed 16 Dec', title:'WRITTEN EXAM'}
@@ -43,7 +43,8 @@ const CB_AREAS = [
   {id:'senses', lec:'cb-3', label:'Sight, smell, touch, sound'},
   {id:'multi', lec:'cb-3', label:'Multi-sensory, Lambda hypothesis & thresholds'},
   {id:'fop', lec:'cb-3', label:'Front-of-pack claims & labels'},
-  {id:'dig', lec:'cb-4', label:'Analytics types, data & digital analytics'}
+  {id:'dig', lec:'cb-4', label:'Analytics types, data & digital analytics'},
+  {id:'aig', lec:'cb-g3', label:'Guest talk: AI & consumers (Oracle)'}
 ];
 
 const CB_TOPICS = [
@@ -865,12 +866,81 @@ quiz:[
 {q:R`In which order do the mechanisms work according to the study?`, opts:[R`Credibility → transparency → intention to follow`,R`Transparency → credibility → intention to follow`,R`Intention to follow → transparency → credibility`,R`Product type → intention → transparency`], correct:1, exp:R`Perceived transparency of the source leads to higher credibility, which in turn increases the intention to follow the recommendation.`, area:'ai'},
 {q:R`When does the preference shift from AI to a human recommender?`, opts:[R`For search products, when the human has a large social media following`,R`For experience products, when the human recommender is highly experienced`,R`For any product, as soon as the AI makes a single visible mistake`,R`For cheap products, because consumers do not trust AI for small purchases`], correct:1, exp:R`For experience products, consumers follow a well-qualified human expert over AI, attributing more transparency and credibility to lived experience.`, area:'ai'},
 {q:R`How does the article define credibility?`, opts:[R`The ability to give complete and reliable information`,R`Relevant expertise plus trust to be objective`,R`The number of positive reviews a source has received online`,R`The speed at which a source answers a question`], correct:1, exp:R`Credibility = perceived relevant expertise and trust to offer an objective opinion. Complete and reliable information is transparency.`, area:'ai'}
+]},
+{id:'cb-g3', kind:'guest', ch:'G3', title:'Guest Talk Oracle: AI & Consumer Behaviour', date:'Mon 23 Nov',
+source:'Recording of the guest talk by Dr. Philip Bradonjic (Oracle), Schloss Forum, 23 Nov 2026 · slides promised but not shared yet',
+examWeight:'Guest talks can be asked in the exam. Core ideas: AI is ~70 years old and was propelled by the internet and data; classical AI vs generative AI vs AI agents; application types; data centres as infrastructure; concrete effects of AI on consumer behaviour (recommendations, voice assistants, banking apps, targeting, retail); data protection; AI and jobs.',
+summary:R`**Source:** recording of the guest talk (slides not shared yet). The speaker works at Oracle and did his PhD together with Prof. Krause.
+
+**What is AI?** The audience said: tool, productivity booster, lifesaver, coworker. The speaker's framing (after Oracle founder Larry Ellison): AI is a technology that helps us solve problems we cannot solve today, e.g. detecting illnesses earlier than doctors. Risk side (Elon Musk's view): AI agents can impersonate people, hack bank accounts or overload old systems with generated data.
+
+**AI is not new.**
+- 1950s :: first ideas of artificial intelligence, after the Second World War
+- 1990s :: the internet makes everything digital and creates huge amounts of data, the key propeller of AI
+- Today :: ChatGPT made it visible, but the field is 70 years old. Some start-ups label simple algorithms "AI" to attract investors and customers
+- Pace :: industrial revolutions used to come about every 100 years; now they arrive much faster
+
+**Three core concepts:**
+- Classical AI :: recognises patterns and predicts with probabilities, e.g. a torn ligament or cancer on an MRI "with 80% confidence". It identifies a dog
+- Generative AI :: creates new content (text, images, summaries). It generates a picture of a dog
+- AI agents :: combine recognition and generation to act, e.g. several agents summarise a meeting, draft an email, approve and send it
+- Caution :: a chatbot gives the most probable answer, which can still be unlikely to be right, so always double-check
+
+**Application types:** vision · document understanding · speech · language · anomaly detection · forecasting.
+- Anomaly detection :: faulty parts in manufacturing
+- Image classification :: scanning number plates for the Austrian toll
+- Simulation :: Oracle Red Bull Racing runs 25% more simulations
+
+**Infrastructure.** AI runs in huge data centres (many in the US) that need energy, land and water for cooling. Cloud firms like Oracle, Amazon and Google become players in energy, real estate and water; Californian farmers reportedly lost water to data centres. New sites meet "not in my backyard" resistance, as with wind farms in Germany; ideas include data centres on the ocean floor (Microsoft) or in space.
+
+**Impact on consumer behaviour (exam focus):**
+- Everyday AI :: voice assistants ordering a ride, Amazon book suggestions, N26 analysing your spending, fraud checks on transfers, targeted ads after browsing, the car's navigation system
+- In-store AI :: could read browsing patterns and prompt staff to approach likely buyers
+- Retail shift :: online shopping hollows out physical stores and shopping centres; demand moves to IT, logistics and warehouses
+- Prediction :: retailers combine location, timing and basket data to predict needs, e.g. suggest a refill of a household's usual basket
+- Data protection :: German rules limit automation (e.g. recording meetings) more than in the US, which is both a hindrance and a safeguard
+- Human edge :: reading the room and body language remain human strengths, though emotion analysis is advancing
+
+**Business adoption.** Cited: over 90% of large companies see a positive ROI on data and AI; 60% of enterprises planned to operationalise AI by end of 2026. Making 20-year-old systems "AI ready" is like modernising an old house, so younger firms have an architecture advantage.
+
+**Jobs and careers (Q&A).** AI frees time (meeting prep, research, emails, code) but raises expectations: the speaker handled one large customer two years ago and four now. Clear thinking matters more, because the quality of the question drives the quality of the output. Entry-level legal and coding jobs shrink, but AI-written code often fails and needs human judgment; McKinsey still raises entry-level pay, firms still hire SDRs, hands-on jobs like physiotherapy seem safer.
+=> Humans with AI will replace humans without AI → curiosity and adaptability decide who thrives
+
+**Link to the course:** Reading LS 7 (AI vs human recommenders: algorithm aversion, search vs experience products) and LS 4 (data, digital analytics, targeting).`,
+cards:[
+{q:R`Classical AI vs generative AI vs AI agents`, a:R`Classical: recognises patterns, predicts with probabilities (identifies a dog). Generative: creates new content (draws a dog). Agents: combine both to act (draft, approve, send an email).`},
+{q:R`How old is AI, and what propelled it?`, a:R`First ideas in the 1950s; the internet (1990s) and the resulting data volumes propelled it.`},
+{q:R`Six application types`, a:R`Vision, document understanding, speech, language, anomaly detection, forecasting.`},
+{q:R`AI in everyday consumer behaviour`, a:R`Recommendations (Amazon), voice assistants, banking apps (N26 spend analysis, fraud checks), targeted ads, predicted refills of the usual basket.`},
+{q:R`Key career message`, a:R`Humans with AI will replace humans without AI; curiosity, adaptability and clear questions matter.`}
+],
+quiz:[
+{q:R`According to the guest talk, when were the first ideas of AI conceptualised?`, opts:[R`In the 1950s`,R`In the 1980s`,R`With the internet in the 1990s`,R`With ChatGPT`], correct:0, exp:R`1950s; the internet later propelled it through data.`},
+{q:R`An MRI tool flags a torn ligament "with 80% confidence". Which type of AI is this?`, opts:[R`Classical AI (pattern recognition and prediction)`,R`Generative AI`,R`An AI agent`,R`Not AI, just a database`], correct:0, exp:R`Classical AI recognises patterns and gives probabilities; GenAI would create new content.`},
+{q:R`Several AI systems summarise a meeting, draft an email, approve it and send it. What is this?`, opts:[R`AI agents`,R`Classical AI`,R`Anomaly detection`,R`Forecasting`], correct:0, exp:R`Agents combine recognition and generation to take actions.`},
+{q:R`Why should you double-check chatbot answers, according to the speaker?`, opts:[R`It returns the most probable answer, which can still be unlikely to be correct`,R`It always invents sources`,R`It is not allowed to use the internet`,R`It only works in English`], correct:0, exp:R`Most probable ≠ right.`},
+{q:R`Which shift in retail did the speaker describe?`, opts:[R`Online shopping hollows out physical stores; demand moves to IT, logistics and warehouses`,R`Physical stores grow because of AI`,R`Warehouses become less important`,R`Data protection stops online shopping in Germany`], correct:0, exp:R`Shopping centres empty out; logistics and IT gain.`},
+{q:R`What was the key career message of the talk?`, opts:[R`Humans with AI will replace humans without AI`,R`AI will replace all entry-level jobs`,R`Only programmers will profit from AI`,R`AI lowers expectations at work`], correct:0, exp:R`Curiosity and working with AI decide; expectations actually rise (1 → 4 large customers).`}
 ]}
 ];
 
 // Exam-format trainer: Krause’s MC format — 5 statements, any number (1–5) can be correct, 2.5 points per question.
 // Self-written in the format from the admin slide; s = [statement, true/false, why]
 const CB_MC = [
+{lec:'cb-g3', area:'aig', q:R`Which statements about the guest talk on AI and consumer behaviour (Oracle, 23 Nov) are correct?`, s:[
+ [R`The first ideas of artificial intelligence go back to the 1950s.`, true, R`AI is a 70-year-old discipline; ChatGPT only made it visible.`],
+ [R`Generative AI recognises patterns and predicts outcomes with probabilities, e.g. a diagnosis on an MRI.`, false, R`That is classical AI; generative AI creates new content.`],
+ [R`AI agents combine pattern recognition and content generation in order to take actions.`, true, R`E.g. summarising a meeting, drafting, approving and sending an email.`],
+ [R`A chatbot's answer is the most probable one and therefore always correct.`, false, R`Most probable can still be unlikely to be right; double-check.`],
+ [R`The internet was a key propeller of AI because it created huge amounts of data.`, true, R`Data from the 1990s onwards drove AI.`]
+]},
+{lec:'cb-g3', area:'aig', q:R`Which statements describe effects of AI on consumers and companies as presented in the guest talk?`, s:[
+ [R`Retailers can combine location, timing and basket data to predict a household's needs.`, true, R`E.g. suggesting a refill of the usual basket.`],
+ [R`Online shopping strengthens physical shopping centres.`, false, R`It hollows them out; demand moves to IT, logistics and warehouses.`],
+ [R`German data protection rules limit some forms of automation more than in the US.`, true, R`Seen as both hindrance and safeguard (e.g. recording meetings).`],
+ [R`Older companies have an architecture advantage when becoming "AI ready".`, false, R`Younger firms have the advantage; 20-year-old systems are like an old house to modernise.`],
+ [R`According to the speaker, AI raises expectations at work rather than only saving time.`, true, R`He went from one large customer to four.`]
+]},
 {lec:'cb-1', area:'why', q:R`Which statements about consumer behaviour and why it matters are correct?`, s:[
  [R`Consumer behaviour is the process whereby individuals decide what, when, where, how and from whom to purchase goods or services.`, true, R`The course definition.`],
  [R`According to Stiftung Warentest, about 85% of tested products are rated "good".`, true, R`Fact I of the interchangeability slide.`],
@@ -1115,6 +1185,7 @@ const CB_MC = [
 
 // open-answer part (15 points): self-written practice questions with model answers
 const CB_OPEN = [
+{lec:'cb-g3', q:R`Using examples from the guest talk, explain how AI changes consumer behaviour. Distinguish classical AI, generative AI and AI agents.`, a:R`Classical AI recognises patterns and predicts with probabilities (e.g. Amazon suggesting books from past purchases, fraud checks on bank transfers, an MRI diagnosis "with 80% confidence"). Generative AI creates new content such as texts, images or summaries. AI agents combine both and act, e.g. drafting and sending an email or ordering a ride via a voice assistant. For consumers this means more personalised offers (targeted ads after browsing, predicted refills of the usual basket), more convenience (voice assistants, banking apps like N26) and a shift from physical stores to online shopping. Limits: answers are only the most probable ones and must be checked, and data protection (stricter in Germany than the US) restricts some uses.`},
 {lec:'cb-1', q:R`Explain why brands are increasingly interchangeable and what this means for competition.`, a:R`About 85% of products tested by Stiftung Warentest are rated "good", and 64% of German consumers perceive brands as interchangeable. Products of different brands (e.g. smartphones, coffee) look and perform almost the same. As a result consumers show less interest in product information, lower loyalty and become price-oriented. Competition therefore shifts from product competition to communication competition: brands differentiate through communication, meaning and emotional connection rather than through product features — which is why understanding consumers and creating customer insight is essential.`},
 {lec:'cb-1', q:R`Describe the three types of consumer decision making and place them on the continuum from impulsive to extensive buying decisions.`, a:R`Cognitive decisions are deliberate, rational and sequential; habitual decisions are behavioural, unconscious and automatic; affective decisions are emotional and instantaneous. Where a purchase lies depends on four dimensions: perceived product differences (low → impulsive, high → extensive), frequency of the same buying decision (high → impulsive, low → extensive), time pressure (high → impulsive, low → extensive) and involvement (low → impulsive, high → extensive). Katona orders impulsive, habitualised, limited and extensive decisions by increasing cognitive control; limited and extensive decisions are the cognitive buying decisions.`},
 {lec:'cb-1', q:R`Explain heuristics and two biases with one example each. Why should marketers know them?`, a:R`Heuristics are mental rules of thumb used in habitual decisions because we cannot run the full five-stage process (need → search → evaluation → purchase → post-purchase evaluation) for every choice. Examples: country of origin ("made in Germany" = quality), higher price = higher quality, familiar brand names, covariation (a solid door sound signals a well-built car). They are usually helpful but can cause errors. Biases: loss aversion — losing USD 10 hurts more than finding USD 10 pleases; sunk cost fallacy — staying in a bad movie because tickets were expensive; mere exposure — repeated exposure increases liking. Marketers who know them understand why consumers deviate from "rational" choice and can design offers, prices and communication accordingly.`},

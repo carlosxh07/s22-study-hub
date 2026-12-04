@@ -1070,6 +1070,86 @@ quiz:[
 {q:R`A portfolio holds 10 stocks. How many boxes in its variance box are covariance terms?`, opts:[R`90`,R`10`,R`100`,R`45`], correct:0, exp:R`10 × 10 = 100 boxes, 10 on the diagonal (own risk), 90 covariance boxes. With more stocks the covariances dominate.`},
 {q:R`1 invested in US stocks at the end of 1926 grew to about … by 2025, versus about 25 in Treasury bills.`, opts:[R`160`,R`1,600`,R`16,000`,R`160,000`], correct:2, exp:R`About 16,000 — with much higher year-to-year swings.`}
 ]},
+{id:'dt-c11', ch:11, title:'Decision Theory: Rules under Uncertainty & Risk', date:'Class 11 (1 Dec)', drills:['dec'],
+examWeight:'The decision-theory part of the exam: 30 of 90 points, and a decision-rule task comes with 100% certainty. Build the outcome matrix, cross out dominated actions, then Maximin, Maximax, Hurwicz, Laplace (no probabilities) and expected value / expected utility (with probabilities). This was the last new exam material; the remaining classes are exam strategy.',
+summary:R`**Source:** recording of the 1 Dec lecture (not filmed, no video) plus the new Class 11 slides on Canvas, where slide 5 shows what the exam asks.
+
+**Exam facts from Karapandža**
+- One exam :: finance part 60 points + decision theory 30 points = 90 points
+- Certain to appear :: a decision-theory problem comes "with 100% probability". You will have to do **all** rules: matrix, Maximin, Maximax, Hurwicz, Laplace, expected value, expected utility
+- Numbers :: the exam always gives the full story with all numbers and α. You never have to invent figures
+- Hardest step :: turning the story into the outcome matrix. There is no recipe, so practise it on past exams
+- After this class :: no new theory. The last three classes are about solving the exam fast and correctly
+
+**What "rational" means.** The lecture is *prescriptive*: how you should decide **if** you want to be rational. Formally, rational means (1) you can rank all choices (prefer A to B, B to A, or be indifferent) and (2) the ranking is **transitive**: A over B and B over C means A over C.
+- Intransitive preferences :: a circle like coffee > tea > Coke > coffee turns you into a **money pump**: you would pay a little at every swap and go round forever
+- His example :: a California licence was not accepted in Germany, but California → New York → Germany worked. It feels wrong because transitivity is broken
+- AI aside :: transformer LLMs aggregate texts from people with different preferences, like a voting system. Condorcet showed that voting among transitive individuals can produce cycles, so in his view LLMs can never be fully rational
+
+**Step 1: the outcome matrix**
+- Actions :: what **you** choose, decided now, mutually exclusive (coffee, ice cream, both; doing nothing can be one)
+- States of nature :: what you **cannot** choose (sun or rain), together covering every case
+- Outcome :: the result where an action meets a state. Rows or columns do not matter
+
+Example festival stand (order costs: coffee 500, ice cream 1,900, both 1,400):
+
+- A1 Coffee :: sun 2,500 · rain 2,500
+- A2 Ice cream :: sun 8,100 · rain 100
+- A3 Both :: sun 6,400 · rain 1,600
+
+**Step 2: cross out dominated actions.** An action is dominated if at least one other action is **better or equal in every state**. No rational rule ever picks it, so cross it out and skip all calculations for it. Example: a lemonade action with 2,000 / 2,000 is dominated by coffee (2,500 / 2,500), even though it beats ice cream in rain.
+
+**Step 3a: decision under uncertainty (no probabilities)**
+- Maximin (pessimist) :: take each action's **worst** outcome and pick the best of these. Coffee 2,500 vs 100 vs 1,600 → **A1 coffee**
+- Maximax (optimist) :: take each action's **best** outcome and pick the best. 2,500 vs 8,100 vs 6,400 → **A2 ice cream**
+- Hurwicz :: $H = \alpha\cdot\text{best} + (1-\alpha)\cdot\text{worst}$, α = optimism index (given in the exam). Uses **only the extremes**, middle outcomes are ignored. α = 0.4: coffee 2,500 · ice cream 0.4·8,100 + 0.6·100 = 3,300 · both 0.4·6,400 + 0.6·1,600 = 3,520 → **A3 both**
+- Laplace :: average of **all** outcomes per action (equal probabilities). Coffee 2,500 · ice cream (8,100 + 100)/2 = 4,100 · both 4,000 → **A2 ice cream**
+- All four rules are rational, yet they can pick different actions. It depends on who decides. In practice α can be estimated from past votes, e.g. of board members
+
+**Step 3b: decision under risk (probabilities known)**
+- Expected value :: $EV = \sum p_s x_s$. Sun 0.6, rain 0.4: coffee 2,500 · ice cream 0.6·8,100 + 0.4·100 = 4,900 · both 0.6·6,400 + 0.4·1,600 = 4,480 → **ice cream**
+- Expected utility :: first turn every outcome into utility, **then** weight. $U = \sqrt{x}$: coffee 50 · ice cream 0.6·90 + 0.4·10 = 58 · both 0.6·80 + 0.4·40 = 64 → **both**. The risk-averse decision maker avoids the 100 in rain
+- Laplace ≠ expected value :: Laplace is only used when you know **no** probabilities
+- 5 for sure vs 0/10 :: same EV of 5, but most people (especially with millions) take the sure 5. Descriptively that is risk aversion; prescriptively both choices are rational
+
+**Worked example: 25,000 from your grandparents.** Actions: 100% bonds, 100% stocks, 60/40 and 40/60 (bonds/stocks). States: recession 0.45, stable 0.30, boom 0.25. Bonds +3.5% in every state; stocks −20% / +12% / +35%. Mixes are the weighted returns. *(Values below are our own calculation from the lecture's inputs.)*
+
+- 100% bonds :: recession 25,875 · stable 25,875 · boom 25,875
+- 100% stocks :: recession 20,000 · stable 28,000 · boom 33,750
+- 60/40 :: recession 23,525 · stable 26,725 · boom 29,025
+- 40/60 :: recession 22,350 · stable 27,150 · boom 30,600
+
+- Maximin → bonds (25,875) · Maximax → stocks (33,750)
+- Hurwicz α = 0.4 → bonds 25,875 · stocks 25,500 · 60/40 25,725 · 40/60 25,650 → **bonds**
+- Laplace → stocks 27,250 · 40/60 26,700 · 60/40 26,425 · bonds 25,875 → **stocks**
+- Expected value → bonds 25,875 · 60/40 25,860 · 40/60 25,852.5 · stocks 25,837.5 → **bonds** (very close)
+- Worst outcomes need not all be in the same column. Sometimes probabilities must be read from the text, but that is usually trivial
+
+**Exam routine:** story → matrix → cross out dominated actions → Maximin → Maximax → Hurwicz (α given) → Laplace → EV → EU. Write the chosen action after every rule.`,
+cards:[
+{q:R`Rational (formal definition)`, a:R`You can rank all choices (preference or indifference) and the ranking is transitive: A ≻ B and B ≻ C ⇒ A ≻ C.`},
+{q:R`Money pump`, a:R`With intransitive (circular) preferences you would pay a little at every swap and go round forever.`},
+{q:R`Dominated action`, a:R`Another action is better or equal in every state. Cross it out; no rational rule picks it.`},
+{q:R`Maximin vs Maximax`, a:R`Maximin (pessimist): best of the worst outcomes. Maximax (optimist): best of the best outcomes.`},
+{q:R`Hurwicz`, a:R`$\alpha\cdot\text{best} + (1-\alpha)\cdot\text{worst}$, α = optimism index (given). Only the extremes count.`},
+{q:R`Laplace`, a:R`Average of all outcomes per action = equal probabilities. Only when no probabilities are known.`},
+{q:R`Expected value vs expected utility`, a:R`EV weights the outcomes; EU first turns outcomes into utility (e.g. √x), then weights. Concave U = risk-averse.`},
+{q:R`Uncertainty vs risk`, a:R`Uncertainty: no probabilities → Maximin, Maximax, Hurwicz, Laplace. Risk: probabilities known → EV, EU.`}
+],
+quiz:[
+{q:R`How many points is the decision-theory part of the exam worth?`, opts:[R`30 of 90`,R`60 of 90`,R`25 of 90`,R`15 of 90`], correct:0, exp:R`Finance 60 + decision theory 30 = 90. A decision-theory task comes with certainty.`},
+{q:R`Which condition is part of the formal definition of rationality?`, opts:[R`Transitive preferences`,R`Always choosing the highest expected value`,R`Being risk-neutral`,R`Never being indifferent`], correct:0, exp:R`You can rank all choices, and the ranking is transitive. Indifference is allowed; EV maximisation is one rational rule among several.`},
+{q:R`Coffee 2,500 / 2,500 and lemonade 2,000 / 2,000 (sun / rain). What do you do with lemonade?`, opts:[R`Cross it out: coffee dominates it`,R`Keep it for Maximin`,R`Keep it because it beats ice cream in rain`,R`Use it only for Laplace`], correct:0, exp:R`Dominated = another action is better or equal in every state. One dominating action is enough.`},
+{q:R`Outcomes: coffee 2,500 / 2,500, ice cream 8,100 / 100, both 6,400 / 1,600. Maximin picks …`, opts:[R`coffee`,R`ice cream`,R`both`,R`it is undefined without probabilities`], correct:0, exp:R`Worst outcomes 2,500 / 100 / 1,600 → best of them is coffee.`},
+{q:R`Same matrix, Hurwicz with α = 0.4. Which action wins?`, opts:[R`Both (3,520)`,R`Ice cream (3,300)`,R`Coffee (2,500)`,R`Ice cream (4,100)`], correct:0, exp:R`Ice cream 0.4·8,100 + 0.6·100 = 3,300; both 0.4·6,400 + 0.6·1,600 = 3,520; coffee 2,500.`},
+{q:R`Same matrix, Laplace. Which action wins?`, opts:[R`Ice cream (4,100)`,R`Both (4,000)`,R`Coffee (2,500)`,R`Both (3,520)`], correct:0, exp:R`Averages: 2,500 / 4,100 / 4,000.`},
+{q:R`What does Hurwicz ignore that Laplace uses?`, opts:[R`The middle outcomes`,R`The best outcome`,R`The worst outcome`,R`Nothing — they are identical with two states`], correct:0, exp:R`Hurwicz weights only best and worst; Laplace averages all outcomes. (With two states only, both use the same two numbers but different weights.)`},
+{q:R`Sun 0.6, rain 0.4, U = √x. Expected utility of ice cream (8,100 / 100)?`, opts:[R`58`,R`4,900`,R`50`,R`64`], correct:0, exp:R`0.6·90 + 0.4·10 = 58. "Both" gives 0.6·80 + 0.4·40 = 64 and wins.`},
+{q:R`When do you use the Laplace rule?`, opts:[R`When no probabilities are known`,R`When probabilities are given`,R`Only with three or more states`,R`Only for risk-averse decision makers`], correct:0, exp:R`Laplace = equal weights when you cannot assign probabilities. With probabilities you use EV or EU.`},
+{q:R`Safe 5 vs 0 or 10 at 50% each. Which statement fits the lecture?`, opts:[R`Both choices are rational; most people take the safe 5`,R`Only the gamble is rational because EV is equal`,R`Only the safe 5 is rational`,R`Neither is rational without a utility function`], correct:0, exp:R`Same EV. Prescriptively both are rational; descriptively most people are risk-averse.`},
+{q:R`Who gives you α in a Hurwicz exam task?`, opts:[R`The exam — it is always given`,R`You estimate it from the matrix`,R`It is always 0.5`,R`It equals the probability of the best state`], correct:0, exp:R`In the exam α is given. In practice it is estimated from past decisions.`},
+{q:R`Which is the first step of every decision-theory exam task?`, opts:[R`Build the outcome matrix from the story`,R`Compute expected values`,R`Choose α`,R`Draw a decision tree`], correct:0, exp:R`Story → matrix (actions × states), then cross out dominated actions.`}
+]},
 /* ------------------------------------------------------------ OLDER PRACTICE EXAMS ------------------------------------------------------------ */
 // MockupExam (1).pdf and exam2012 (1).pdf from Canvas (online since July 2026) — older exam layout, worked solutions recomputed; key errors flagged.
 {id:'dt-cx', ch:'X', title:'Older Exams: Mockup & 2012 (worked)', date:'Practice', drills:['pvadd','fwd','bond','proj','rates','port','capm'],
