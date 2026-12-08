@@ -1069,6 +1069,83 @@ quiz:[
 {q:R`A portfolio holds 10 stocks. How many boxes in its variance box are covariance terms?`, opts:[R`90`,R`10`,R`100`,R`45`], correct:0, exp:R`10 × 10 = 100 boxes, 10 on the diagonal (own risk), 90 covariance boxes. With more stocks the covariances dominate.`},
 {q:R`1 invested in US stocks at the end of 1926 grew to about … by 2025, versus about 25 in Treasury bills.`, opts:[R`160`,R`1,600`,R`16,000`,R`160,000`], correct:2, exp:R`About 16,000 — with much higher year-to-year swings.`}
 ]},
+/* ---------------------------------------------------------------- CLASS 8–10 ---------------------------------------------------------------- */
+// "New Slides Class8.pdf" (40 slides), "New Slides Class9.pdf" (44), "New Slides Class10.pdf" (63, recap of the whole course) from Canvas.
+{id:'dt-c8', ch:8, title:'Diversification, Beta & the CAPM (Classes 8–10)', date:'Classes 8–10', drills:['port','capm'],
+examWeight:'Portfolio variance with N stocks (diagonal vs off-diagonal terms, variance → average covariance), market vs unique risk, beta from a regression and as covariance/variance, efficient frontier, bonds + stocks on a straight line (capital market line), value-weighted market portfolio, SML / CAPM, beta stability and standard error, Fama–French and momentum, project betas and operating leverage, why a company-wide discount rate is wrong — plus the recap (Class 10) and the exam rules: one A4 sheet, points = minutes. The 3-stock portfolio task comes with 100% certainty',
+summary:R`**Source:** Class 8 slides "Diversification and beta", Class 9 slides "Value-weighted market portfolio · beta stability · Fama–French · project betas" and the Class 10 recap (bonds, stocks, NPV/IRR, risk, beta, CAPM). Brealey, Myers and Allen chapters 8–9.
+
+**Revision from Class 7.** Utility: with U(c) = √c the safe 5 gives 2.24, the 0-or-10 lottery only 1.58 → risk-averse; with U(c) = c² the lottery wins (50 vs 25) → risk-loving. Risk = spread of returns around the mean: variance = average squared deviation, standard deviation = its square root (coin-toss game: mean 10%, variance 1,800/4 = 450, σ ≈ 21.2%).
+
+**Portfolio variance with N stocks.** Write the weights and σ's into an N × N box:
+- Diagonal :: N variance terms w²σ²
+- Off-diagonal :: N² − N covariance terms w_i·w_j·ρ·σ_i·σ_j; every pair appears twice, so with two stocks: w1²σ1² + w2²σ2² + 2·w1·w2·ρ·σ1·σ2
+- Count :: 2 stocks → 2 diagonal + 2 off-diagonal; 100 stocks → 100 diagonal + 9,900 off-diagonal
+- Equal weights 1/N :: the diagonal part shrinks to zero as N grows, so **portfolio variance approaches the average covariance**
+
+**Market vs unique risk.** Diversification removes unique (firm-specific) risk; what remains is market risk — the spread of the whole market (in a single year stocks can lose almost half or gain more than half). Market portfolio = all assets in the economy; in practice a broad index such as the S&P 500.
+
+**Beta** = sensitivity of a stock's return to the market return.
+- Measured by regression :: fit ŷ = a + b·x by least squares (the line with the smallest squared residuals ε); the slope b is beta. Microsoft: r_MSFT = 0.0086 + 0.92·r_market → β = 0.92; Procter & Gamble β = 0.38
+- Formula :: β_i = cov(r_i, r_m) / σ_m² = ρ_im · σ_i / σ_m
+- Market portfolio :: β = 1.0
+
+**Efficient frontier.** Investors like return and dislike risk, so the best place is up and to the left. Mixing two stocks (Walmart–Microsoft, ρ = 0.8) gives a curve; adding a third stock (IBM) pushes the best portfolios further up and left. The upper-left edge of all possible portfolios is the efficient frontier.
+
+**Adding a safe asset.** A fraction x in Treasury bills (σ = 0) and 1 − x in a stock: return = r_f + (1 − x)·(r_stock − r_f), risk = (1 − x)·σ_stock → every mix lies on a **straight line** through the safe return. With σ as risk measure this line is the **capital market line**; the best mix of stocks to combine with bills is the market portfolio.
+
+**Value-weighted market portfolio.** If all investors hold the same portfolio, each firm's weight is its market value divided by the value of all firms: w_i = V_i / ΣV (value = shares × price).
+
+**Security market line (CAPM).** With beta as risk measure:
+- Expected return :: r_i = r_f + β_i·(r_m − r_f)
+- Excess-return form :: r_i − r_f = β_i·(r_m − r_f)
+- Reading the SML :: a stock above the line earns more than its beta requires (good buy), below the line less
+- Only beta matters :: two portfolios with the same beta should have the same expected return, whatever else they are sorted on (even "firms with EBS employees vs the rest")
+
+**Beta stability and precision.** Betas estimated on 2016–2021 and 2021–2026 data differ; sorted into ten beta classes, stocks drift towards the middle five years later. R² = share of a stock's variation explained by the market. 95% range: beta ± 1.96 × standard error (SE = σ/√n).
+
+**Beyond the CAPM — Fama–French (+ momentum):** r_i − r_f = β_i·(r_m − r_f) + b_SMB·SMB + b_HML·HML + b_UMD·UMD
+- SMB :: small minus big firms
+- HML :: high minus low book-to-market (value minus growth)
+- UMD :: up minus down = momentum; past winners keep outperforming losers by about 1% a month (Jegadeesh & Titman 1993, 1999)
+
+**Project betas.**
+- Cyclical projects (airlines, luxury, tourism, restaurants) :: high beta; food, tobacco, baby products :: low beta
+- Operating leverage :: PV(R) = PV(CF) + PV(FC) + PV(VC). Fixed costs do not move with the market (β = 0), variable costs move with revenue → **more fixed costs, higher beta of the cash flows**
+- Don't be fooled by diversifiable risk :: only market risk enters the discount rate
+- Discount rate depends on the **project's** risk, not on the company: judge each project against the SML at its own beta, not against the company-wide rate (12.9% in the slide example). Graham & Harvey (2001): 58.8% of CFOs always or almost always use the company-wide rate — wrong for projects with different risk
+
+**Class 10 recap (exam-relevant reminders).**
+- Continuous compounding e^(rt) only for rates quoted that way; US Treasury (CMT) yields are quoted with interest twice a year
+- A bond is a bundle of zeros: discount each payment at the rate for its date. Duration = weighted average time to the payments; modified duration = duration / (1 + yield) ≈ % price change for a 1-point yield change
+- Growing perpetuity with g ≥ r has infinite value (ASS project: 10% growth vs 7% cost of capital)
+- Forward rate: (1 + r3)³ = (1 + r2)²·(1 + f2,3); with r2 = 4%, r3 = 5% → f ≈ 7.03%
+- Real rate: (1 + nominal) = (1 + real)·(1 + inflation)
+- Stocks: DDM, Gordon growth P0 = Div1/(r − g), g = ROE × plowback (8.33 dividend, plowback 40%, ROE 25% → Div1 = 5.00, g = 10%); value = PV(near-term FCF) + PV(horizon value)
+- IRR pitfalls, EAC for machines with different lives
+
+**Exam rules (Class 10).** You may bring **one A4 sheet**, printed or handwritten on both sides, only with content for this exam; it is **handed in with the exam**. Points next to each question = minutes. Karapandža: read his e-book first, then Brealey/Myers, and solve the book's problems — "Unfortunately I cannot learn instead of you!"`,
+cards:[
+{q:R`Portfolio variance with N stocks: how many terms?`, a:R`N × N box: N variance terms on the diagonal, N² − N covariance terms off it. 100 stocks → 100 + 9,900. With equal weights the variance approaches the average covariance.`},
+{q:R`Two-stock portfolio variance`, a:R`w1²σ1² + w2²σ2² + 2·w1·w2·ρ·σ1·σ2`},
+{q:R`Beta: definition and formula`, a:R`Sensitivity of a stock's return to the market return = slope of the regression on the market = cov(r_i, r_m)/σ_m² = ρ·σ_i/σ_m. Market beta = 1.`},
+{q:R`CAPM / SML`, a:R`r_i = r_f + β_i·(r_m − r_f). Above the line: earns more than its beta requires.`},
+{q:R`Capital market line`, a:R`Mixing bills (σ = 0) with risky stocks gives a straight line: return r_f + (1 − x)(r − r_f), risk (1 − x)σ. Best risky mix = market portfolio.`},
+{q:R`Fama–French factors`, a:R`Market, SMB (small minus big), HML (high minus low book-to-market), plus UMD momentum (about 1% a month).`},
+{q:R`Operating leverage and beta`, a:R`Fixed costs have β = 0, variable costs move with revenue → more fixed costs = higher beta of the cash flows.`},
+{q:R`Which discount rate for a project?`, a:R`The rate for the project's own beta on the SML — not the company-wide rate (58.8% of CFOs get this wrong).`},
+{q:R`Exam aids (DT)`, a:R`One A4 sheet, both sides, printed or handwritten, handed in with the exam. Points = minutes.`}
+],
+quiz:[
+{q:R`r_f = 3%, expected market return 8%, β = 1.5. What is the CAPM expected return?`, opts:[R`10.5%`,R`12%`,R`7.5%`,R`15%`], correct:0, exp:R`3% + 1.5 × (8% − 3%) = 10.5%.`},
+{q:R`A portfolio holds 50 stocks. How many off-diagonal (covariance) boxes does its variance box have?`, opts:[R`2,450`,R`2,500`,R`50`,R`1,225`], correct:0, exp:R`N² − N = 2,500 − 50 = 2,450 (each pair appears twice).`},
+{q:R`What happens to the variance of an equally weighted portfolio as N grows very large?`, opts:[R`It approaches the average covariance`,R`It goes to zero`,R`It approaches the average variance`,R`It grows without limit`], correct:0, exp:R`Diversification removes unique risk only; market risk (covariance) remains.`},
+{q:R`A stock plots above the security market line. What does that mean?`, opts:[R`It earns more than its beta requires`,R`Its beta is above 1`,R`It is riskier than the market`,R`It earns less than its beta requires`], correct:0, exp:R`Above the SML = positive alpha.`},
+{q:R`A firm with a company-wide cost of capital of 12.9% evaluates a low-beta project. Which rate should it use?`, opts:[R`The SML rate for the project's own beta`,R`12.9%, the company-wide rate`,R`The risk-free rate`,R`The IRR of the project`], correct:0, exp:R`The required return depends on the project, not on the company that undertakes it.`},
+{q:R`Two otherwise identical projects differ only in their share of fixed costs. Which has the higher beta?`, opts:[R`The one with more fixed costs`,R`The one with fewer fixed costs`,R`Both the same`,R`Cannot be said`], correct:0, exp:R`Operating leverage: fixed costs (β = 0) must be paid in bad times too, so cash flows swing more with the market.`},
+{q:R`An estimated beta is 1.2 with standard error 0.1. What is the 95% range?`, opts:[R`About 1.00 to 1.40`,R`1.1 to 1.3`,R`0.2 to 2.2`,R`1.2 exactly`], correct:0, exp:R`1.2 ± 1.96 × 0.1 = 1.004 to 1.396.`},
+{q:R`What may you bring to the DT exam?`, opts:[R`One A4 sheet, both sides, handed in with the exam`,R`Any notes`,R`Nothing`,R`The e-book`], correct:0, exp:R`Class 10 slide: printed or handwritten, only content for this exam, submitted with the exam.`}
+]},
 {id:'dt-c11', ch:11, title:'Decision Theory: Rules under Uncertainty & Risk', date:'Class 11 (1 Dec)', drills:['dec'],
 examWeight:'The decision-theory part of the exam: 30 of 90 points, and a decision-rule task comes with 100% certainty. Build the outcome matrix, cross out dominated actions, then Maximin, Maximax, Hurwicz, Laplace (no probabilities) and expected value / expected utility (with probabilities). This was the last new exam material; the remaining classes are exam strategy.',
 summary:R`**Source:** recording of the 1 Dec lecture (not filmed, no video) plus the new Class 11 slides on Canvas, where slide 5 shows what the exam asks.
@@ -1238,7 +1315,22 @@ summary:R`**Source:** "New Slides Class12.pdf" (Problem Solving Session 2, 4 Dec
 - Matrix :: lease 100 240 / 240 / 240 / 240 · lease 200 180 / 280 / 280 / 280 · lease 300 120 / 220 / 320 / 320 · lease 400 60 / 160 / 260 / 360 · flexible 215 / 240 / 240 / 240 → **flexible dominated by lease 100**
 - Rules :: maximin **lease 100** · maximax **lease 400** · Hurwicz α = 0.7 **lease 400** (270) · Laplace **lease 200** (255; lease 400 is worst with 210) · EV **lease 200** (260) · E(√W) **lease 200** (16.07)
 
-**Summary of the three examples:** a dominant alternative wins every rule; remove dominated ones first; Hurwicz looks at two outcomes, Laplace and the expected value at all of them.`,
+**Summary of the three examples:** a dominant alternative wins every rule; remove dominated ones first; Hurwicz looks at two outcomes, Laplace and the expected value at all of them.
+
+**In class 4 Dec (from the recording) — what Karapandža said about the exam:**
+- Certain topics :: four problem types come with 100% certainty and make up about two-thirds of the exam: **decision theory (about 25 P)**, a **complicated cash-flow stream**, **bond pricing**, and a **portfolio of 3 stocks (risk and return)**. Points per topic are averages over past years (24 vs 25), not a promise
+- Points = minutes :: the points next to a question equal the expected minutes; a 2-point question that seems to need 10–15 minutes means your approach (or the question) is wrong — skip it
+- Marking :: some questions are MC, some need written work. Mark answers unambiguously; several or unclear marks = 0, no negotiation. A wrong mark with no work shown = 0; shown work with a calculator typo can still earn points. A correct calculation that is not marked still gets full points, but mark anyway
+- Bold totals :: in multi-part questions the bold total (e.g. Question 6, 15 P) is split among the sub-parts, they do not add on top
+- Errors in the exam :: compensated only up to that problem's points
+- Read carefully :: if the given value is already a present value (700), then 700 − 250 = 450; discounting again gives the distractor 349.13
+- Compounding :: "10%" means nothing without the convention. Effective annual: USD 100 → 110 after 1 year. Nominal annual with semiannual compounding: divide by 2, power = number of half-years (US Treasuries: 2-year 4.84% → (1 + 0.0484/2)^4; 10-year 5.06% → power 20). Daily: 100·(1 + 0.1/365)^(365·4)
+- Forward rate :: fixed today for a future loan; from (1 + R11)^11 = (1 + R10)^10 · (1 + f)
+- Portfolio :: value-weighted weights = shares × price / total value (example 33.3% / 40% / 26.67% with returns 12% / 8% / 15%); variance from the 3×3 matrix: diagonal w²σ², off-diagonal pairs 2·w1·w2·ρ·σ1·σ2; correlations are given; at most three stocks
+- Decision theory :: standard — build the outcome matrix from the text, then apply the rules (maximin, maximax …)
+- IRR :: cannot be solved by hand — plug each MC option into the NPV and pick the one that gives 0 (invest 1,000, receive 500 / 500 / 1,000 → about 38.4%)
+- Cash-flow streams :: perpetuity, growing perpetuity, annuity, growing annuity — first pick the formula. Formulas assume the first payment in year 1; for a later start they give the value one period before the first payment, then discount further. T = number of cash flows, not the year of the last payment. Growing perpetuity only works if r > g
+- Next class :: solving real past exams (probably two)`,
 cards:[
 {q:R`Which question types came in 8 of 8 exams?`, a:R`Project cash flows / NPV, real vs nominal rates and compounding, and the three-stock portfolio (weights, E(r), σ).`},
 {q:R`Perpetuity with the first payment today`, a:R`$PV = C + C/r$. With a monthly payment use the monthly rate (nominal ÷ 12).`},

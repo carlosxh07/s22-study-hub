@@ -1,0 +1,1111 @@
+[
+{
+"id": "w1-e1",
+"week": 1,
+"n": 1,
+"title": "Vector Operations",
+"nosol": false,
+"extra": false,
+"q": "ex/w1-e1-q.png",
+"a": "ex/w1-e1-a.png"
+},
+{
+"id": "w1-e2",
+"week": 1,
+"n": 2,
+"title": "Linear Independence",
+"nosol": true,
+"extra": false,
+"q": "ex/w1-e2-q.png"
+},
+{
+"id": "w1-e3",
+"week": 1,
+"n": 3,
+"title": "Linear Independence",
+"nosol": true,
+"extra": false,
+"q": "ex/w1-e3-q.png"
+},
+{
+"id": "w1-e4",
+"week": 1,
+"n": 4,
+"title": "Algebra of Matrices",
+"nosol": false,
+"extra": false,
+"q": "ex/w1-e4-q.png",
+"a": "ex/w1-e4-a.png"
+},
+{
+"id": "w1-e5",
+"week": 1,
+"n": 5,
+"title": "Algebra of Matrices",
+"nosol": false,
+"extra": false,
+"q": "ex/w1-e5-q.png",
+"a": "ex/w1-e5-a.png"
+},
+{
+"id": "w1-e6",
+"week": 1,
+"n": 6,
+"title": "Algebra of Matrices",
+"nosol": false,
+"extra": false,
+"q": "ex/w1-e6-q.png",
+"a": "ex/w1-e6-a.png"
+},
+{
+"id": "w1-e7",
+"week": 1,
+"n": 7,
+"title": "Algebra of Matrices",
+"nosol": false,
+"extra": false,
+"q": "ex/w1-e7-q.png",
+"a": "ex/w1-e7-a.png"
+},
+{
+"id": "w1-e8",
+"week": 1,
+"n": 8,
+"title": "Economic Application of Matrices",
+"nosol": false,
+"extra": false,
+"q": "ex/w1-e8-q.png",
+"a": "ex/w1-e8-a.png"
+},
+{
+"id": "w1-e9",
+"week": 1,
+"n": 9,
+"title": "Supply Chain Management",
+"nosol": true,
+"extra": false,
+"q": "ex/w1-e9-q.png"
+},
+{
+"id": "w1-e10",
+"week": 1,
+"n": 10,
+"title": "Linear Independence",
+"nosol": false,
+"extra": false,
+"q": "ex/w1-e10-q.png",
+"a": "ex/w1-e10-a.png"
+},
+{
+"id": "w1-e11",
+"week": 1,
+"n": 11,
+"title": "Algebra of Matrices",
+"nosol": false,
+"extra": false,
+"q": "ex/w1-e11-q.png",
+"a": "ex/w1-e11-a.png"
+},
+{
+"id": "w1-e12",
+"week": 1,
+"n": 12,
+"title": "Algebra of Matrices",
+"nosol": false,
+"extra": false,
+"q": "ex/w1-e12-q.png",
+"a": "ex/w1-e12-a.png"
+},
+{
+"id": "w1-e13",
+"week": 1,
+"n": 13,
+"title": "Algebra of Matrices",
+"nosol": true,
+"extra": false,
+"q": "ex/w1-e13-q.png"
+},
+{
+"id": "w1-e14",
+"week": 1,
+"n": 14,
+"title": "Algebra of Matrices",
+"nosol": false,
+"extra": false,
+"q": "ex/w1-e14-q.png",
+"a": "ex/w1-e14-a.png"
+},
+{
+"id": "w1-e15",
+"week": 1,
+"n": 15,
+"title": "Algebra of Matrices",
+"nosol": false,
+"extra": false,
+"q": "ex/w1-e15-q.png",
+"a": "ex/w1-e15-a.png"
+},
+{
+"id": "w2-e1",
+"week": 2,
+"n": 1,
+"title": "Solvability of Linear Equations",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e1-q.png",
+"a": "ex/w2-e1-a.png"
+},
+{
+"id": "w2-e2",
+"week": 2,
+"n": 2,
+"title": "Gaussian Algorithm",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e2-q.png",
+"a": "ex/w2-e2-a.png"
+},
+{
+"id": "w2-e3",
+"week": 2,
+"n": 3,
+"title": "Gaussian Algorithm",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e3-q.png",
+"a": "ex/w2-e3-a.png"
+},
+{
+"id": "w2-e4",
+"week": 2,
+"n": 4,
+"title": "Gaussian Algorithm",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e4-q.png",
+"a": "ex/w2-e4-a.png"
+},
+{
+"id": "w2-e5",
+"week": 2,
+"n": 5,
+"title": "Gaussian Algorithm",
+"nosol": true,
+"extra": false,
+"q": "ex/w2-e5-q.png"
+},
+{
+"id": "w2-e6",
+"week": 2,
+"n": 6,
+"title": "Solvability of Linear Equations",
+"nosol": true,
+"extra": false,
+"q": "ex/w2-e6-q.png"
+},
+{
+"id": "w2-e7",
+"week": 2,
+"n": 7,
+"title": "Systems of Linear Equations",
+"nosol": true,
+"extra": false,
+"q": "ex/w2-e7-q.png"
+},
+{
+"id": "w2-e8",
+"week": 2,
+"n": 8,
+"title": "Matrices and Ranks",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e8-q.png",
+"a": "ex/w2-e8-a.png"
+},
+{
+"id": "w2-e9",
+"week": 2,
+"n": 9,
+"title": "Matrices and Ranks",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e9-q.png",
+"a": "ex/w2-e9-a.png"
+},
+{
+"id": "w2-e10",
+"week": 2,
+"n": 10,
+"title": "Solvability of Linear Equations",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e10-q.png",
+"a": "ex/w2-e10-a.png"
+},
+{
+"id": "w2-e11",
+"week": 2,
+"n": 11,
+"title": "Solvability of Linear Equations",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e11-q.png",
+"a": "ex/w2-e11-a.png"
+},
+{
+"id": "w2-e12",
+"week": 2,
+"n": 12,
+"title": "Gaussian Algorithm",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e12-q.png",
+"a": "ex/w2-e12-a.png"
+},
+{
+"id": "w2-e13",
+"week": 2,
+"n": 13,
+"title": "Gaussian Algorithm",
+"nosol": true,
+"extra": false,
+"q": "ex/w2-e13-q.png"
+},
+{
+"id": "w2-e14",
+"week": 2,
+"n": 14,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e14-q.png",
+"a": "ex/w2-e14-a.png"
+},
+{
+"id": "w2-e15",
+"week": 2,
+"n": 15,
+"title": "Solvability of Linear Equations",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e15-q.png",
+"a": "ex/w2-e15-a.png"
+},
+{
+"id": "w2-e16",
+"week": 2,
+"n": 16,
+"title": "Solvability of Linear Equations",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e16-q.png",
+"a": "ex/w2-e16-a.png"
+},
+{
+"id": "w2-e17",
+"week": 2,
+"n": 17,
+"title": "Solvability of Linear Equations",
+"nosol": true,
+"extra": false,
+"q": "ex/w2-e17-q.png"
+},
+{
+"id": "w2-e18",
+"week": 2,
+"n": 18,
+"title": "Solvability of Linear Equations",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e18-q.png",
+"a": "ex/w2-e18-a.png"
+},
+{
+"id": "w2-e19",
+"week": 2,
+"n": 19,
+"title": "Solvability of Linear Equations",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e19-q.png",
+"a": "ex/w2-e19-a.png"
+},
+{
+"id": "w2-e20",
+"week": 2,
+"n": 20,
+"title": "Linear Independence",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e20-q.png",
+"a": "ex/w2-e20-a.png"
+},
+{
+"id": "w2-e21",
+"week": 2,
+"n": 21,
+"title": "System of Linear Equations",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e21-q.png",
+"a": "ex/w2-e21-a.png"
+},
+{
+"id": "w2-e22",
+"week": 2,
+"n": 22,
+"title": "Solving Linear Equations",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e22-q.png",
+"a": "ex/w2-e22-a.png"
+},
+{
+"id": "w2-e23",
+"week": 2,
+"n": 23,
+"title": "Dynamic Market Shares",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e23-q.png",
+"a": "ex/w2-e23-a.png"
+},
+{
+"id": "w2-e24",
+"week": 2,
+"n": 24,
+"title": "System of Linear Equations",
+"nosol": false,
+"extra": false,
+"q": "ex/w2-e24-q.png",
+"a": "ex/w2-e24-a.png"
+},
+{
+"id": "w2-e24x",
+"week": 2,
+"n": 24,
+"title": "Exercise (not relevant for the exam)",
+"nosol": false,
+"extra": true,
+"q": "ex/w2-e24x-q.png",
+"a": "ex/w2-e24x-a.png"
+},
+{
+"id": "w2-e0x",
+"week": 2,
+"n": 0,
+"title": "Exercise (not relevant for the exam): GMAT Exercises",
+"nosol": false,
+"extra": true,
+"q": "ex/w2-e0x-q.png",
+"a": "ex/w2-e0x-a.png"
+},
+{
+"id": "w3-e1",
+"week": 3,
+"n": 1,
+"title": "Basic Solutions",
+"nosol": false,
+"extra": false,
+"q": "ex/w3-e1-q.png",
+"a": "ex/w3-e1-a.png"
+},
+{
+"id": "w3-e2",
+"week": 3,
+"n": 2,
+"title": "Basic Solution",
+"nosol": true,
+"extra": false,
+"q": "ex/w3-e2-q.png"
+},
+{
+"id": "w3-e3",
+"week": 3,
+"n": 3,
+"title": "Economic Exercise",
+"nosol": true,
+"extra": false,
+"q": "ex/w3-e3-q.png"
+},
+{
+"id": "w3-e4",
+"week": 3,
+"n": 4,
+"title": "Underdetermined Systems",
+"nosol": false,
+"extra": false,
+"q": "ex/w3-e4-q.png",
+"a": "ex/w3-e4-a.png"
+},
+{
+"id": "w3-e5",
+"week": 3,
+"n": 5,
+"title": "Underdetermined Systems",
+"nosol": false,
+"extra": false,
+"q": "ex/w3-e5-q.png",
+"a": "ex/w3-e5-a.png"
+},
+{
+"id": "w4-e1",
+"week": 4,
+"n": 1,
+"title": "Inversion of Matrices",
+"nosol": false,
+"extra": false,
+"q": "ex/w4-e1-q.png",
+"a": "ex/w4-e1-a.png"
+},
+{
+"id": "w4-e2",
+"week": 4,
+"n": 2,
+"title": "Inversion of Matrices",
+"nosol": false,
+"extra": false,
+"q": "ex/w4-e2-q.png",
+"a": "ex/w4-e2-a.png"
+},
+{
+"id": "w4-e3",
+"week": 4,
+"n": 3,
+"title": "Equations of Matrices",
+"nosol": false,
+"extra": false,
+"q": "ex/w4-e3-q.png",
+"a": "ex/w4-e3-a.png"
+},
+{
+"id": "w4-e4",
+"week": 4,
+"n": 4,
+"title": "Equations with Matrices",
+"nosol": false,
+"extra": false,
+"q": "ex/w4-e4-q.png",
+"a": "ex/w4-e4-a.png"
+},
+{
+"id": "w4-e5",
+"week": 4,
+"n": 5,
+"title": "Inversion of Matrices",
+"nosol": false,
+"extra": false,
+"q": "ex/w4-e5-q.png",
+"a": "ex/w4-e5-a.png"
+},
+{
+"id": "w4-e6",
+"week": 4,
+"n": 6,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w4-e6-q.png",
+"a": "ex/w4-e6-a.png"
+},
+{
+"id": "w4-e7",
+"week": 4,
+"n": 7,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w4-e7-q.png",
+"a": "ex/w4-e7-a.png"
+},
+{
+"id": "w4-e8",
+"week": 4,
+"n": 8,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w4-e8-q.png",
+"a": "ex/w4-e8-a.png"
+},
+{
+"id": "w4-e9",
+"week": 4,
+"n": 9,
+"title": "Investment Banking",
+"nosol": false,
+"extra": false,
+"q": "ex/w4-e9-q.png",
+"a": "ex/w4-e9-a.png"
+},
+{
+"id": "w4-e10",
+"week": 4,
+"n": 10,
+"title": "Determinants and Laplace",
+"nosol": false,
+"extra": false,
+"q": "ex/w4-e10-q.png",
+"a": "ex/w4-e10-a.png"
+},
+{
+"id": "w4-e11",
+"week": 4,
+"n": 11,
+"title": "Cramer\u2019s Rule",
+"nosol": false,
+"extra": false,
+"q": "ex/w4-e11-q.png",
+"a": "ex/w4-e11-a.png"
+},
+{
+"id": "w4-e12",
+"week": 4,
+"n": 12,
+"title": "Cramer\u2019s Rule",
+"nosol": false,
+"extra": false,
+"q": "ex/w4-e12-q.png",
+"a": "ex/w4-e12-a.png"
+},
+{
+"id": "w4-e13",
+"week": 4,
+"n": 13,
+"title": "Cramer\u2019s Rule",
+"nosol": false,
+"extra": false,
+"q": "ex/w4-e13-q.png",
+"a": "ex/w4-e13-a.png"
+},
+{
+"id": "w4-e14",
+"week": 4,
+"n": 14,
+"title": "Cramer\u2019s Rule",
+"nosol": false,
+"extra": false,
+"q": "ex/w4-e14-q.png",
+"a": "ex/w4-e14-a.png"
+},
+{
+"id": "w4-e15",
+"week": 4,
+"n": 15,
+"title": "Algebra of Matrices",
+"nosol": false,
+"extra": false,
+"q": "ex/w4-e15-q.png",
+"a": "ex/w4-e15-a.png"
+},
+{
+"id": "w4-e15x",
+"week": 4,
+"n": 15,
+"title": "Exercise (not relevant for the exam)",
+"nosol": false,
+"extra": true,
+"q": "ex/w4-e15x-q.png",
+"a": "ex/w4-e15x-a.png"
+},
+{
+"id": "w5-e1",
+"week": 5,
+"n": 1,
+"title": "Definite Forms",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e1-q.png",
+"a": "ex/w5-e1-a.png"
+},
+{
+"id": "w5-e2",
+"week": 5,
+"n": 2,
+"title": "Definite Forms",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e2-q.png",
+"a": "ex/w5-e2-a.png"
+},
+{
+"id": "w5-e3",
+"week": 5,
+"n": 3,
+"title": "Bordered Hessian Matrix",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e3-q.png",
+"a": "ex/w5-e3-a.png"
+},
+{
+"id": "w5-e4",
+"week": 5,
+"n": 4,
+"title": "Extrema with the Hessian Determinant",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e4-q.png",
+"a": "ex/w5-e4-a.png"
+},
+{
+"id": "w5-e5",
+"week": 5,
+"n": 5,
+"title": "Hessian Determinant",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e5-q.png",
+"a": "ex/w5-e5-a.png"
+},
+{
+"id": "w5-e6",
+"week": 5,
+"n": 6,
+"title": "Hessian Determinant",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e6-q.png",
+"a": "ex/w5-e6-a.png"
+},
+{
+"id": "w5-e7",
+"week": 5,
+"n": 7,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e7-q.png",
+"a": "ex/w5-e7-a.png"
+},
+{
+"id": "w5-e8",
+"week": 5,
+"n": 8,
+"title": "Hessian Determinant",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e8-q.png",
+"a": "ex/w5-e8-a.png"
+},
+{
+"id": "w5-e9",
+"week": 5,
+"n": 9,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e9-q.png",
+"a": "ex/w5-e9-a.png"
+},
+{
+"id": "w5-e10",
+"week": 5,
+"n": 10,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e10-q.png",
+"a": "ex/w5-e10-a.png"
+},
+{
+"id": "w5-e11",
+"week": 5,
+"n": 11,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e11-q.png",
+"a": "ex/w5-e11-a.png"
+},
+{
+"id": "w5-e12",
+"week": 5,
+"n": 12,
+"title": "Lagrange Function and Hessian",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e12-q.png",
+"a": "ex/w5-e12-a.png"
+},
+{
+"id": "w5-e13",
+"week": 5,
+"n": 13,
+"title": "Minimum Variance Portfolio",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e13-q.png",
+"a": "ex/w5-e13-a.png"
+},
+{
+"id": "w5-e13x",
+"week": 5,
+"n": 13,
+"title": "Exercise (not relevant for the exam): Minimum Variance Port-",
+"nosol": false,
+"extra": true,
+"q": "ex/w5-e13x-q.png",
+"a": "ex/w5-e13x-a.png"
+},
+{
+"id": "w5-e14",
+"week": 5,
+"n": 14,
+"title": "Minimum Variance Portfolio",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e14-q.png",
+"a": "ex/w5-e14-a.png"
+},
+{
+"id": "w5-e14x",
+"week": 5,
+"n": 14,
+"title": "Exercise (not relevant for the exam): Minimum Variance Port-",
+"nosol": false,
+"extra": true,
+"q": "ex/w5-e14x-q.png",
+"a": "ex/w5-e14x-a.png"
+},
+{
+"id": "w5-e15",
+"week": 5,
+"n": 15,
+"title": "Eigenvalues",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e15-q.png",
+"a": "ex/w5-e15-a.png"
+},
+{
+"id": "w5-e16",
+"week": 5,
+"n": 16,
+"title": "Eigenvalues",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e16-q.png",
+"a": "ex/w5-e16-a.png"
+},
+{
+"id": "w5-e17",
+"week": 5,
+"n": 17,
+"title": "Eigenvalues",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e17-q.png",
+"a": "ex/w5-e17-a.png"
+},
+{
+"id": "w5-e18",
+"week": 5,
+"n": 18,
+"title": "Constrained Optimization",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e18-q.png",
+"a": "ex/w5-e18-a.png"
+},
+{
+"id": "w5-e19",
+"week": 5,
+"n": 19,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w5-e19-q.png",
+"a": "ex/w5-e19-a.png"
+},
+{
+"id": "w6-e1",
+"week": 6,
+"n": 1,
+"title": "Simplex Method",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e1-q.png",
+"a": "ex/w6-e1-a.png"
+},
+{
+"id": "w6-e2",
+"week": 6,
+"n": 2,
+"title": "Simplex Method",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e2-q.png",
+"a": "ex/w6-e2-a.png"
+},
+{
+"id": "w6-e3",
+"week": 6,
+"n": 3,
+"title": "Simplex Method",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e3-q.png",
+"a": "ex/w6-e3-a.png"
+},
+{
+"id": "w6-e4",
+"week": 6,
+"n": 4,
+"title": "Simplex Method",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e4-q.png",
+"a": "ex/w6-e4-a.png"
+},
+{
+"id": "w6-e5",
+"week": 6,
+"n": 5,
+"title": "Simplex Method",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e5-q.png",
+"a": "ex/w6-e5-a.png"
+},
+{
+"id": "w6-e6",
+"week": 6,
+"n": 6,
+"title": "Simplex Method",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e6-q.png",
+"a": "ex/w6-e6-a.png"
+},
+{
+"id": "w6-e7",
+"week": 6,
+"n": 7,
+"title": "Economic Exercise and Simplex Method",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e7-q.png",
+"a": "ex/w6-e7-a.png"
+},
+{
+"id": "w6-e8",
+"week": 6,
+"n": 8,
+"title": "Simplex Method",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e8-q.png",
+"a": "ex/w6-e8-a.png"
+},
+{
+"id": "w6-e9",
+"week": 6,
+"n": 9,
+"title": "Economic Exercise and Simplex Method",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e9-q.png",
+"a": "ex/w6-e9-a.png"
+},
+{
+"id": "w6-e10",
+"week": 6,
+"n": 10,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e10-q.png",
+"a": "ex/w6-e10-a.png"
+},
+{
+"id": "w6-e11",
+"week": 6,
+"n": 11,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e11-q.png",
+"a": "ex/w6-e11-a.png"
+},
+{
+"id": "w6-e12",
+"week": 6,
+"n": 12,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e12-q.png",
+"a": "ex/w6-e12-a.png"
+},
+{
+"id": "w6-e13",
+"week": 6,
+"n": 13,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e13-q.png",
+"a": "ex/w6-e13-a.png"
+},
+{
+"id": "w6-e14",
+"week": 6,
+"n": 14,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e14-q.png",
+"a": "ex/w6-e14-a.png"
+},
+{
+"id": "w6-e15",
+"week": 6,
+"n": 15,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e15-q.png",
+"a": "ex/w6-e15-a.png"
+},
+{
+"id": "w6-e16",
+"week": 6,
+"n": 16,
+"title": "Simplex Method",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e16-q.png",
+"a": "ex/w6-e16-a.png"
+},
+{
+"id": "w6-e17",
+"week": 6,
+"n": 17,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e17-q.png",
+"a": "ex/w6-e17-a.png"
+},
+{
+"id": "w6-e18",
+"week": 6,
+"n": 18,
+"title": "Simplex Method",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e18-q.png",
+"a": "ex/w6-e18-a.png"
+},
+{
+"id": "w6-e19",
+"week": 6,
+"n": 19,
+"title": "",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e19-q.png",
+"a": "ex/w6-e19-a.png"
+},
+{
+"id": "w6-e20",
+"week": 6,
+"n": 20,
+"title": "Simplex Method",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e20-q.png",
+"a": "ex/w6-e20-a.png"
+},
+{
+"id": "w6-e21",
+"week": 6,
+"n": 21,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e21-q.png",
+"a": "ex/w6-e21-a.png"
+},
+{
+"id": "w6-e22",
+"week": 6,
+"n": 22,
+"title": "Simplex Method",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e22-q.png",
+"a": "ex/w6-e22-a.png"
+},
+{
+"id": "w6-e23",
+"week": 6,
+"n": 23,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e23-q.png",
+"a": "ex/w6-e23-a.png"
+},
+{
+"id": "w6-e24",
+"week": 6,
+"n": 24,
+"title": "Simplex Method",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e24-q.png",
+"a": "ex/w6-e24-a.png"
+},
+{
+"id": "w6-e25",
+"week": 6,
+"n": 25,
+"title": "Economic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e25-q.png",
+"a": "ex/w6-e25-a.png"
+},
+{
+"id": "w6-e26",
+"week": 6,
+"n": 26,
+"title": "Linear Optimization",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e26-q.png",
+"a": "ex/w6-e26-a.png"
+},
+{
+"id": "w6-e27",
+"week": 6,
+"n": 27,
+"title": "Linear Optimization",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e27-q.png",
+"a": "ex/w6-e27-a.png"
+},
+{
+"id": "w6-e28",
+"week": 6,
+"n": 28,
+"title": "Linear Optimization",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e28-q.png",
+"a": "ex/w6-e28-a.png"
+},
+{
+"id": "w6-e29",
+"week": 6,
+"n": 29,
+"title": "Logistic Exercise",
+"nosol": false,
+"extra": false,
+"q": "ex/w6-e29-q.png",
+"a": "ex/w6-e29-a.png"
+}
+]

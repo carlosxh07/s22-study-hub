@@ -80,7 +80,17 @@ const MKCB_GUESTS = [
   {id:'mk-groupone', subj:'Marketing', date:'Fri 20 Nov', who:'Daniel Hagemeier, multiple entrepreneur & CEO of group.one', topic:'(topic not announced yet)', link:''},
   {id:'cb-oracle', subj:'Consumer Behaviour', date:'Mon 23 Nov', who:'Dr. Philip Bradonjic, Oracle', topic:'The Impact of Technology & AI on Consumer Behavior', link:'Reading LS 7 (humans or AI as recommenders) · summary from the recording: page "Guest Talk Oracle"'},
   {id:'mk-dhl', subj:'Marketing', date:'Mon 30 Nov', who:'Simon Buehler, Global Employer Branding Lead at DHL', topic:'(employer branding — topic not announced yet)', link:''},
-  {id:'mk-jvm', subj:'Marketing', date:'Mon 7 Dec', who:'Carl Kuhn, Head of Esports & board member at Jung von Matt SPORTS', topic:'(topic not announced yet)', link:''}
+  {id:'mk-jvm', subj:'Marketing', date:'Mon 7 Dec', who:'Carl Kuhn, Head of Esports & board member at Jung von Matt SPORTS', topic:'Why brands use agencies — sports & gaming marketing (JvM)', link:'Lecture 1 (marketing goals), integrated communication / funnel (mk-6), brand positioning',
+   sum:R`**Summary from the recording (7 Dec):**
+- Jung von Matt :: founded 1991, still 100% independent (fast decisions vs conglomerate agencies reporting to the US); 1,200 people, 70 at JvM Sports. Trojan-horse logo = a good communication idea must be let in voluntarily (early content marketing instead of pushing banners). Motto "We remain dissatisfied" — never settle for the first idea, not even the client's
+- Why agencies :: in-house teams are strong on finance but weaker on creativity and youth culture
+- Goal cascade :: business goals (profit) → marketing goals → campaign goals (the agency's focus)
+- Rational vs emotional :: rational messages (discounts, Black Friday) give a short uplift, then a dip; emotional priming (Nike) builds willingness to pay a premium
+- Funnel :: awareness → likability → desire / consideration → action → repeat purchase → advocacy; influencers target advocacy because creators feel like friends
+- Why sports & esports :: emotional engagement, access to communities, pop-culture relevance, built-in targeting via fan bases, low cost per mille vs TV. A logo alone fails (crowded Formula One car) — brands need a story and the right placements
+- Six-step agency process :: analysis → strategy / objectives → brand positioning in the space → creative concept → detailed concept & execution (most time: partners, insurance, approvals; production outsourced) → reporting
+- Cases :: Adidas pink away shirt (anticipated hate comments built into the campaign); FIFA eWorld Cup sub-brand (fans trust FIFA as a reliable tournament body); Sparkasse gaming since 2021 — streamer "Sparkasse Henno", app turning in-game spending into real money, Fortnite horror island "Schwein gehabt" → **brand retention among German gamers doubled** (effectiveness award)
+- Warning :: no bandwagon posts without a goal (brands' pastel GTA 6 posts)`}
 ];
 const MKCB_GUEST_FIELDS = [
   ['core', 'Core message in one sentence'],
@@ -95,6 +105,7 @@ function buildMKCBGuest(){
     div.innerHTML = `<div class="page-header"><div class="eyebrow">${icon('doc')} Practice · exam 16 Dec</div><h2>Guest Talks</h2><p>The exam includes questions on the guest talks, and their slides might not be shared. Take notes during each talk in the five fields below — they are saved on this device. Afterwards, send your notes to Claude: they become summaries and exam-format questions in the hub. Attendance in person also earns the participation points (scan the QR code).</p></div>
       <div class="page-body">${MKCB_GUESTS.map(g=>{ const n = notes()[g.id] || {}; const filled = MKCB_GUEST_FIELDS.filter(([k])=>(n[k]||'').trim()).length;
         return `<details class="drill-card glass mkcb-guest" data-g="${g.id}"><summary><span class="qtag">${esc(g.subj)} · ${esc(g.date)}${filled?` · ${filled}/5 fields noted`:''}</span><h3 style="margin:4px 0 2px">${esc(g.topic)}</h3><p style="margin:0;color:var(--ink-soft)">${esc(g.who)}${g.link?` · links to: ${esc(g.link)}`:''}</p></summary>
+          ${g.sum?`<div class="bk-tut-intro glass">${bkRich(g.sum)}</div>`:''}
           ${MKCB_GUEST_FIELDS.map(([k,l])=>`<label class="mkcb-field"><span>${esc(l)}</span><textarea class="bk-tut-ans" rows="2" data-k="${k}" placeholder="…">${esc(n[k]||'')}</textarea></label>`).join('')}
         </details>`; }).join('')}</div>`;
     div.addEventListener('input', ev=>{
