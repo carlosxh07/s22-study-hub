@@ -8793,12 +8793,12 @@ const CB_SESSIONS = [
   {n:4, date:'Fri 30 Oct', title:'LS 3 · Perception & Sensory Marketing', topic:'cb-3', reading:'cb-r3'},
   {n:5, date:'Wed 4 Nov', title:'LS 4 · Marketing Analytics', topic:'cb-4', reading:'cb-r4'},
   {n:'6+7', date:'Tue 10 Nov', title:'Guest talk: "The Power of A and B testing" — Florian Knieß, co-founder & CRO/CMO, Aybee · ONLINE ONLY (moved 4 Nov), about 2–2.5 h, cameras on, QR code + student number for the points; link comes Mon/Tue'},
-  {n:8, date:'Wed 11 Nov', title:'LS 5 · Consumer Learning', reading:'cb-r5'},
+  {n:8, date:'Wed 11 Nov', title:'LS 5 · Consumer Learning', topic:'cb-5', reading:'cb-r5'},
   {n:9, date:'Tue 17 Nov', title:'Guest talk: "The Case of Gaming: Using Customer Data to Define Strategy" — Hendrik Walter, Andreas Teller, Matthias Mück, OC&C (Schloss Forum)'},
-  {n:10, date:'Wed 18 Nov', title:'LS 6 · Affect, Attitudes & Motivation', reading:'cb-r6'},
+  {n:10, date:'Wed 18 Nov', title:'LS 6 · Affect, Attitudes & Motivation', topic:'cb-6', reading:'cb-r6'},
   {n:'11+12', date:'Mon 23 Nov', title:'Guest talk: "The Impact of Technology & AI on Consumer Behavior" — Dr. Philip Bradonjic, Oracle (Schloss Forum)', topic:'cb-g3'},
   {n:13, date:'Wed 2 Dec', title:'LS 7 · Intersection of Technology & Consumer Choice', reading:'cb-r7'},
-  {n:14, date:'Tue 8 Dec', title:'LS 8 · Exam prep & Q&A session'},
+  {n:14, date:'Tue 8 Dec', title:'LS 8 · Exam prep & Q&A session (sample questions, what is not in the exam)', topic:'cb-8'},
   {n:15, date:'Wed 16 Dec', title:'WRITTEN EXAM'}
 ];
 
@@ -8823,9 +8823,15 @@ const CB_AREAS = [
   {id:'perc', lec:'cb-3', label:'Perception: sensation & three stages'},
   {id:'senses', lec:'cb-3', label:'Sight, smell, touch, sound'},
   {id:'multi', lec:'cb-3', label:'Multi-sensory, Lambda hypothesis & thresholds'},
-  {id:'fop', lec:'cb-3', label:'Front-of-pack claims & labels'},
   {id:'dig', lec:'cb-4', label:'Analytics types, data & digital analytics'},
-  {id:'aig', lec:'cb-g3', label:'Guest talk: AI & consumers (Oracle)'}
+  {id:'aig', lec:'cb-g3', label:'Guest talk: AI & consumers (Oracle)'},
+  {id:'learn', lec:'cb-5', label:'Behavioral vs cognitive learning'},
+  {id:'soc', lec:'cb-5', label:'Consumer socialization'},
+  {id:'loy', lec:'cb-5', label:'Brand loyalty: true vs spurious'},
+  {id:'aff', lec:'cb-6', label:'Affect, emotions & mood'},
+  {id:'meas', lec:'cb-6', label:'Measuring affect'},
+  {id:'motiv', lec:'cb-6', label:'Motivation, drive theory & Maslow'},
+  {id:'exam', lec:'cb-8', label:'Exam format & rules (8 Dec)'}
 ];
 
 const CB_TOPICS = [
@@ -9100,7 +9106,7 @@ quiz:[
 
 /* ------------------------------------------------------------ LS 4 ------------------------------------------------------------ */
 {id:'cb-3', kind:'lec', ch:3, title:'Perception & Sensory Marketing', date:'30 Oct 2026',
-examWeight:'Perception vs sensation, the three stages exposure → attention → interpretation, how each sense works in marketing (mechanisms + examples), multi-sensory marketing and the Lambda hypothesis, the three perception levels, and front-of-pack claims: effectiveness vs ingredient claims, promotion vs prevention / presence vs absence focus, why absence- and prevention-focused labels work best (loss aversion, negativity bias, framing, heuristics), the four labeling archetypes — goes together with the reading "Sensory Marketing"',
+examWeight:'Perception vs sensation, the three stages exposure → attention → interpretation, how each sense works in marketing (mechanisms + examples), multi-sensory marketing and the Lambda hypothesis, the three perception levels, — NOT in the exam (Krause, 8 Dec): the product-claims / front-of-pack part — goes together with the reading "Sensory Marketing"',
 summary:R`**Source:** slides of LS 3 (uploaded on Canvas). Goes with the reading "Note on Sensory Marketing: Shaping Consumer Perception and Behavior" (Krishna).
 
 **Learning outcomes:**
@@ -9152,6 +9158,8 @@ summary:R`**Source:** slides of LS 3 (uploaded on Canvas). Goes with the reading
 - Conscious perception :: the consumer consciously notices the stimulus — the distinctive scent when entering a store
 - Unconscious perception :: the information is processed without awareness — a briefly shown visual cue that is processed but not consciously recognised
 
+**NOT IN THE EXAM (Krause, recap 8 Dec):** "I now decided that we will not have questions on that" — the whole product-claims / front-of-pack part below is background only.
+
 **From sensory cues to product claims: front-of-packaging (FOP).** Care products such as shampoos carry many claims on the front of the pack.
 
 **Label credibility.** Consumers judge credibility from explicit and implicit factors, which are individual and sometimes even contradictory; each can enhance or diminish credibility and they change over repeated exposure (iterations over time):
@@ -9200,9 +9208,6 @@ quiz:[
 {q:R`Netflix’s "ta-dum" and Intel’s five notes are examples of …`, opts:[R`ambient music that slows shoppers down`,R`sonic logos that strengthen recognition and memory`,R`multi-sensory overstimulation that raises the cognitive load of listeners`,R`prevention-focused claims`], correct:1, exp:R`Sonic logos strengthen brand recognition and memory.`, area:'senses'},
 {q:R`According to the Lambda hypothesis, what happens with very bright colours, loud music and strong scents at once?`, opts:[R`Optimal experience with the best recall`,R`Boredom and low arousal`,R`No change at all, because more senses always mean more impact and longer attention`,R`Overstimulation with discomfort and possible avoidance`], correct:3, exp:R`Excessive or incongruent cues → sensory overload, higher cognitive load, less enjoyment, avoidance.`, area:'multi'},
 {q:R`A scent below the physiological detection threshold leads to …`, opts:[R`no perception, because the receptors do not detect it at all`,R`unconscious perception`,R`conscious perception`,R`interpretation without exposure`], correct:0, exp:R`Below threshold = not detected at all. Unconscious perception = processed without awareness.`, area:'multi'},
-{q:R`"Free from silicones" is which kind of claim?`, opts:[R`Promotion-focused effectiveness claim`,R`Presence-focused ingredient claim`,R`Absence-focused ingredient claim (it names what is not inside)`,R`Prevention-focused effectiveness claim`], correct:2, exp:R`Ingredient claim stating what is NOT in the product = absence focus.`, area:'fop'},
-{q:R`Why can "non-drying" sell better than "moisturizing"?`, opts:[R`Because loss aversion makes avoiding a negative outcome more motivating`,R`Because consumers ignore all negative information on labels`,R`Because promotion-focused claims are always forbidden by the EU Green Claims Directive`,R`Because it uses fewer words and is easier to print`], correct:0, exp:R`Prevention framing taps loss aversion; the same benefit is framed differently.`, area:'fop'},
-{q:R`A cheap deodorant with only one small claim fits which labeling archetype?`, opts:[R`Labeling peacock`,R`Claim champion`,R`Quiet premium`,R`Humble bargain (low price, few claims)`], correct:3, exp:R`Humble bargain = low price, few claims; quiet premium = high price, few claims.`, area:'fop'}
 ]},
 {id:'cb-4', kind:'lec', ch:4, title:'Marketing Analytics & A/B Testing', date:'4 Nov 2026',
 examWeight:'Goals and criteria of good marketing research, objectivity, reliability and validity, the three research types (exploratory, descriptive, causal) and their methods, correlation vs causation (third variable, spurious correlations), what makes a real experiment / A/B test and its limits — Google Analytics is NOT exam-relevant',
@@ -9352,6 +9357,252 @@ quiz:[
 {q:R`Netflix shows version A in the first half of the month and version B in the second half. Why is this not an experiment?`, opts:[R`The groups were too small for statistics`,R`The variants did not run at the same time`,R`Netflix did not measure the conversion rate`,R`Only two variants were compared with each other`], correct:1, exp:R`Tests that do not run simultaneously are observation; new series, holidays or campaigns in the second half could cause the difference.`, area:'abx'},
 {q:R`Which is NOT a limit of A/B testing named in the lecture?`, opts:[R`Averages hide differences between customers`,R`It shows that something works, not why`,R`It can never be randomised in online settings`,R`It focuses on short-term outcomes`], correct:2, exp:R`Online is where randomisation is easiest; in physical stores it is hard.`, area:'abx'},
 {q:R`According to Krause, when is an A/B test result usually considered trustworthy?`, opts:[R`When the treatment group is larger than the control group`,R`When the p-value is below 0.05 and each group is large enough`,R`When the test ran in two different months with similar weather`,R`When at least one group showed more clicks than the other one`], correct:1, exp:R`Evaluate with t-test or ANOVA; p < 0.05 and at least about 50–80 people per group.`, area:'abx'}
+]},
+
+/* ------------------------------------------------------------ LS 5 ------------------------------------------------------------ */
+{id:'cb-5', kind:'lec', ch:5, title:'Consumer Learning & Brand Loyalty', date:'11 Nov 2026',
+examWeight:'Learning definition, behavioral (classical + instrumental conditioning) vs cognitive learning (observational learning, four conditions), consumer socialization and its agents, brand loyalty as the outcome of learning: definition, true vs spurious loyalty, Aaker pyramid, benefits, satisfaction-loyalty-profit chain — Krause (8 Dec): "focus on consumer learning, the learning theories and brand loyalty with the different types" · CRM is NOT in the exam',
+summary:R`**Source:** slides of LS 5 (uploaded on Canvas) plus the recap in the exam-prep session on 8 Dec. Goes with the reading "Starbucks’s Loyalty Reigns" (cb-r5).
+
+**Krause in the recap (8 Dec):** be able to give **one example for each of the two learning theories**. Focus on consumer learning, the learning theories and the types of brand loyalty. **No questions on CRM.** Typical MC: "Which of the following **best** defines brand loyalty?" (only one answer correct).
+
+**Learning outcomes:**
+- Learning :: an ongoing process; there are behavioral and cognitive learning theories
+- Consumer socialization :: the process by which we learn to be consumers
+- Brand loyalty :: the outcome of consumer learning → customer retention and higher willingness to pay, so marketers try to boost it
+- CRM :: the strategic interaction with customers to increase brand loyalty (not in the exam)
+
+**Learning** = a (relatively) permanent change in behaviour caused by experience. It is an ongoing process that is constantly revised; even our tastes are learned.
+
+**Consumer learning** = the process by which individuals acquire the purchase and consumption knowledge (information about products and services) that they apply to their future buying and consumption behaviour.
+
+**Two learning theories:**
+- Behavioral learning :: learning as a result of responses to external events; the mind is a **black box**; main approaches: classical and instrumental (operant) conditioning; e.g. a consumer who gets a compliment on a product choice is more likely to buy the brand again
+- Cognitive learning :: learning as internal mental processes; people are problem-solvers who actively use information from the world around them; main approach: **observational learning** (modeling = imitating the behaviour of others)
+
+**Classical conditioning** pairs a stimulus that already triggers a response with a neutral stimulus until the neutral one triggers the response on its own.
+=> Unconditioned stimulus (UCS: popular music) → unconditioned response (UCR: positive emotions)
+=> UCS + conditioned stimulus (CS: Volkswagen brand) shown together repeatedly
+=> CS (Volkswagen) alone → conditioned response (CR: positive emotions)
+
+**Instrumental (operant) conditioning:** we learn to perform behaviours that produce positive outcomes and avoid those that yield negative outcomes. Three ways:
+- Positive reinforcement :: a reward (bonus points, a free coffee)
+- Negative reinforcement :: avoiding something unpleasant (buy the deodorant to avoid embarrassment)
+- Punishment :: receiving a penalty or losing a privilege (late fee, losing status)
+- Marketing application :: loyalty programmes with status levels, e.g. Qantas Frequent Flyer Bronze → Silver → Gold → Platinum → Platinum One; Starbucks Stars and Gold status
+
+**Cognitive learning** = internal mental process, consumers as problem-solvers. Whether they can learn cognitively depends on their familiarity with the information, its relevance, their interest in it and their ability to process the form in which it is provided.
+
+**Observational learning:** the consumer acquires and performs a behaviour earlier demonstrated by a model. Four conditions must be met:
+=> Attention (focuses on the model’s behaviour) → Retention (keeps it in memory) → Production processes (is able to perform it) → Motivation (a situation arises in which the behaviour is useful)
+
+**Consumer socialization** = the (lifelong) process in which (future or current) consumers acquire skills, knowledge and attitudes relevant to their performance as consumers in the marketplace (socialization theory explains how young consumers learn to shop; Quintal et al., 2016). Agents that influence us:
+- Family & parents :: early role models, values, consumption norms (biggest influence at a young age)
+- Peers :: social norms, advice, status, trends
+- Social media & influencers :: trends, reviews, role models, communities
+- AI & algorithms (e.g. ChatGPT) :: information, recommendations, personalised offers, new ideas
+- Education & schools :: consumer knowledge such as financial literacy, sustainability
+- Products & packaging :: design, information, claims, cues at the point of sale
+- Brands & advertising :: persuasion, brand values, aspirational lifestyles
+- Media :: TV, streaming, online news, reviews, user-generated content
+
+**Why consumer learning?** For marketers the main reason is to develop ("learn") brand loyalty: brand loyalty = customer retention = sales growth.
+
+**Brand loyalty** = the degree to which a consumer constantly purchases the same brand within a particular product class. It is the (positive) outcome of consumer learning — we memorise exceptional brand experiences. High loyalty goes with **low** price sensitivity.
+
+**Loyalty pyramid (Aaker, 1996)**, bottom to top:
+=> Switcher (price sensitive, indifferent, no brand loyalty) → Habitual buyer (no reason to change) → Satisfied buyer with switching costs → Likes the brand → Committed to the brand
+
+**True vs spurious brand loyalty:**
+- Attitudinal components → true brand loyalty :: satisfaction, emotional bonding, trust, risk reduction, history with the brand = high relative brand attitude
+- Behavioral components → spurious brand loyalty :: lack of viable alternatives, habit, convenience, vendor lock-in = mostly situational constraints
+- Example (Krause) :: you buy at the only drugstore nearby; if a second drugstore opened, you would switch — repurchase that looks like loyalty but is not
+- Measurement problem :: if loyalty is measured only as repurchase behaviour, it partly captures spurious loyalty
+
+**Benefits of (true) brand loyalty:**
+- Acceptance of product extensions
+- Willingness to pay higher prices, lower sensitivity to price increases
+- Longer tenure as a customer; existing customers cost much less to serve
+- Defence against competitors cutting prices; barriers to entry for new competitors
+- New customers through word of mouth
+
+**Satisfaction-loyalty-profit chain** (Anderson & Mittal 2000): product, service and employee performance → customer satisfaction (value for the customer) → retention / loyalty → revenue / profit (value from the customer).
+
+**How to boost brand loyalty:**
+- Deliver (exceptional) value
+- Encourage reviews and customer success stories = word of mouth and trust
+- Run integrated promotion campaigns
+- Segment loyalty levels and reward accordingly = use consumer learning
+- Use technologies such as predictive AI to personalise experiences and offers
+
+**Reading discussion (Starbucks):** how does Starbucks create loyalty, and which types of learning are involved? Rewards and Stars = instrumental conditioning (positive reinforcement), status levels, convenience of the app (habit), personalisation — see cb-r5. Krause: in the exam she may ask for examples of brand loyalty that connect to the case, but any fitting example counts.
+
+**CRM (not in the exam):** learning explains how loyalty develops; CRM is how firms systematically manage and strengthen it with customer data — practices, strategies and technologies to manage and analyse customer interactions and data across the customer lifecycle. Cycle: customer interactions (app use, purchases) → customer data & insights (history, preferences, frequency) → tailored CRM activities (personalised offers, recommendations, Stars) → loyalty & value (repeat purchases, higher spending) → back to interactions.`,
+cards:[
+{q:R`Learning vs consumer learning`, a:R`Learning: a relatively permanent change in behaviour caused by experience. Consumer learning: the process by which people acquire purchase and consumption knowledge that they apply to future buying and consumption behaviour.`},
+{q:R`Behavioral vs cognitive learning`, a:R`Behavioral: responses to external events, mind = black box, classical and instrumental conditioning. Cognitive: internal mental processes, consumers as problem-solvers, observational learning (modeling).`},
+{q:R`Classical conditioning with the VW example`, a:R`UCS popular music → UCR positive emotions. Pair the music repeatedly with the CS Volkswagen. Later VW alone → CR positive emotions.`},
+{q:R`Three forms of instrumental conditioning`, a:R`Positive reinforcement (reward), negative reinforcement (avoid something unpleasant), punishment (penalty or loss of a privilege). Application: loyalty programmes such as Qantas Frequent Flyer tiers.`},
+{q:R`Four conditions of observational learning`, a:R`Attention → retention → production processes (able to perform) → motivation (behaviour becomes useful).`},
+{q:R`Consumer socialization + two agents`, a:R`The lifelong process in which consumers acquire skills, knowledge and attitudes relevant to their performance as consumers. Agents: family & parents, peers, social media & influencers, media, brands & advertising, AI & algorithms, schools, products & packaging.`},
+{q:R`Brand loyalty (definition)`, a:R`The degree to which a consumer constantly purchases the same brand within a particular product class; the positive outcome of consumer learning.`},
+{q:R`True vs spurious brand loyalty`, a:R`True: attitudinal — satisfaction, emotional bonding, trust, risk reduction, history = high relative attitude. Spurious: behavioral, situational — no alternatives, habit, convenience, vendor lock-in (the only drugstore nearby).`},
+{q:R`Aaker loyalty pyramid`, a:R`Switcher → habitual buyer → satisfied with switching costs → likes the brand → committed to the brand.`},
+{q:R`Benefits of brand loyalty`, a:R`Acceptance of extensions, higher willingness to pay / lower price sensitivity, longer tenure, cheaper to serve, defence against price cuts, entry barriers, word of mouth.`}
+],
+quiz:[
+{q:R`A consumer keeps buying the same washing powder because it is the only brand sold in the one supermarket in the village. This is …`, opts:[R`True brand loyalty based on emotional bonding`,R`Spurious brand loyalty based on situational constraints`,R`Classical conditioning of the brand name`,R`Observational learning from a model`], correct:1, exp:R`Repurchase caused by lack of alternatives = behavioral component = spurious loyalty.`, area:'loy'},
+{q:R`In the Volkswagen example, what is the conditioned stimulus?`, opts:[R`The popular music`,R`The positive emotions`,R`The Volkswagen brand`,R`The TV channel`], correct:2, exp:R`Music = UCS, emotions = UCR/CR, VW = CS that alone triggers the emotions after pairing.`, area:'learn'},
+{q:R`An airline lets frequent flyers climb from Silver to Gold status with extra perks. Which learning principle is used?`, opts:[R`Classical conditioning`,R`Observational learning`,R`Positive reinforcement (instrumental conditioning)`,R`Negative reinforcement`], correct:2, exp:R`Repeated flying is rewarded = positive reinforcement.`, area:'learn'},
+{q:R`Which is NOT one of the four conditions of observational learning?`, opts:[R`Attention`,R`Retention`,R`Repetition of a reward`,R`Motivation`], correct:2, exp:R`The four: attention, retention, production processes, motivation. Rewards belong to instrumental conditioning.`, area:'learn'},
+{q:R`Which statement on consumer socialization is correct?`, opts:[R`It ends when a person turns 18`,R`It is a lifelong process influenced by agents such as family, peers and social media`,R`It only describes how advertising persuades children`,R`It is a synonym for brand loyalty`], correct:1, exp:R`Parents matter most early on; later peers, social media, media, AI etc.`, area:'soc'},
+{q:R`High brand loyalty usually goes with …`, opts:[R`high price sensitivity`,R`low price sensitivity`,R`a preference for comparing brands on price`,R`more brand switching`], correct:1, exp:R`Loyal customers accept higher prices; Krause used this to rule out the price-comparison option in her sample question.`, area:'loy'},
+{q:R`Which level sits at the top of Aaker’s loyalty pyramid?`, opts:[R`Likes the brand`,R`Satisfied with switching costs`,R`Committed to the brand`,R`Habitual buyer`], correct:2, exp:R`Switcher → habitual → satisfied with switching costs → likes the brand → committed.`, area:'loy'}
+]},
+
+/* ------------------------------------------------------------ LS 6 ------------------------------------------------------------ */
+{id:'cb-6', kind:'lec', ch:6, title:'Affect & Motivation', date:'18 Nov 2026',
+examWeight:'Why emotions matter (evaluations, judgements, decisions; affect-as-information heuristic), affect vs emotion vs mood, measuring affect — self-reported (PANAS, affective slider) vs automatic (fMRI, facial expression analysis, skin conductance) with pros and cons, motivation (needs, wants, goals), drive theory, motivation process, intrinsic vs extrinsic, utilitarian vs hedonic, Maslow — Krause (8 Dec): the most important part is HOW to measure affective responses',
+summary:R`**Source:** slides of LS 6 (uploaded on Canvas) plus the recap in the exam-prep session on 8 Dec. Goes with the reading "The New Science of Customer Emotions" (cb-r6).
+
+**Krause in the recap (8 Dec):** "Most important from my perspective is how we actually are able to measure affective response — I would definitely focus on that." Have one or two examples per measurement category and know their advantages and disadvantages. You do not need to explain in detail how fMRI or facial expression analysis works technically.
+
+**Learning outcomes:**
+- Emotions affect evaluations, judgements and decisions
+- Emotions are important but hard to measure; there are many approaches
+- Motivation is based on needs, wants and goals; drive theory is one of the most important theories
+- Individual needs shape consumption; Maslow’s hierarchy affects decision making
+- Emotions and emotional motivators are different and must be assessed differently
+
+**Why emotions matter (examples):**
+- When evaluating brands, consumers primarily use emotions (personal feelings and experiences) rather than information (attributes, features, facts)
+- The emotional response to an ad influences purchase intention far more than the ad’s content
+- Positive emotions towards a brand influence loyalty far more than trust and other attribute-based judgements
+- Affect-as-information (Schwarz 2000; Clore & Parrott 1991) :: feelings serve as information when weighing pros and cons — a heuristic: "How do I feel when choosing X over Y?"
+
+**Terms:**
+- Affect :: raw emotional responses, positive or negative, made up of emotions **and** mood
+- Emotions :: more intense than mood, linked to a specific triggering event (receiving a gift), can change in a second; co-occurring emotions make up affect
+- Mood :: a temporary positive or negative affective state with low to moderate arousal, longer-lasting
+- Ekman’s six basic emotions :: happiness (positive); anger, disgust, fear, sadness (negative); surprise
+
+**Measuring affect** — how do we measure something consumers feel but cannot always articulate?
+- Self-reported measures :: what consumers consciously report feeling; e.g. **PANAS** (Positive and Negative Affect Schedule: 20 emotions on a 5-point Likert scale, longer versions up to 60, often a short form), discrete emotion scales, **affective slider** (valence: how pleasant? and arousal: how activated?)
+- Automatic / non-self-report measures :: physiological and behavioural responses; e.g. **fMRI** (brain activity via blood flow: an active brain area gets more blood; which areas belong to which emotion is still researched), heart rate, skin conductance, **facial expression analysis** (FaceReader: unobtrusive, can measure over time; detects happy, sad, angry, surprised, scared, disgusted, neutral and calculates affect)
+- AI-based text analysis :: infers valence and arousal from written or spoken language; LIWC (Linguistic Inquiry and Word Count) is a dictionary-based baseline, LLMs capture semantic and contextual cues; used for customer feedback, social media monitoring, open survey answers
+
+**Self-reported vs automatic (comparison slide):**
+- What is measured :: subjective experience (what people consciously feel) vs physiological or behavioural responses (arousal, facial activity)
+- Conscious self-assessment :: usually yes vs usually no
+- Continuous measurement :: possible but intrusive (repeated ratings) vs often possible (ongoing skin conductance, heart rate)
+- Identifying specific emotions :: possible with suitable scales (joy, anger, nostalgia) vs often difficult (many signals are not emotion-specific)
+- Limitations :: recall bias, social desirability, limited awareness vs ambiguous interpretation, measurement artefacts, context dependence
+- Consumer example :: "This ad made me anxious." vs higher skin conductance during the ad (higher arousal)
+
+**Motivation** is based on needs, wants and goals (often used interchangeably).
+
+**Drive theory:** a very basic theory built on biological needs. A need produces an unpleasant state of arousal, which motivates us to reduce it; drive = the degree of arousal.
+=> Need (food, water) → drive (hunger, thirst) → drive-reducing behaviour (eating, drinking)
+
+**Motivation process model:**
+=> Unfulfilled needs, wants and goals → tension → drive (shaped by personality, perception, learning, attitudes) → behaviour → need fulfilment → tension reduction
+
+**Intrinsic vs extrinsic motivation:** intrinsic = enjoyment, purpose, growth, curiosity, passion, self-expression, fun; extrinsic = promotions, benefits, price reductions. Intrinsic motivation is often most important but hard to influence.
+
+**Utilitarian vs hedonic motivation:**
+- Utilitarian :: functionality of shopping — most convenient lunch place, a tank of gas, retailers seen as useful and easy, air freshener to cover a smell, gift shopping out of obligation
+- Hedonic :: enjoyment of the shopping experience itself — a trendy new restaurant, driving fast on a curvy road, retailers seen as fun, air freshener because you like the smell, enjoying the act of giving
+
+**Maslow’s hierarchy of needs** (lower-level needs must be fulfilled to some extent before higher ones matter), with products and ad examples:
+- Physiological (water, sleep, food) :: medicines, staples, generics — Quaker Oat Bran
+- Safety (security, shelter, protection) :: insurance, alarm systems, investments — Allstate "You’re in good hands"
+- Belongingness (love, friendship, acceptance) :: clothing, grooming, clubs, drinks — Pepsi generation
+- Ego needs (prestige, status, accomplishment) :: cars, credit cards, liquors — Royal Salute Scotch
+- Self-actualization (self-fulfilment, enriching experiences) :: hobbies, travel, education — U.S. Army "Be all you can be"
+- Marketer usage :: Volvo moves the car from the ego level down to **safety** ("We invented seatbelts!"); firms also target the focus on lower-level needs
+
+**Needs and buying behaviour:** needs are individual and change quickly; consumers struggle to articulate them, have latent needs they do not know about and often do not know what they want until they see it; it is impossible to know all needs, but evaluating needs helps segmentation.
+
+**Reading insights (Magids et al.):** an emotion ("I feel anxious") differs from an emotional motivator ("I want to feel secure"). Motivators reflect deep needs (belonging, freedom, identity); emotional connection predicts repeat purchases, loyalty and advocacy; fully connected customers are worth on average +52% vs highly satisfied ones — but motivators are hard to identify because customers may not be aware of them. Question on the slide: do consumers buy because of how they feel, or because of how they **want** to feel?`,
+cards:[
+{q:R`Affect vs emotion vs mood`, a:R`Affect: raw positive/negative response made of emotions and mood. Emotion: intense, linked to a specific trigger, short. Mood: temporary state, low to moderate arousal, longer-lasting.`},
+{q:R`Affect-as-information`, a:R`Feelings serve as information when weighing a decision — a heuristic: "How do I feel when choosing X over Y?" (Schwarz; Clore & Parrott).`},
+{q:R`Self-reported measures of affect`, a:R`PANAS (20 emotions, 5-point Likert), discrete emotion scales, affective slider (valence + arousal). Pro: specific emotions identifiable. Con: recall bias, social desirability, limited awareness, intrusive when repeated.`},
+{q:R`Automatic measures of affect`, a:R`fMRI (blood flow in brain areas), facial expression analysis / FaceReader, heart rate, skin conductance. Pro: no conscious self-assessment, continuous. Con: signals not emotion-specific, ambiguous interpretation, artefacts, context dependence.`},
+{q:R`Drive theory`, a:R`Biological need → unpleasant arousal (drive, e.g. hunger) → drive-reducing behaviour (eating). Drive = degree of arousal.`},
+{q:R`Utilitarian vs hedonic motivation`, a:R`Utilitarian: functionality of shopping (gas, convenient lunch). Hedonic: enjoyment of the experience itself (trendy restaurant, fun retailer).`},
+{q:R`Maslow levels bottom → top`, a:R`Physiological → safety → belongingness → ego (status) → self-actualization. Volvo "We invented seatbelts" targets safety.`},
+{q:R`Emotion vs emotional motivator`, a:R`Emotion: "I feel anxious." Motivator: "I want to feel secure." Fully connected customers are worth +52% vs highly satisfied ones.`}
+],
+quiz:[
+{q:R`Which statement about affect is correct?`, opts:[R`Affect refers to mood and excludes specific emotions`,R`Affect is a combination of emotions and mood`,R`Affect only describes negative feelings`,R`Affect is the same as motivation`], correct:1, exp:R`Krause’s sample MC: "affect excludes emotions" is wrong.`, area:'aff'},
+{q:R`A company records viewers’ faces with a webcam while they watch an ad and lets software classify happy, sad or surprised. This is …`, opts:[R`a self-reported measure`,R`an automatic measure (facial expression analysis)`,R`PANAS`,R`an affective slider`], correct:1, exp:R`FaceReader-type analysis works without conscious self-assessment.`, area:'meas'},
+{q:R`Which is a typical limitation of self-reported measures?`, opts:[R`Measurement artefacts from sensors`,R`Social desirability and recall bias`,R`They cannot identify specific emotions`,R`They require an MRI scanner`], correct:1, exp:R`Artefacts and non-specific signals are limits of automatic measures.`, area:'meas'},
+{q:R`The affective slider measures …`, opts:[R`20 emotions on a Likert scale`,R`valence and arousal`,R`blood flow in the brain`,R`skin conductance`], correct:1, exp:R`Valence = how pleasant, arousal = how activated. 20 emotions = PANAS.`, area:'meas'},
+{q:R`According to drive theory, what motivates behaviour?`, opts:[R`The wish for status and prestige`,R`Reducing an unpleasant state of arousal caused by a biological need`,R`Rewards from loyalty programmes`,R`Imitating role models`], correct:1, exp:R`Need → drive (arousal) → drive-reducing behaviour.`, area:'motiv'},
+{q:R`Volvo’s ad "Fact: We invented seatbelts!" addresses which Maslow level?`, opts:[R`Physiological`,R`Safety`,R`Belongingness`,R`Self-actualization`], correct:1, exp:R`It moves a car (usually ego/status) to the safety level.`, area:'motiv'},
+{q:R`Going to a trendy new restaurant just for the experience is an example of …`, opts:[R`utilitarian motivation`,R`hedonic motivation`,R`extrinsic motivation through price reductions`,R`negative reinforcement`], correct:1, exp:R`Enjoyment of the experience itself = hedonic.`, area:'motiv'}
+]},
+
+/* ------------------------------------------------------------ LS 8 · EXAM PREP ------------------------------------------------------------ */
+{id:'cb-8', kind:'lec', ch:8, title:'Exam Prep & Q&A — what Krause said', date:'8 Dec 2026',
+examWeight:'Exam format and answer sheet, what is (not) asked per session, how open questions are graded (name / describe / explain + points), and Krause’s 6 sample MC + 6 sample open questions — she uploads these slides with answers on Canvas',
+summary:R`**Source:** transcript of the last session (8 Dec, exam prep). Krause went through the six content sessions, said what matters most, and showed one sample MC and one sample open question per session. She will upload the slides with the right answers.
+
+**Exam facts:**
+- Date :: Wed 16 Dec; CB and Marketing are written one after the other — usually CB (Krause) first, hand it in, then Henkel’s Marketing exam; max **75 minutes each**
+- Points :: course 90 points; the written exam is 75 — **24 MC questions = 60 points** (2.5 each) + **open part 15 points**
+- Open part :: **4 questions on 3 topics** (one topic is split into two smaller questions)
+- MC :: 5 statements, 1 to 5 correct, never zero correct; points depend on how many statements you marked correctly
+- "Best" questions :: 1–2 of the 24 MC ask for the **best** answer (the word is underlined) → then only ONE statement is correct
+- Answer sheet :: page 2 has an overview table with 24 lines; **only that table is graded** — you may work on the question pages, but transfer everything
+- Correcting a cross :: fill/colour the whole box so the cross is no longer visible
+- Time :: one MC ≈ 2.5 points ≈ 2.5 minutes; use the points as a time guide; there is plenty of time; extra paper is available
+
+**Readings and guest lectures:**
+- Readings are relevant, but **no detailed questions** about them; they help as sources of examples (e.g. the Starbucks case for brand-loyalty examples — any other fitting example is also fine); no need to learn them by heart
+- Guest lectures :: the presentations "don’t have much impact on the exam"; useful for examples, but "I won’t ask about something written on slide 24"
+- Slides on Canvas :: Oracle (Philip Bradonjic) is up, Florian Knieß (Aybee) should follow; the OC&C deck will **not** be shared (client material)
+
+**How open questions are graded — read the operator:**
+- Name :: just the names, no sentences needed
+- Describe :: 1–2 sentences that show you understood it
+- Explain / define :: your own words are fine; no need to reproduce slide wording 1:1 — understanding counts
+- Exception :: category names you must know exactly (e.g. the three types of decision making: cognitive, habitual, affective)
+- Answer **every part** of a question — students often forget e.g. the example part
+- Own examples are always fine as long as they illustrate the concept
+
+**What matters per session (Krause’s recap):**
+- LS 1 :: internal vs external influences, segmentation needs more than demographics; three types of decision making (cognitive, habitual, affective) — "you have to remember them"; the five cognitive stages; heuristics (price-quality, covariation) — know one or two examples; heuristics can turn into biases. Consumer decision making "will for sure be a big chunk of the exam"
+- LS 2 :: irrational decisions, visual illusions → cognitive limitations; default bias (organ donation, also experts), hyperchoice (Barry Schwartz), **asymmetric dominance / decoy** (Economist, Rome vs Paris, dating study); customer journeys and personas (2–5 per product)
+- LS 3 :: perception in three stages (exposure, attention, interpretation); sensory marketing and the senses; multisensory marketing and Lambda hypothesis (inverted U). **Product claims / front-of-pack: NO questions**
+- LS 4 :: marketing research is systematic, objective, reliable, valid; exploratory vs descriptive vs **causal** (only experiments establish causality, A/B test is the simplest); Netflix case — external/confounding variables; run variants **at the same time** and **randomise**. "There will for sure be questions about A/B testing." **Google Analytics: NO questions**
+- LS 5 :: consumer learning, behavioral (classical + operant conditioning) vs cognitive learning — one example each; consumer socialization and its agents; brand loyalty, true vs spurious. **CRM: NO questions**
+- LS 6 :: affect = mood + emotions; emotions predict better than product attributes; **measuring affect** (self-reported: PANAS, affective sliders; automatic: fMRI, facial expression analysis) with pros and cons = most important; motivation: drive theory, needs/wants/goals, Maslow
+- LS 7 (technology & consumer choice) was **not** part of the recap
+
+**Sample open questions and Krause’s points** (all in Open Questions, tagged Lecture 8):
+- Three types of decision making — name, describe, example :: 1.5 P for the names + 0.5 per description + 0.5 per example = **4.5 P**
+- Asymmetric dominance — explain + example :: 1 P explanation + 2 P example = **3 P**
+- Multisensory marketing — a) define b) practical example c) Lambda hypothesis :: points per sub-question are printed on the sheet
+- A/B testing — a) what it is, how it works, purpose b) design one for an online retailer and say how you evaluate success :: part b gets more points
+- Consumer socialization — explain + two factors :: **2 P** (half a point per factor)
+- Measuring emotions for several ads — one self-reported + one automatic measure :: points for naming and for the explanation
+
+**Krause’s closing advice:** go through the material in detail once more; all sample examples come from class. She answers questions until the day before the exam (not the night before).`,
+cards:[
+{q:R`CB exam structure`, a:R`75 points in max 75 min: 24 MC × 2.5 = 60 + open part 15 (4 questions on 3 topics). CB first, then Marketing. Only the answer table on page 2 is graded.`},
+{q:R`"Best" in an MC question`, a:R`Underlined "best" = only one statement is correct (1–2 such questions among the 24).`},
+{q:R`Name vs describe vs explain`, a:R`Name: just the term. Describe: 1–2 sentences. Explain/define: own words, understanding counts. Always answer every part.`},
+{q:R`NOT in the CB exam`, a:R`Product claims / front-of-pack (LS 3), Google Analytics (LS 4), CRM (LS 5), detail questions on readings or guest-talk slides.`},
+{q:R`Points scheme: three types of decision making`, a:R`Names 1.5 + description 0.5 each + example 0.5 each = 4.5 P.`},
+{q:R`Points scheme: asymmetric dominance`, a:R`1 P explaining the concept + 2 P for an illustrating example = 3 P.`}
+],
+quiz:[
+{q:R`How many MC questions does the CB exam have and what are they worth?`, opts:[R`20 questions, 3 points each`,R`24 questions, 2.5 points each = 60`,R`15 questions, 4 points each`,R`24 questions, 1 point each`], correct:1, exp:R`24 × 2.5 = 60 points + 15 points open part = 75.`, area:'exam'},
+{q:R`What is graded in the MC part?`, opts:[R`The crosses on the question pages`,R`Only the overview table with 24 lines on page 2`,R`Both, whichever is better`,R`The question pages, the table is optional`], correct:1, exp:R`Work on the pages if you like, but transfer everything into the table.`, area:'exam'},
+{q:R`You crossed C in the answer table but now think C is wrong. What do you do?`, opts:[R`Circle the cross`,R`Write "no" next to it`,R`Fill/colour the whole box so the cross is no longer visible`,R`Cross it a second time`], correct:2, exp:R`Krause: colour the whole box.`, area:'exam'},
+{q:R`Which topic did Krause explicitly exclude from the exam?`, opts:[R`Asymmetric dominance`,R`A/B testing`,R`Front-of-pack product claims`,R`Measuring affect`], correct:2, exp:R`Also excluded: Google Analytics and CRM.`, area:'exam'}
 ]},
 
 /* ------------------------------------------------------------ READING LS 2 ------------------------------------------------------------ */
@@ -9950,18 +10201,72 @@ const CB_MC = [
  [R`Understimulation can lead to low arousal, less attention and weaker memory.`, true, R`Left side of the lambda curve.`],
  [R`Unconscious perception means that information is processed without awareness of the stimulus.`, true, R`Correct.`],
  [R`All people have the same threshold of perception.`, false, R`People have different thresholds.`]]},
-{lec:'cb-3', area:'fop', q:R`Which statements about front-of-pack labels and claims are correct?`, s:[
- [R`Absence- and prevention-focused labels have the highest impact on buying intention and purchase behaviour.`, true, R`Key finding of the lecture.`],
- [R`"With aloe vera" is an absence-focused ingredient claim.`, false, R`It names what IS in the product = presence focus.`],
- [R`The negativity bias can make "free from silicones" suggest that silicones are harmful.`, true, R`Negative attributes get more attention.`],
- [R`Consumers always evaluate all product information before using label cues.`, false, R`They use heuristics: simple label cues for quick judgments.`],
- [R`Brand-induced credibility is an explicit factor of label credibility.`, true, R`Explicit: claim-, packaging-, brand-induced. Implicit: beliefs about market players, strategies, category.`]]},
 {lec:'cb-4', area:'dig', q:R`Which statements from the LS 4 slides are correct?`, s:[
  [R`A management decision problem is action oriented and focuses on symptoms.`, true, R`The research problem is information oriented and focuses on underlying causes.`],
  [R`Purchase frequency is an example of nominal data.`, false, R`Purchase frequency is ordinal; gender and regions are nominal.`],
  [R`Secondary data is usually more time- and cost-effective than primary data.`, true, R`Correct.`],
  [R`Predictive analytics answers "why is something happening?"`, false, R`That is diagnostic; predictive = what is likely to happen.`],
- [R`Reliability means results are replicable and free from measurement error.`, true, R`Formal accuracy.`]]}
+ [R`Reliability means results are replicable and free from measurement error.`, true, R`Formal accuracy.`]]},
+{lec:'cb-8', area:'types', q:R`Krause sample (LS 1): Which of the following statements about the cognitive decision-making process are true?`, s:[
+ [R`Information search is the final stage, in which the consumer reflects on the satisfaction with the product.`, false, R`Information search is the second stage; reflecting on satisfaction is post-purchase evaluation.`],
+ [R`Product choice refers to the stage where consumers realise a problem or unmet need.`, false, R`Realising a need = need recognition, the first stage; product choice comes later.`],
+ [R`Evaluation of alternatives only happens when no product was selected in the previous step.`, false, R`Alternatives are always evaluated.`],
+ [R`Recognition of a need initiates the decision-making process by identifying a need or desire.`, true, R`Exactly the first stage.`],
+ [R`Post-purchase evaluation is about comparing different product options before selecting the most suitable one.`, false, R`That is evaluation of alternatives; post-purchase evaluation happens at the end.`]]},
+{lec:'cb-8', area:'pers', q:R`Krause sample (LS 2): Which of the following statements about personas and customer journeys are true?`, s:[
+ [R`Not all customers follow the same journey; personas help capture different paths.`, true, R`Different target groups go through different journeys.`],
+ [R`Personas are fictional representations, often based on real user data.`, true, R`Always connect them to actual data.`],
+ [R`Personas support understanding of customer needs, goals and behaviour patterns.`, true, R`Correct.`],
+ [R`Designers use personas to reflect typical user types in relevant contexts.`, true, R`Correct.`],
+ [R`Usually 2 to 5 personas are created to represent different segments.`, true, R`Krause chose this one to show that all five can be correct.`]]},
+{lec:'cb-8', area:'perc', q:R`Krause sample (LS 3): Which statements about perception and sensation are true?`, s:[
+ [R`The last stage of the perceptual process is interpretation, where meaning is assigned to sensory stimuli.`, true, R`Exposure → attention → interpretation.`],
+ [R`Sensory inputs are received through multiple channels like eyes, ears and skin.`, true, R`Correct.`],
+ [R`Perception is automatic and unrelated to the brain.`, false, R`Interpretation needs brain activity.`],
+ [R`Perception involves three stages: exposure, attention and interpretation.`, true, R`Watch out: an exam version may swap one stage for an unrelated word.`],
+ [R`Sensation involves evaluating product quality based on logic.`, false, R`Sensation = immediate response of the sensory receptors.`]]},
+{lec:'cb-8', area:'mra', q:R`Krause sample (LS 4): Which of the following statements about marketing research and experimentation are correct?`, s:[
+ [R`A/B tests are primarily used in exploratory research to identify broad consumer needs.`, false, R`A/B tests and experiments = causal research.`],
+ [R`Continuous experimentation can create long-term economic value for companies.`, true, R`Correct.`],
+ [R`Marketing research requires objectivity, reliability and validity.`, true, R`The three cornerstones of research.`],
+ [R`Descriptive research focuses on identifying causal relationships between variables.`, false, R`Only causal research (experiments) establishes causality.`],
+ [R`In consumer behaviour, experiments are commonly used.`, true, R`"A little present on my side."`]]},
+{lec:'cb-8', area:'loy', q:R`Krause sample (LS 5): Which of the following BEST defines brand loyalty? (only one answer is correct)`, s:[
+ [R`The emotional reaction a consumer has after a certain product trial.`, false, R`Loyalty develops over time.`],
+ [R`The effort a company puts into retaining its customer base.`, false, R`That is the company’s view (retention / CRM).`],
+ [R`The tendency of a customer to compare brands on the basis of price.`, false, R`The opposite: high loyalty means low price sensitivity.`],
+ [R`The degree to which a consumer repeatedly purchases the same brand within a specific product category.`, true, R`The definition.`],
+ [R`If a consumer shows repeat purchase behaviour, this must be true brand loyalty.`, false, R`It can be spurious loyalty (only one drugstore nearby).`]]},
+{lec:'cb-8', area:'aff', q:R`Krause sample (LS 6): Which statements about affective consumer behaviour are true?`, s:[
+ [R`Affect refers to mood and excludes specific emotions.`, false, R`Affect = mood + emotions.`],
+ [R`Consumers rely more on emotional responses than on product facts when evaluating brands.`, true, R`Shown with many examples in class.`],
+ [R`Emotions are less predictive of consumer loyalty than trust or product quality.`, false, R`They are MORE predictive.`],
+ [R`Affect acts as a heuristic when consumers evaluate purchase options.`, true, R`Affect-as-information: "How do I feel choosing A over B?"`],
+ [R`Advertising content has a stronger impact than the viewer’s emotional reaction to the ad.`, false, R`The emotional reaction is more predictive than the content.`]]},
+{lec:'cb-5', area:'learn', q:R`Which statements about consumer learning are correct?`, s:[
+ [R`Behavioral learning treats the mind as a black box.`, true, R`Learning as responses to external events.`],
+ [R`Observational learning is a form of instrumental conditioning.`, false, R`It is the main approach of cognitive learning.`],
+ [R`Negative reinforcement means receiving a penalty.`, false, R`Negative reinforcement = avoiding something unpleasant; penalty = punishment.`],
+ [R`Tiered frequent-flyer programmes apply instrumental conditioning.`, true, R`Rewards reinforce repeat flying.`],
+ [R`In classical conditioning, the brand becomes the conditioned stimulus.`, true, R`VW paired with popular music.`]]},
+{lec:'cb-5', area:'loy', q:R`Which statements about brand loyalty are correct?`, s:[
+ [R`Brand loyalty is the positive outcome of consumer learning.`, true, R`We memorise exceptional brand experiences.`],
+ [R`Habit and vendor lock-in are attitudinal components of true brand loyalty.`, false, R`They are behavioral components → spurious loyalty.`],
+ [R`Trust and emotional bonding point to true brand loyalty.`, true, R`High relative brand attitude.`],
+ [R`Loyal customers are usually more sensitive to price increases.`, false, R`Less sensitive.`],
+ [R`In Aaker’s pyramid the switcher is at the bottom.`, true, R`Switcher → habitual → satisfied with switching costs → likes → committed.`]]},
+{lec:'cb-6', area:'meas', q:R`Which statements about measuring affect are correct?`, s:[
+ [R`PANAS measures 20 emotions on a 5-point Likert scale.`, true, R`Self-reported.`],
+ [R`Facial expression analysis requires consumers to assess their own feelings consciously.`, false, R`It is an automatic measure.`],
+ [R`Automatic measures often struggle to identify specific emotions.`, true, R`Many signals (e.g. skin conductance) only show arousal.`],
+ [R`Self-reported measures can suffer from social desirability and recall bias.`, true, R`Typical limitations.`],
+ [R`fMRI measures brain activity through changes in blood flow.`, true, R`Active areas receive more blood.`]]},
+{lec:'cb-6', area:'motiv', q:R`Which statements about motivation are correct?`, s:[
+ [R`Drive is the degree of arousal produced by an unfulfilled need.`, true, R`Need → drive → drive-reducing behaviour.`],
+ [R`Price reductions are an intrinsic motivator.`, false, R`Extrinsic; intrinsic = enjoyment, curiosity, purpose.`],
+ [R`Hedonic motivation relates to the enjoyment of the shopping experience itself.`, true, R`Utilitarian = functionality.`],
+ [R`In Maslow’s hierarchy, ego needs sit below belongingness.`, false, R`Physiological → safety → belongingness → ego → self-actualization.`],
+ [R`Consumers can have latent needs they are not aware of.`, true, R`They often don’t know what they want until they see it.`]]}
 ];
 
 // open-answer part (15 points): self-written practice questions with model answers
@@ -9980,14 +10285,44 @@ const CB_OPEN = [
 {lec:'cb-r7', q:R`When should a company use AI and when human recommenders? Explain the mechanism.`, a:R`It depends on the product type. For search products with standardised, comparable attributes (electronics) consumers prefer AI, which processes large amounts of data and is seen as transparent and credible. For experience products (spa, gourmet meals) consumers follow a highly experienced human expert, because of algorithm aversion and uniqueness neglect in subjective decisions. Mechanism: perceived transparency (complete, reliable information) increases credibility (expertise and trust), which increases the intention to follow the recommendation.`},
 {lec:'cb-4', q:R`A retailer wants to know whether a new website design increases sales. Explain why a survey is not enough and how to set up a proper A/B test, including two of its limits.`, a:R`A survey or observation is descriptive and can only show correlations; a third (confounding) variable such as a holiday, a campaign or the weather could drive both the new design’s use and sales (ice cream and sunburn both depend on the sun). Only an experiment establishes causality. Setup: translate the management problem ("should we change the design?") into a research problem (effect of design on conversion), set the independent variable (design) to two levels — control (old) and treatment (new) — run both at the same time, assign visitors randomly, use large enough groups (at least about 50–80 per group), measure the dependent variable (conversion, sales) and evaluate with a t-test or ANOVA (p < 0.05). Limits: the average effect can hide that some segments react negatively (heterogeneity); it shows only short-term outcomes on the chosen metric and does not explain why the effect occurs.`},
 {lec:'cb-3', q:R`Explain the three stages of perception and how a store could use two different senses to influence consumers — including one risk.`, a:R`Perception = selecting, organizing and interpreting sensations: exposure (stimulus in range of the receptors) → attention (processing devoted to it) → interpretation (meaning assigned). Sight: colours and design create expectations about quality and brand personality and aid recognition (Tiffany Blue, Apple’s minimalist stores). Scent: an ambient or signature scent evokes emotions and memories and improves store evaluations, even without conscious attention (Abercrombie & Fitch). Risk (Lambda hypothesis): too many or incongruent cues cause overstimulation — discomfort, cognitive load, less enjoyment, avoidance; too few cause boredom. The goal is a moderate, coherent level.`},
-{lec:'cb-3', q:R`Why do absence- and prevention-focused front-of-pack claims influence buying more than presence- and promotion-focused ones? Give examples.`, a:R`Effectiveness claims can be promotion-focused ("moisturizing") or prevention-focused ("non-drying"); ingredient claims can be presence-focused ("with aloe vera") or absence-focused ("free from silicones"). Absence/prevention claims work best because of loss aversion (avoiding dry skin motivates more than gaining moisture), the negativity bias ("free from silicones" makes silicones look harmful and draws attention), the framing effect (the same benefit is judged differently depending on presentation) and heuristics (shoppers facing 711 shampoos with 1,686 claims use "free from" as a quick cue for "safer/healthier").`}
+{lec:'cb-8', q:R`Krause sample (4.5 P): Which are the three types of decision making in consumer behaviour? Name and describe each type and give one example for each.`, a:R`Points: names 1.5 + description 0.5 each + example 0.5 each. Cognitive decision making: a deliberate, rational decision that follows the five stages (need recognition → information search → evaluation of alternatives → purchase → post-purchase evaluation); e.g. buying a new car or laptop. Habitual decision making: automatic, little or no conscious effort, for things we buy over and over; e.g. the same toothpaste or detergent. Affective decision making: an instant decision driven by emotion; e.g. chocolate or chewing gum at the register, ice cream on a sunny day, falling in love with a pair of shoes.`},
+{lec:'cb-8', q:R`Krause sample (3 P): Explain the cognitive bias of asymmetric dominance. Give an example that illustrates the bias.`, a:R`Points: 1 for the concept, 2 for the example. Asymmetric dominance (decoy effect): adding a third option that is clearly worse than one option (the target) but not clearly worse than the other changes how consumers evaluate the choice set — the asymmetry makes the target look like the best deal. Example: The Economist offered web only (USD 59), print only (USD 125) and print + web (USD 125). Print only is the inferior decoy; 84% chose print + web. Without the decoy most people chose web only (only 32% chose the bundle). Also fine: Rome vs Paris — adding "Rome without coffee" makes Rome more attractive, also compared with Paris.`},
+{lec:'cb-8', q:R`Krause sample: a) Define multisensory marketing. b) Provide and briefly describe one practical example. c) Explain the Lambda hypothesis in the context of multisensory marketing.`, a:R`a) Sensory marketing targets the consumers’ senses; multisensory marketing targets at least two senses at the same time. b) Coffee shop: the smell of freshly ground coffee, calm background music, warm lighting and the feel of the cup together create a pleasant experience and longer stays (any class, guest-talk or own example works). c) The Lambda hypothesis describes an inverted U: too little stimulation leaves consumers under-stimulated and bored, too much (too many or incongruent cues) overstimulates them and can lead to less consumption or avoidance; the best effect lies at a moderate, coherent level.`},
+{lec:'cb-8', q:R`Krause sample: a) What is A/B testing? Explain how it works and describe its purpose in marketing. b) An online retailer wants to increase the number of purchases made through its website. Design an A/B test for this objective and explain how you would evaluate its success.`, a:R`a) An A/B test is the simplest form of an experiment (causal research): one independent variable X (e.g. button colour, price, product picture) is set to at least two levels, A and B; random samples of consumers see A or B at the same time, and the effect on a dependent variable Y (conversion rate, sales) is compared. Purpose: establish cause and effect and optimise marketing performance based on data instead of guesses. b) Example: version A shows the product page with the current price, version B the same page with a different price point (or other product pictures / a different "buy" button colour); change only one variable. Visitors are randomly assigned to A or B and both versions run simultaneously to rule out confounding variables (holidays, campaigns). Success: compare the number of purchases or the conversion rate of both groups (t-test, p < 0.05); the better version is rolled out. Part b gets more points than part a.`},
+{lec:'cb-8', q:R`Krause sample (2 P): What is consumer socialization? Briefly explain the concept and name two factors that can influence consumer socialization.`, a:R`Consumer socialization is the (lifelong) process in which current or future consumers acquire the skills, knowledge and attitudes relevant to their performance as consumers in the marketplace. Factors (any two, 0.5 P each): parents and family (early role models, consumption norms), peers, social media and influencers, media, brands and advertising, AI and algorithms, schools, products and packaging.`},
+{lec:'cb-8', q:R`Krause sample: A company has developed several ads for the launch of a new product and wants to compare viewers’ emotional responses to these ads. Name and explain one self-reported measure and one automatic measure the company could use.`, a:R`Points for naming and for the explanation. Self-reported: PANAS — after each ad viewers rate 20 emotions (e.g. interested, excited, upset) on a 5-point Likert scale, giving positive and negative affect scores per ad (alternative: affective slider for valence and arousal). Automatic: facial expression analysis (e.g. FaceReader) — a camera records viewers’ faces while they watch, and software classifies expressions (happy, sad, angry, surprised, scared, disgusted, neutral) moment by moment to calculate affect, without conscious self-assessment (alternatives: skin conductance, heart rate, fMRI). No technical detail on how the methods work is needed.`},
+{lec:'cb-5', q:R`Explain the two major consumer learning theories and give one marketing example for each.`, a:R`Behavioral learning sees learning as responses to external events (mind as a black box). Classical conditioning: a brand (CS) is repeatedly paired with a stimulus that already causes positive emotions (popular music, UCS) until the brand alone triggers them (Volkswagen ad). Instrumental conditioning: behaviour followed by a reward is repeated — Starbucks Stars or frequent-flyer tiers (positive reinforcement). Cognitive learning sees consumers as problem-solvers who process information actively; observational learning (modeling): consumers imitate a model, e.g. buying the sneakers an influencer wears — requires attention, retention, production processes and motivation.`},
+{lec:'cb-5', q:R`Distinguish true and spurious brand loyalty and explain why measuring loyalty only by repeat purchases is problematic.`, a:R`True brand loyalty rests on attitudinal components — satisfaction, emotional bonding, trust, risk reduction, history with the brand — i.e. a high relative brand attitude. Spurious brand loyalty rests on behavioral, situational components — lack of alternatives, habit, convenience, vendor lock-in. Example: buying at the only drugstore nearby; when a competitor opens, the customer switches. If loyalty is measured only as repurchase behaviour, spurious loyalty is counted as loyalty, so the firm overestimates how secure its customer base is.`},
+{lec:'cb-6', q:R`Explain drive theory and Maslow’s hierarchy of needs and show with one example how marketers use Maslow.`, a:R`Drive theory: a biological need (food) creates an unpleasant state of arousal (hunger = drive), which motivates drive-reducing behaviour (eating). More generally, unfulfilled needs, wants and goals create tension → drive → behaviour → fulfilment → tension reduction. Maslow orders needs from lower to higher level: physiological, safety, belongingness, ego (status), self-actualization; lower needs must be met to some extent before higher ones matter. Marketers position products on a level: Volvo’s "We invented seatbelts!" moves a car from status to safety; Allstate ("You’re in good hands") targets safety, Pepsi belongingness.`}
 ];
 
 const CB_CHEAT = [
 {h:'Exam format', items:[
 R`Written exam 16.12.2026 · 75 points: MC 60 (24 × 2.5) + open questions 15 · plus experiment 7.5 + guest lectures 3 × 2.5 = 90`,
 R`MC: 5 statements, 1–5 can be correct · 5/5 → 2.5 · 4/5 → 1.5 · 3/5 → 1 · 2/5 → 0.5 · 1/5 → 0.25 · no minus points`,
-R`Readings and company presentations are exam-relevant · questions on the guest talks (slides may not be shared) · recap & Q&A 08.12.`]},
+R`Readings and company presentations are exam-relevant · questions on the guest talks (slides may not be shared) · recap & Q&A 08.12.`,
+R`8 Dec (Krause): CB first, then Marketing, max 75 min each · open part = 4 questions on 3 topics · 1–2 MC ask for the underlined "best" answer = only one correct`,
+R`Only the 24-line answer table on page 2 is graded · to undo a cross, colour the whole box · 2.5 P ≈ 2.5 min`,
+R`NOT in the exam: product claims / front-of-pack (LS 3), Google Analytics (LS 4), CRM (LS 5), detail questions on readings or guest-talk slides — they are example sources`,
+R`Operators: name = term only · describe = 1–2 sentences · explain/define = own words · answer EVERY part (e.g. the example)`]},
+{h:'Exam prep 8 Dec · must know', items:[
+R`Three decision types by name: cognitive, habitual, affective (+ example each: car · toothpaste · chocolate at the register) = 4.5 P sample`,
+R`Asymmetric dominance = decoy that is worse than the target only → target wins (Economist 84% vs 32%, Rome vs Paris) = 3 P sample`,
+R`A/B testing "for sure": X on ≥ 2 levels, simultaneous, randomised, measure Y (conversion), causal research only`,
+R`Measuring affect = most important part of LS 6: self-report (PANAS, affective slider) vs automatic (facial expression analysis, fMRI) + pros/cons`]},
+{h:'LS 5 · Learning & loyalty', items:[
+R`Learning = relatively permanent change in behaviour caused by experience · consumer learning = acquire purchase/consumption knowledge for future behaviour`,
+R`Behavioral (black box): classical (music UCS → emotions; + VW CS → CR) · instrumental: positive reinforcement, negative reinforcement, punishment (Qantas tiers)`,
+R`Cognitive: problem-solvers · observational learning = attention → retention → production → motivation`,
+R`Socialization = lifelong acquiring of consumer skills, knowledge, attitudes · agents: family, peers, social media, media, brands/ads, AI, schools, packaging`,
+R`Brand loyalty = degree to which a consumer constantly buys the same brand in a product class · outcome of learning · low price sensitivity`,
+R`True (satisfaction, bonding, trust, risk reduction, history) vs spurious (no alternatives, habit, convenience, lock-in) · Aaker: switcher → habitual → switching costs → likes → committed`]},
+{h:'LS 6 · Affect & motivation', items:[
+R`Affect = emotions + mood · emotion: intense, specific trigger · mood: temporary, low–moderate arousal · Ekman: happiness, anger, disgust, fear, sadness, surprise`,
+R`Emotions > facts for brand evaluation, ad response > content, emotions > trust for loyalty · affect-as-information heuristic`,
+R`Self-report: PANAS (20 emotions, 5-pt), affective slider (valence, arousal) — recall bias, social desirability · automatic: fMRI, FaceReader, skin conductance, heart rate — not emotion-specific, artefacts`,
+R`Drive theory: need → drive (arousal) → drive-reducing behaviour · intrinsic vs extrinsic · utilitarian vs hedonic`,
+R`Maslow: physiological → safety → belongingness → ego → self-actualization · Volvo seatbelts = safety`]},
 {h:'LS 1 · Basics', items:[
 R`CB = process whereby individuals decide what, when, where, how and from whom to purchase goods or services`,
 R`Segmentation: income, age, lifestyle, social class, family structure, geography, gender — not enough (King Charles vs Ozzy) → learning, preferences, motivation, attitudes, perception`,
@@ -10038,9 +10373,7 @@ R`Algorithm aversion · uniqueness neglect · search products → AI, experience
 R`Sensation = raw receptor response · perception = select, organize, interpret (adds meaning)`,
 R`Exposure → attention → interpretation`,
 R`Sight: expectations, recognition (Coca-Cola, Tiffany, Apple) · smell: emotions, memories, works unnoticed · touch: quality, psychological ownership · sound: tempo, associations, sonic logos`,
-R`Multi-sensory ≥ 2 senses · Lambda: boredom ← optimal → overstimulation · no / conscious / unconscious perception`,
-R`Claims: effectiveness (promotion vs prevention) · ingredient (presence vs absence) · absence/prevention win: loss aversion, negativity bias, framing, heuristics`,
-R`Credibility: explicit (claim, packaging, brand) vs implicit (beliefs about players, strategies, category) · archetypes: humble bargain, labeling peacock, claim champion, quiet premium`]},
+R`Multi-sensory ≥ 2 senses · Lambda: boredom ← optimal → overstimulation · no / conscious / unconscious perception`]},
 {h:'LS 4 · Slide extras', items:[
 R`Management problem: action, symptoms · research problem: information, causes`,
 R`Data: structured vs unstructured · metric (ratio, interval) vs non-metric (ordinal, nominal)`,
@@ -20293,7 +20626,7 @@ navTo('home');
 /* ============================================================ AUTO-UPDATE ============================================================ */
 // Every open (and every return to the tab) asks the server for the newest index.html, bypassing all caches.
 // If a newer build is online, the page reloads itself; progress, highlights and plan ticks live in localStorage and stay.
-const HUB_BUILD = '20261208165244';
+const HUB_BUILD = '20261208165641';
 let hubHiddenAt = 0;
 async function hubCheckUpdate(silent){
   try{
