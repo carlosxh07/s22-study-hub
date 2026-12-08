@@ -610,10 +610,127 @@ H: [[e:
 D|Deferred income|10,000
 C|Rental earnings|10,000]]
 The lecture books the prepaid part directly into the deferral; the tutorial books everything as expense/earning first and corrects on 31.12. Both give the same result.`}
+]},
+// TUT 12 + 13 uploaded to Canvas on 3 Dec 2026 (official solutions included), added 7 Dec 2026.
+{n:12, topic:'bk-13', title:'Provisions',
+intro:R`Three cases: a pension (uncertain liability), omitted maintenance (expense provision) and a loss-making construction contract (impending losses).
+
+- Provision for uncertain liabilities (§ 249 para. 1 sentence 1 HGB) :: external obligation (legal or factual), payment and/or amount uncertain, probable, economically caused by the balance sheet date, operationally induced. Result of the **realisation principle**. Examples: pensions, warranties, litigation, restructuring, corporate income tax and trade tax
+- Expense provisions (§ 249 para. 1 sentence 2 HGB) :: **no** external obligation, only three cases: deferred maintenance carried out within **three months** of the next fiscal year, removal of overburden in the next fiscal year, goodwill warranties without legal obligation
+- Provision for impending losses from pending transactions (§ 249 para. 1 sentence 1 HGB) :: result of the **imparity principle**; only if the loss cannot be anticipated by extraordinary depreciation; the loss must be objectively expected (concrete indications); only in the commercial balance sheet, not in the tax balance sheet
+- Booking :: formation always Debit Expense / Credit Provision. Correct amount → release income-neutral: Debit Provision / Credit Bank. Too high → the rest is other operating earnings; too low → the difference is an expense
+- Valuation :: settlement amount (§ 253 para. 1 sentence 2 HGB); prudence: not too low, but not too high either`,
+tasks:[
+{id:'1', q:R`1. Patricia works for PvC AG in December x1 (annual VAT return). Her contract promises a pension payment on 12.01.x26, likely between 250 € and 300 € (volatile interest rate). Assume it will actually be 300 €. Booking entries?`, sol:R`An **uncertain liability**: PvC AG received Patricia's work in x1, the pension is the return service, but whether and how much will be paid in 25 years is uncertain → provision for uncertain liabilities, booked in the period the liability arises (x1, realisation principle).
+December x1: [[e:
+D|Pension expense|300
+C|Pension provision|300]]
+12.01.x26, payment 300 € (income-neutral release): [[e:
+D|Pension provision|300
+C|Bank|300]]
+Modification 1, only 250 € is paid: [[e:
+D|Pension provision|300
+C|Bank|250
+C|Other operating earnings|50]]
+Modification 2, 320 € is paid: [[e:
+D|Pension provision|300
+D|Pension expense|20
+C|Bank|320]]`},
+{id:'2', q:R`2. Atom AG must coat its nuclear power plants by 31.12.x3 (legal requirement) but omitted it in x3. A painter is booked for February x4; expected and actual cost 150,000 €. Entries on 31.12.x3 and in February x4?`, sol:R`Because of the legal requirement it could be a provision for liabilities, but then it should have been formed at the end of x2. Here: **omitted maintenance carried out within the first three months** of the next fiscal year → **expense provision** (§ 249 para. 1 sentence 2 no. 1 HGB).
+31.12.x3: [[e:
+D|Maintenance expense|150,000
+C|Provision for maintenance|150,000]]
+February x4: [[e:
+D|Provision for maintenance|150,000
+C|Bank|150,000]]
+Modification 1, only 100,000 €: [[e:
+D|Provision for maintenance|150,000
+C|Bank|100,000
+C|Other operating earnings|50,000]]
+Modification 2, 160,000 €: [[e:
+D|Provision for maintenance|150,000
+D|Maintenance expense|10,000
+C|Bank|160,000]]`, warn:R`The solution cites "§ 249 para. 1 sentence 2 No. x" — it is no. 1 (deferred maintenance within three months).`},
+{id:'3', q:R`3. June x3: a construction company wins a 1,000,000 € contract for a water pipeline. Unexpected ground problems arise; by 31.12.x3 the calculation shows a probable loss of 100,000 €. Provision? Which type? Entry on 31.12.x3?`, sol:R`Yes: a **provision for impending losses from a pending transaction** (imparity principle). The pipeline is not finished, so the contract is still pending; by the balance sheet date it is known that and why the total costs will exceed the agreed price. It would be needed even if the company had known about the ground and accepted the loss deliberately.
+31.12.x3: [[e:
+D|Other operating expenses|100,000
+C|Provision for impending losses|100,000]]
+If the provision is later not needed: Debit Provision for impending losses / Credit Other operating expenses.`, warn:R`The general part says impending losses follow from "§ 249 para. 1 No. 4 half-sentence 1 HGB". The imparity principle is in § 252 para. 1 no. 4 HGB; § 249 para. 1 sentence 1 HGB is the provision rule itself.`}
+]},
+{n:13, topic:'bk-9', title:'Trading enterprise vs production enterprise',
+intro:R`Part A: a trading company with separate goods accounts (gross method). Part B: a production company with the total cost and the cost of sales method (same profit).
+
+- Gross method :: goods receipt account (asset account, at purchase price) and goods sales account (earnings account, at sales price) are both closed via the P&L. Large corporations (§ 267 para. 3 HGB) must use it (§§ 276 sentence 1, 275 HGB), because it shows how the profit arises
+- Net method :: only the gross profit appears in the P&L
+- Cost of goods sold :: the balance of the goods receipt account after booking the closing stock = goods sold at acquisition cost = expense`,
+tasks:[
+{id:'A', q:R`A) Garden Gnomes AG: opening stock 100 gnomes at 5 €, purchases 50 at 5 € net (bank), 123 sold at 10 € net (cash), closing stock per stocktaking 27 gnomes. a) Opening balance, b) purchases, c) sales, d) closing of the goods accounts (gross method) with account overview.`, sol:R`a) Opening balance: [[e:
+D|Goods receipt account|500
+C|OBS account|500]]
+b) Purchases at acquisition cost: [[e:
+D|Goods receipt account|250.00
+D|Input tax|47.50
+C|Bank|297.50]]
+c) Sales at sales price: [[e:
+D|Cash|1,463.70
+C|Goods sales account|1,230.00
+C|VAT|233.70]]
+d) Closing stock 27 × 5 € = 135 €: [[e:
+D|CBS account|135
+C|Goods receipt account|135]]
+Balance of the goods receipt account = cost of goods sold (123 × 5 €): [[e:
+D|P&L account|615
+C|Goods receipt account|615]]
+[[e:
+D|Goods sales account|1,230
+C|P&L account|1,230]]
+[[t:Goods receipt account
+Debit|€|Credit|€
+Opening balance|500|Closing balance (CBS)|135
+Purchases|250|Cost of goods sold (balance)|615
+Total|750|Total|750]]
+P&L: expense 615, earnings 1,230 → net profit 615: [[e:
+D|P&L account|615
+C|Equity|615]]`, warn:R`The solution text says "127 garden gnomes remain in the warehouse". It is 27 (100 + 50 − 123); the 135 € in the entry is 27 × 5 €.`},
+{id:'Ba', q:R`B a) Garden Elves GmbH: opening stock 50 elves at 250 € (production cost), 80 elves produced from raw material at 250 €, 120 sold for 400 € net on credit (export, no VAT). All entries with the total cost method (GKV).`, sol:R`[[e:
+D|Finished goods|12,500
+C|OBS account|12,500]]
+Production of 80 elves (expenses by nature): [[e:
+D|Several expenses|20,000
+C|Raw materials|20,000]]
+Sale of 120 elves: [[e:
+D|Trade receivables|48,000
+C|Sales revenue|48,000]]
+Closing stock 10 elves × 250 € = 2,500 €: [[e:
+D|CBS account|2,500
+C|Finished goods|2,500]]
+Stock fell by 40 elves × 250 € = 10,000 € (decrease in inventory): [[e:
+D|Change in inventory|10,000
+C|Finished goods|10,000]]
+Closing: Debit P&L 10,000 / Credit Change in inventory 10,000 · Debit P&L 20,000 / Credit Several expenses 20,000 · Debit Sales revenue 48,000 / Credit P&L 48,000.`},
+{id:'Bb', q:R`B b) Same case with the cost of sales method (UKV).`, sol:R`[[e:
+D|Finished goods|12,500
+C|OBS account|12,500]]
+Production goes into stock: [[e:
+D|Finished goods|20,000
+C|Raw materials|20,000]]
+[[e:
+D|Trade receivables|48,000
+C|Sales revenue|48,000]]
+Cost of the 120 elves sold (120 × 250 €): [[e:
+D|Production expenses|30,000
+C|Finished goods|30,000]]
+Closing stock: Debit CBS 2,500 / Credit Finished goods 2,500 (12,500 + 20,000 − 30,000).
+Closing: Debit P&L 30,000 / Credit Production expenses 30,000 · Debit Sales revenue 48,000 / Credit P&L 48,000.`},
+{id:'Bc', q:R`B c) Close the P&L account for both methods.`, sol:R`Identical for both methods, because both give the same result: earnings 48,000 − expenses 30,000 (GKV: 20,000 + 10,000 decrease in inventory) = **18,000 € net profit**.
+[[e:
+D|P&L account|18,000
+C|Equity|18,000]]`, warn:R`The task names the company "Garden Elves GmbH", the solution "Garden elves OHG". The booking is the same; for a GmbH the profit goes to equity (annual surplus).`}
 ]}
 ];
 
 /* ---------- extra accounts and booking drills from the tutorials ---------- */
+BK_ACCOUNTS.push('Pension expense','Pension provision','Provision for maintenance','Provision for impending losses','Other operating expenses','Goods receipt account','Goods sales account');
 BK_ACCOUNTS.push('Interest expense','Interest earnings','Extraordinary earnings','Other operating earnings','Other liabilities','Production expenses','Raw material expense','Wage expense','Energy expense','Advertising expense','Maintenance expense','Rental expenses','Extraordinary depreciation','Carpool','Receivable from tax office','Liability to tax office');
 BK_TRAIN.push(
 {id:'tut4-1', topic:'bk-3', src:'TUT 4', text:'A used gift spraying plant is bought by bank transfer for 15,000€.', lines:[['D','Machinery','15,000'],['C','Bank','15,000']]},
@@ -655,5 +772,14 @@ BK_TRAIN.push(
 {id:'tut11-3', topic:'bk-12', src:'TUT 11', text:'Buyer: pays an advance of 714€ incl. 19% VAT by bank for benches delivered later.', lines:[['D','On-account payment','600'],['D','Input tax','114'],['C','Bank','714']]},
 {id:'tut11-4', topic:'bk-12', src:'TUT 11', text:'Seller: delivers benches for 1,200€ net; 600€ net was received in advance, the rest (714€ gross) is invoiced.', lines:[['D','Advance payment received','600'],['D','Trade receivables','714'],['C','Sales revenue','1,200'],['C','VAT','114']]},
 {id:'tut11-5', topic:'bk-12', src:'TUT 11', text:'Tenant, 31.12.: 20,000€ of rent already booked as expense belongs to next year.', lines:[['D','Deferred expense','20,000'],['C','Rental expenses','20,000']]},
-{id:'tut11-6', topic:'bk-12', src:'TUT 11', text:'Landlord, 31.12.: 20,000€ of rent already booked as earning belongs to next year.', lines:[['D','Rental earnings','20,000'],['C','Deferred income','20,000']]}
+{id:'tut12-1', topic:'bk-13', src:'TUT 12', text:'December x1: an employee earns a pension of probably 300€, payable in 25 years.', lines:[['D','Pension expense','300'],['C','Pension provision','300']]},
+{id:'tut12-2', topic:'bk-13', src:'TUT 12', text:'The pension provision of 300€ is paid out, but only 250€ by bank.', lines:[['D','Pension provision','300'],['C','Bank','250'],['C','Other operating earnings','50']]},
+{id:'tut12-3', topic:'bk-13', src:'TUT 12', text:'31.12.x3: maintenance of 150,000€ was omitted and will be done in February x4.', lines:[['D','Maintenance expense','150,000'],['C','Provision for maintenance','150,000']]},
+{id:'tut12-4', topic:'bk-13', src:'TUT 12', text:'February x4: the maintenance costs 160,000€ by bank; the provision was 150,000€.', lines:[['D','Provision for maintenance','150,000'],['D','Maintenance expense','10,000'],['C','Bank','160,000']]},
+{id:'tut12-5', topic:'bk-13', src:'TUT 12', text:'31.12.x3: a pending construction contract will probably cause a loss of 100,000€.', lines:[['D','Other operating expenses','100,000'],['C','Provision for impending losses','100,000']]},
+{id:'tut13-1', topic:'bk-9', src:'TUT 13', text:'Trading company: goods for 250€ net are bought by bank (19% VAT), gross method.', lines:[['D','Goods receipt account','250.00'],['D','Input tax','47.50'],['C','Bank','297.50']]},
+{id:'tut13-2', topic:'bk-9', src:'TUT 13', text:'Trading company: goods are sold for 1,230€ net in cash (19% VAT), gross method.', lines:[['D','Cash','1,463.70'],['C','Goods sales account','1,230.00'],['C','VAT','233.70']]},
+{id:'tut13-3', topic:'bk-10', src:'TUT 13', text:'Total cost method: finished goods stock fell by 40 units at 250€ production cost.', lines:[['D','Change in inventory','10,000'],['C','Finished goods','10,000']]},
+{id:'tut13-4', topic:'bk-10', src:'TUT 13', text:'Cost of sales method: 120 finished units at 250€ production cost were sold.', lines:[['D','Production expenses','30,000'],['C','Finished goods','30,000']]},
+{id:'tut11-6', topic:'bk-12', src:'TUT 11', text:'Landlord, 31.12.: 20,000€ of rent already booked as earning belongsto next year.', lines:[['D','Rental earnings','20,000'],['C','Deferred income','20,000']]}
 );

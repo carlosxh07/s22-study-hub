@@ -3,7 +3,7 @@
 const BK_NAV = [
   {sec:'Overview', items:[{id:'bk-home', label:'Bookkeeping Home & Exam Info', icon:'home'}]},
   {sec:'Practice', items:[
-    {id:'bk-tut', label:'Tutorials TUT 1–11 (official solutions)', icon:'doc'},
+    {id:'bk-tut', label:'Tutorials TUT 1–13 (official solutions)', icon:'doc'},
     {id:'bk-train', label:'Booking Entry Trainer', icon:'logic'},
     {id:'bk-calc', label:'Number Drills (costs, depreciation, VAT, deferrals)', icon:'calc'},
     {id:'bk-close', label:'Closing Trainer (OBSA → P&L → CBSA)', icon:'logic'},
@@ -106,7 +106,7 @@ planItemPool = function(){
   const tr = bkTrainScore();
   items.push({subj:'bk', label:'Booking Entry Trainer — full run', page:'bk-train', weight:tr==null ? .9 : 1-tr, size:BK_TRAIN.length});
   const tuS = bkTutScore();
-  items.push({subj:'bk', label:'Tutorials TUT 1–11 — solve, then compare with the official solution', page:'bk-tut', weight:tuS==null ? .9 : 1-tuS, size:BK_TUTS.reduce((n,tu)=>n+tu.tasks.length,0)});
+  items.push({subj:'bk', label:'Tutorials TUT 1–13 — solve, then compare with the official solution', page:'bk-tut', weight:tuS==null ? .9 : 1-tuS, size:BK_TUTS.reduce((n,tu)=>n+tu.tasks.length,0)});
   // flags over both subjects together
   items.forEach(i=>{ i.large = false; i.prio = false; });
   const bySize = items.map(i=>i.size).sort((a,b)=>b-a);
@@ -219,7 +219,7 @@ function buildBKHome(){
               <ul class="exam-facts">
                 <li>Brösel/Freichel/Mindermann, <i>German Accounting</i>: ch. 1–5, 6.1, 6.2, 6.4, 7, 10, 13.3, 13.4.1, 13.4.2, 13.4.4. Chapter 2 is not covered in the lectures but is still exam-relevant.</li>
                 <li>Wöhe, <i>Einführung in die ABWL</i> (28th ed.): ch. 2 C.1 (choice of legal forms, incl. GmbH & Co. KG) and ch. 6 A.</li>
-                <li>Solution keys of the exercises — TUT 1–11 are in the hub (<a href="#bk-tut" onclick="navTo('bk-tut');return false">Tutorials</a>): basic terms, inventory, obligation to keep accounts, income-neutral transactions, OBSA/CBSA, P&L, VAT, acquisition costs, production costs, depreciation, deferrals. The keys for merchandise and provisions are not in the folder yet.</li>
+                <li>Solution keys of the exercises — TUT 1–13 are in the hub (<a href="#bk-tut" onclick="navTo('bk-tut');return false">Tutorials</a>): basic terms, inventory, obligation to keep accounts, income-neutral transactions, OBSA/CBSA, P&L, VAT, acquisition costs, production costs, depreciation, deferrals. The keys for merchandise and provisions are not in the folder yet.</li>
                 <li><b>Amendments:</b> 1/2 (enterprise, equity vs debt, legal forms) is in chapters 1–2 and 4; 3 (inventory and valuation simplification) in chapter 3.1 — it corrects the pre/post-year-end deadlines to 3 months before / 2 months after.</li>
               </ul>
             </div>
@@ -237,7 +237,7 @@ function buildBKHome(){
         </div>
         <div class="nav-section-label" style="padding-left:0;margin-top:28px;">Tools</div>
         <div class="tool-tiles">
-          <div class="tool-tile" onclick="navTo('bk-tut')"><div class="ic">${icon('doc')}</div><h4>Tutorials TUT 1–11</h4><p>${BK_TUTS.reduce((n,tu)=>n+tu.tasks.length,0)} tasks: write your answer, reveal the official solution, rate yourself.</p></div>
+          <div class="tool-tile" onclick="navTo('bk-tut')"><div class="ic">${icon('doc')}</div><h4>Tutorials TUT 1–13</h4><p>${BK_TUTS.reduce((n,tu)=>n+tu.tasks.length,0)} tasks: write your answer, reveal the official solution, rate yourself.</p></div>
           <div class="tool-tile" onclick="navTo('bk-class')"><div class="ic">${icon('doc')}</div><h4>In-Class Notes</h4><p>${BK_CLASS.length} board examples from Prof. Cloer's lectures with ${BK_CLASS.reduce((n,c)=>n+c.tasks.length,0)} tasks to redo yourself.</p></div>
           <div class="tool-tile" onclick="navTo('bk-train')"><div class="ic">${icon('logic')}</div><h4>Booking Entry Trainer</h4><p>${BK_TRAIN.length} transactions from the slides, tutorials and lectures: pick the debit and credit accounts.</p></div>
           <div class="tool-tile" onclick="navTo('bk-cheat')"><div class="ic">${icon('cheat')}</div><h4>Cheat Sheet</h4><p>All rules, entries and numbers on one printable page.</p></div>
@@ -332,7 +332,7 @@ function buildBKTrainer(){
   });
 }
 
-/* ---------- Tutorials TUT 1–11 (official solutions) ---------- */
+/* ---------- Tutorials TUT 1–13 (official solutions) ---------- */
 function bkCell(c){ return esc(c).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>'); }
 function bkTable(cap, body){
   const rows = body.trim().split('\n').map(r=>r.split('|').map(c=>c.trim()));
@@ -364,7 +364,7 @@ function bkTutOpen(n){ bkTutSel = n; navTo('bk-tut'); const pg = document.getEle
 function buildBKTut(){
   registerPage('bk-tut', (div)=>{
     const nTasks = BK_TUTS.reduce((n,tu)=>n+tu.tasks.length,0);
-    div.innerHTML = `<div class="page-header"><div class="eyebrow">${icon('doc')} Practice · official solutions</div><h2>Tutorials TUT 1–11</h2><p>All ${nTasks} tasks of the eleven tutorial sheets. Write your answer first, then reveal the official solution and rate yourself — the rating counts for the radar and the study plan. Where the official solution contains a mistake, it is flagged in orange.</p></div>
+    div.innerHTML = `<div class="page-header"><div class="eyebrow">${icon('doc')} Practice · official solutions</div><h2>Tutorials TUT 1–13</h2><p>All ${nTasks} tasks of the eleven tutorial sheets. Write your answer first, then reveal the official solution and rate yourself — the rating counts for the radar and the study plan. Where the official solution contains a mistake, it is flagged in orange.</p></div>
       <div class="page-body">
         <div class="chip-row bk-filter bk-tut-chips"></div>
         <div class="bk-tut-body"></div>

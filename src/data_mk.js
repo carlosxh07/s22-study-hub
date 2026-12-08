@@ -16,8 +16,8 @@ const MK_SESSIONS = [
   {n:9, date:'Fri 20 Nov', title:'Guest talk: Daniel Hagemeier, multiple entrepreneur & CEO of group.one (15:30–17:00, New Forum)'},
   {n:10, date:'Mon 23 Nov', title:'End of Lecture 06 (6 Cs not in exam) + Distribution and Omnichannel Management (Lecture 07)', topic:'mk-7'},
   {n:11, date:'Mon 30 Nov', title:'Guest talk: Simon Buehler, Global Employer Branding Lead at DHL (15:30–17:00, New Forum)'},
-  {n:12, date:'Mon 7 Dec', title:'Guest talk: Carl Kuhn, Head of Esports & board member at Jung von Matt SPORTS (15:30–17:00, hybrid, Atrium 80)'},
-  {n:13, date:'Mon 7 Dec', title:'Exam prep & Q&A session'},
+  {n:12, date:'Mon 7 Dec', title:'Guest talk: Carl Kuhn, Head of Esports & board member at Jung von Matt SPORTS (15:30–17:00, changed to ONLINE ONLY, link on Canvas; camera on, student ID ready)'},
+  {n:13, date:'Mon 7 Dec', title:'Exam prep & Q&A session · Lecture 08 slides (Setting and Managing Prices) uploaded 4 Dec', topic:'mk-8'},
   {n:14, date:'Wed 16 Dec', title:'EXAM'}
 ];
 
@@ -59,7 +59,11 @@ const MK_AREAS = [
   {id:'dlev', lec:'mk-7', label:'Channel levels B2C & B2B'},
   {id:'pow', lec:'mk-7', label:'Channel power (5 sources)'},
   {id:'conf', lec:'mk-7', label:'Channel conflicts'},
-  {id:'omni', lec:'mk-7', label:'Single → multi → omnichannel'}
+  {id:'omni', lec:'mk-7', label:'Single → multi → omnichannel'},
+  {id:'pperc', lec:'mk-8', label:'Price perception & key pricing decisions'},
+  {id:'pset', lec:'mk-8', label:'Price setting methods & price discrimination'},
+  {id:'pdem', lec:'mk-8', label:'Demand function & price elasticity'},
+  {id:'pobj', lec:'mk-8', label:'Pricing objectives, skimming vs penetration, yield management'}
 ];
 
 const MK_TOPICS = [
@@ -939,6 +943,110 @@ quiz:[
 {q:R`A supermarket complains that a cash & carry wholesaler sells Haribo cheaper per kilo. A fitting solution is …`, opts:[R`stop supplying the supermarket`,R`different pack sizes or separate lines for different channel levels`,R`one price for all package sizes`,R`a franchise system`], correct:1, exp:R`Vertical conflict → differentiate packs or lines (Mammut premium vs lite, Boss Orange/Red).`, area:'conf'},
 {q:R`What distinguishes multichannel from omnichannel distribution?`, opts:[R`Multichannel has only one channel`,R`Multichannel channels are separate businesses with own P&Ls and no shared data; omnichannel runs all channels on one CRM`,R`Omnichannel has no physical stores`,R`There is no difference`], correct:1, exp:R`Separate vs integrated; omnichannel is seamless and non-linear.`, area:'omni'},
 {q:R`Why does Chanel still use a single channel for haute couture?`, opts:[R`To keep price level and exclusivity`,R`Because online shops are too expensive`,R`Because of legal requirements`,R`To reduce channel conflicts with wholesalers`], correct:0, exp:R`Only a few own boutiques, no online → exclusivity.`, area:'omni'}
+]},
+{id:'mk-8', ch:8, title:'Setting and Managing Prices', date:'Slides 4 Dec 2026',
+examWeight:'Lecture 08 slides went up on Canvas on 4 Dec. In class on 23 Nov Henkel did distribution instead of pricing, so ask in today’s recap (7 Dec) whether pricing is in the exam. If yes, expect list MCs (three price-setting methods, degrees of price discrimination, pricing objectives) and the small calculation: inverse demand function from two points',
+summary:R`> **Source:** Lecture 08 slides (Canvas, 4 Dec 2026), Kotler, Keller & Chernev (2021) p. 267–277. Pricing was not taught in class (23 Nov became distribution), so check in the recap whether it is exam material.
+
+**Learning goals Henkel named:**
+- Explain how consumers perceive and process prices
+- Know the key areas of pricing decisions
+- Know the three methods of setting prices: cost-oriented, competition-based, demand-oriented
+- Apply price discrimination and its degrees
+- Use demand functions and price elasticity to find the optimal price
+- Distinguish pricing objectives, in particular skimming and penetration
+- Explain demand-based pricing through yield management
+
+**Opening case:** why does the original Vorwerk Thermomix cost about twice as much as the comparable Lidl product (1,549 € vs 760 €)? "Price is what you make of it": the perceived value decides, not the posted price.
+
+**Price is a strong lever:** it is impactful/effective, easy to implement and efficient, but hardly revisable (a price once communicated is hard to take back).
+
+**Key areas of decision making in pricing (6):**
+- Pricing the product portfolio
+- Generic new product pricing
+- Price differentiation
+- Design of discount and bonus systems
+- Price changes of products
+- Enforcement of prices
+
+**Consumer perception of prices.** Consumers actively process price information and interpret it against prior purchase experience, formal communication (advertising, sales calls, brochures), informal communication (friends, colleagues, family), point-of-purchase or online resources. Psychology of pricing: reference prices · image pricing · pricing cues. The perceived price matters more than the posted one.
+
+**Three methods of setting prices:**
+- Cost-oriented :: based on cost accounting. direct material costs + material overhead (the slide says "material profit costs") = manufacturing costs → production costs + margin = price
+- Competition-based :: based on competitors’ pricing. Example: an On running shoe costs as much as the most expensive ASICS shoe
+- Demand-oriented :: based on customer-related considerations. Example: on Sundays Amazon products are more expensive than on Tuesdays (temporal pricing: a Canon camera at 232.03 € on Thursday, 315.15 € on Sunday, back to 232.03 € on Tuesday)
+
+**Price discrimination** = selling a product at two or more prices that do **not** reflect a proportional difference in costs.
+- First degree :: each customer is charged individually
+- Second degree :: lower prices for larger quantities
+- Third degree :: different groups pay different prices
+Forms (Kotler):
+- Customer-segment pricing :: women pay no entry in clubs at the weekend
+- Product-form pricing :: Evian 2-litre bottle for about 1 €, the same water as 150 ml facial spray for 12 €
+- Channel pricing :: Coca-Cola costs different amounts in a fine restaurant, a fast-food restaurant and a vending machine
+- Location pricing :: a theatre prices seats by location
+- Time pricing :: family hotels cost double in the holiday season
+
+**Classical vs behavioral price theory:**
+- Classical :: demand function (linear, or multiplicative = non-linear); price elasticity describes the impact of price on demand
+- Behavioral pricing :: needs-based pricing sets prices according to perceived needs, urgency or willingness to pay, not just costs or competition. Willingness to pay depends on price expectations and perceived fairness. Example: liquids from 0.13 €/l (tap water) to 124 €/l (perfume-like products)
+
+**Inverse demand function** p(x) = m · x + b gives the expected sales at a given price; goal: the price and quantity where the contribution margin is highest.
+- b :: highest price = prohibitive price (x = 0)
+- Saturation quantity :: the quantity at p = 0 (x = −b/m)
+Worked example (slide 18): the line passes through P1 (10 | 25) and P2 (50 | 5).
+=> 1. Slope (m = (5 − 25) / (50 − 10) = −0.5) → 2. Intercept (insert P1: 25 = −0.5 · 10 + b → b = 30) → 3. Function (p(x) = −0.5x + 30)
+Prohibitive price 30, saturation quantity 60.
+
+**Non-linear price policy:** example Swiss Halbtax card: you pay a fixed fee, then each kilometre costs half → the price per kilometre falls the more you travel.
+
+**Price elasticity of demand** = how strongly the quantity sold reacts to a price change.
+- Inelastic :: price 15 → 10, quantity only 100 → 105. Low elasticity = customers are not price-sensitive, a price increase can raise revenue
+- Elastic :: price 15 → 10, quantity 50 → 150. Customers react strongly
+
+**Pricing objectives (Kotler p. 270):**
+- Short-term profit :: the price that maximises current profit, estimating demand and costs at different price levels
+- Skimming :: a high price aimed at customers with the greatest willingness to pay
+- Penetration :: maximise market share, expecting higher volume to lower unit costs and boost long-run profit
+- Quality leadership :: a high price to fund R&D, production and service
+
+**Skimming vs penetration (focus of the lecture):**
+- Skimming :: high price at market entry, builds a positive quality image, price is lowered step by step over the life cycle. Example: Apple
+- Penetration :: low price at the start for rapid diffusion and a strong market position. Example: Netflix
+
+**Yield management** = a variable, demand-based pricing strategy: understand, anticipate and influence consumer behaviour to maximise revenue or profit from a **fixed, time-limited resource** (airline seats, hotel rooms, advertising inventory).
+
+**Lessons learned (Henkel):**
+- The perceived price matters more than the posted one
+- Pricing decisions: portfolio pricing, generic new product pricing, price differentiation, discount and bonus systems, price changes, enforcement
+- Prices are set from costs, competitor prices or customer demand
+- Price discrimination in first, second or third degree
+- The inverse demand function gives the quantity at a price and so the price with the highest contribution margin
+- The lower the elasticity, the less price-sensitive the customers
+- Skimming (Apple), penetration (Netflix), yield management for fixed, time-limited capacity`,
+cards:[
+{q:R`Three methods of setting prices`, a:R`Cost-oriented (costs + margin), competition-based (On = most expensive ASICS), demand-oriented (Amazon dearer on Sundays).`},
+{q:R`Price discrimination (definition)`, a:R`Selling a product at two or more prices that do not reflect a proportional difference in costs.`},
+{q:R`Three degrees of price discrimination`, a:R`1st: each customer individually · 2nd: lower price for larger quantities · 3rd: different groups pay different prices.`},
+{q:R`Five forms of price discrimination (Kotler)`, a:R`Customer-segment (club entry), product-form (Evian spray), channel (Coca-Cola restaurant vs vending machine), location (theatre seats), time (holiday hotels).`},
+{q:R`Inverse demand function from two points`, a:R`m = (p2 − p1)/(x2 − x1), insert one point for b, p(x) = m·x + b. Example (10|25), (50|5) → p(x) = −0.5x + 30.`},
+{q:R`Prohibitive price and saturation quantity`, a:R`Prohibitive price = b (x = 0, nobody buys). Saturation quantity = x at p = 0.`},
+{q:R`Price elasticity`, a:R`How strongly quantity reacts to a price change. Low elasticity = not price-sensitive → a price increase can raise revenue.`},
+{q:R`Skimming vs penetration`, a:R`Skimming: high entry price, quality image, lowered over the life cycle (Apple). Penetration: low entry price, rapid diffusion, market share (Netflix).`},
+{q:R`Yield management`, a:R`Variable demand-based pricing to maximise revenue from a fixed, time-limited resource (flights, hotel rooms, ad slots).`},
+{q:R`Six key areas of pricing decisions`, a:R`Product portfolio pricing, generic new product pricing, price differentiation, discount and bonus systems, price changes, enforcement of prices.`}
+],
+quiz:[
+{q:R`An On running shoe is priced exactly at the level of the most expensive ASICS shoe. Which method of price setting?`, opts:[R`Cost-oriented`,R`Competition-based`,R`Demand-oriented`,R`Yield management`], correct:1, exp:R`The price follows competitors’ prices.`, area:'pset'},
+{q:R`Evian sells 2 litres for about 1 € and 150 ml facial spray for 12 €. Which form of price discrimination?`, opts:[R`Product-form pricing`,R`Channel pricing`,R`Location pricing`,R`Time pricing`], correct:0, exp:R`Same water, different product form, price difference far above the cost difference.`, area:'pset'},
+{q:R`A wholesaler gives a lower unit price for larger order quantities. This is …`, opts:[R`first-degree price discrimination`,R`second-degree price discrimination`,R`third-degree price discrimination`,R`penetration pricing`], correct:1, exp:R`Second degree = lower prices for larger quantities.`, area:'pset'},
+{q:R`Students and seniors pay less for the same cinema ticket. This is …`, opts:[R`first-degree price discrimination`,R`second-degree price discrimination`,R`third-degree price discrimination`,R`cost-oriented pricing`], correct:2, exp:R`Different groups pay different prices = third degree.`, area:'pset'},
+{q:R`An inverse demand function passes through (20 | 40) and (60 | 20). What is it?`, opts:[R`p(x) = −0.5x + 50`,R`p(x) = −2x + 80`,R`p(x) = 0.5x + 30`,R`p(x) = −0.5x + 40`], correct:0, exp:R`m = (20 − 40)/(60 − 20) = −0.5; 40 = −0.5 · 20 + b → b = 50.`, area:'pdem'},
+{q:R`For p(x) = −0.5x + 30, what are the prohibitive price and the saturation quantity?`, opts:[R`30 and 60`,R`60 and 30`,R`30 and 15`,R`15 and 30`], correct:0, exp:R`x = 0 → p = 30 (prohibitive price). p = 0 → x = 60 (saturation quantity).`, area:'pdem'},
+{q:R`The price falls from 15 to 10, quantity rises only from 100 to 105. Demand is …`, opts:[R`inelastic: customers are not price-sensitive`,R`elastic: customers are very price-sensitive`,R`perfectly elastic`,R`not measurable`], correct:0, exp:R`Small quantity reaction to a large price change = inelastic.`, area:'pdem'},
+{q:R`A firm enters with a high price, builds a quality image and lowers the price over the life cycle. Which strategy?`, opts:[R`Penetration`,R`Skimming`,R`Yield management`,R`Short-term profit`], correct:1, exp:R`Skimming (Apple).`, area:'pobj'},
+{q:R`Netflix started with low prices to grow its subscriber base fast. Which strategy?`, opts:[R`Skimming`,R`Quality leadership`,R`Penetration`,R`Price discrimination`], correct:2, exp:R`Penetration: low entry price, rapid diffusion, market share.`, area:'pobj'},
+{q:R`Yield management is used mainly for …`, opts:[R`fixed, time-limited capacity such as airline seats or hotel rooms`,R`unlimited digital goods`,R`commodities with fixed prices`,R`cost-oriented pricing in manufacturing`], correct:0, exp:R`Maximise revenue from a fixed, time-limited resource by varying prices.`, area:'pobj'}
 ]}
 ];
 
@@ -1220,7 +1328,19 @@ const MK_MC = [
  [R`Omnichannel distribution runs all channels on one shared CRM system.`, true, R`Seamless switching.`],
  [R`In omnichannel, the customer journey runs linearly from online to offline.`, false, R`It is non-linear: customers step forward and back.`],
  [R`Single-channel distribution can still make sense to protect exclusivity.`, true, R`Chanel haute couture.`],
- [R`Omnichannel requires no particular technology, only more shops.`, false, R`Service promise → cloud technology → trading rules.`]]}
+ [R`Omnichannel requires no particular technology, only more shops.`, false, R`Service promise → cloud technology → trading rules.`]]},
+{lec:'mk-8', area:'pset', q:R`Which statements about price setting and price discrimination are correct?`, s:[
+ [R`Price discrimination means selling a product at two or more prices that do not reflect a proportional difference in costs.`, true, R`Course definition (Kotler p. 277).`],
+ [R`Second-degree price discrimination charges different customer groups different prices.`, false, R`That is third degree. Second degree = lower prices for larger quantities.`],
+ [R`Competition-based pricing sets the price mainly from competitors’ pricing behaviour.`, true, R`On priced like the most expensive ASICS shoe.`],
+ [R`Coca-Cola costing more in a fine restaurant than at a vending machine is an example of channel pricing.`, true, R`Same product, different channel.`],
+ [R`Cost-oriented pricing is always the best method because costs are known exactly.`, false, R`Absolute wording; prices can also be set from competition or demand.`]]},
+{lec:'mk-8', area:'pobj', q:R`Which statements about pricing objectives and strategies are correct?`, s:[
+ [R`Skimming starts with a high price and lowers it over the product life cycle.`, true, R`Builds a quality image (Apple).`],
+ [R`Penetration pricing aims at rapid diffusion and a strong market position.`, true, R`Low entry price (Netflix).`],
+ [R`Yield management is mainly used for resources that are fixed and time-limited, such as hotel rooms.`, true, R`Also airline seats and advertising inventory.`],
+ [R`The lower the price elasticity, the more price-sensitive the customers.`, false, R`Reversed: low elasticity = less price-sensitive.`],
+ [R`Quality leadership means charging a high price to fund R&D, production and service.`, true, R`One of the four pricing objectives (Kotler p. 270).`]]}
 ];
 
 // open-answer part (15 points): self-written practice questions with model answers

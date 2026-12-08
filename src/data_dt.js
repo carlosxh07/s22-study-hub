@@ -32,7 +32,7 @@ const DT_EXAMS = [
 /* ---------------------------------------------------------------- FT 2025 ---------------------------------------------------------------- */
 {id:'ft25', title:'Exam FT 2025', short:'FT 25', when:'19 Dec 2025', kind:'Real exam · answer key', latest:true,
  desc:'The newest real exam (90 min, 90 points, 12 tasks) — the layout to expect. Write it in 90 minutes on paper, then type in your results task by task.',
- notes:['**Q6 d/e — the key discounts one year too many.** $C_{13}/(r-g) = 640{,}000$ is the value at **year 12** (one year before the first payment), so it must be divided by $1.08^{12}$, not $1.08^{13}$: PV = 254,152.80 and NPV = 77,568.29 (key: 235,326.67 and 58,742.15). Both are accepted here. Prof. Karapandža\'s Class 3 slides confirm the correct values (254,152.81 and 77,568.3).'],
+ notes:['**Q6 d/e — official key corrected on Canvas (7 Dec 2026, "solved-2").** $C_{13}/(r-g) = 640{,}000$ is the value at **year 12** (one year before the first payment), so it is divided by $1.08^{12}$, not $1.08^{13}$: PV = 254,152.81 and NPV = 77,568.30. The old key (235,326.67 and 58,742.15) discounted one year too many and is no longer accepted. Prof. Karapandža\'s Class 3 slides give the same values.'],
  q:[
  {n:1, gen:'pvadd', pts:2, p:{a:850, b:-320, da:5, db:3, names:['A','B'], opts:['USD 1,170','USD 530','−USD 530','USD 170','None of the above'], correct:1}},
  {n:2, gen:'perp', pts:4, p:{C:15000, per:'month', nom:.048, opts:['USD 3,750,000','USD 37,500,000','USD 312,500','None of the above'], correct:0}},
@@ -41,8 +41,7 @@ const DT_EXAMS = [
  {n:5, gen:'bond', pts:11, p:{tab:DT_T25, F:5000, c:.035, T:3, freq:1}},
  {n:6, gen:'proj', pts:13, points:[2,2,4,3,2], p:{I:185000, r:.08, cf:dtDoubling({1:0,2:150,3:0,4:150,5:0,6:150}, 7, 12), tail:{s:13, cf:19200, g:.05}, segs:[[1,5],[6,12],[13,null]], name:'CCC',
    listing:'Year 1: USD 0\nYear 2: USD 150\nYear 3: USD 0\nYear 4: USD 150\nYear 5: USD 0\nYear 6: USD 150\nYear 7: USD 300 (100% more than in year 6)\n… increases at the rate of 100% each year …\nYear 12: USD 9,600\nYear 13: USD 19,200\nYear 14: USD 20,160 (5% more than in year 13)\nYear 15: USD 21,168 (5% more than in year 14)\n… and then continues to grow at the rate of 5% till eternity.'},
-   flags:{d:'The answer key divides 640,000 by $1.08^{13}$ and gets 235,326.67. Wrong by one year: $C/(r-g)$ already sits at year 12. Correct: $640{,}000/1.08^{12} = 254{,}152.80$.', e:'Key: NPV = 58,742.15 (follows from the error in d). Correct: 77,568.29 — both accepted here.'},
-   alt:{d:[235326.67], e:[58742.15]}},
+   flags:{d:'The old answer key divided 640,000 by $1.08^{13}$ (235,326.67). The corrected key (7 Dec 2026) uses year 12: $640{,}000/1.08^{12} = 254{,}152.81$, because $C/(r-g)$ already sits at year 12.', e:'Corrected key: NPV = 77,568.30 (old key 58,742.15 followed from the error in d).'}},
  {n:7, gen:'fisher', pts:4, p:{real:.03, inf:.025}},
  {n:8, gen:'port3', pts:11, p:{names:['Nvidia','Apple','Microsoft'], V:[4500,4200,3600], ER:[.22,.18,.20], SD:[.35,.28,.30], rho:[.65,.70,.75]}},
  {n:9, gen:'capm', pts:3, p:{mrp:.07, beta:1.8, opts:['Less than 12.6%','12.6%','Greater than 12.6%','14.2%','Cannot be determined'], correct:1}},
@@ -520,7 +519,7 @@ summary:R`**Revision:** present values can be added once all payments sit at the
 - d) Year 13 → ∞ (3 P) :: stand at year 12: $V_{12} = 19{,}200/(0.08-0.05) = 640{,}000$, $PV = 640{,}000/1.08^{12} = 254{,}152.81$ — **year 12, not year 13**: discount 12 years
 - e) NPV (2 P) :: $238.86 + 8{,}176.63 + 254{,}152.81 - 185{,}000 \approx 77{,}568.3$
 
-The value of a (growing) perpetuity sits one period before its first payment. (The official answer key had divided by $1.08^{13}$ — the slides confirm 254,152.81 and 77,568.3.)
+The value of a (growing) perpetuity sits one period before its first payment. (The first official answer key had divided by $1.08^{13}$; the corrected key of 7 Dec 2026 and the slides both give 254,152.81 and 77,568.3.)
 
 **Finance is counting dollars.** A mortgage (monthly payments), a company (future profits) and a bond (interest, then the money back) are all streams of dated payments, valued the same way. Bonds are the simplest stream with a market price.
 
@@ -1149,6 +1148,121 @@ quiz:[
 {q:R`Safe 5 vs 0 or 10 at 50% each. Which statement fits the lecture?`, opts:[R`Both choices are rational; most people take the safe 5`,R`Only the gamble is rational because EV is equal`,R`Only the safe 5 is rational`,R`Neither is rational without a utility function`], correct:0, exp:R`Same EV. Prescriptively both are rational; descriptively most people are risk-averse.`},
 {q:R`Who gives you α in a Hurwicz exam task?`, opts:[R`The exam — it is always given`,R`You estimate it from the matrix`,R`It is always 0.5`,R`It equals the probability of the best state`], correct:0, exp:R`In the exam α is given. In practice it is estimated from past decisions.`},
 {q:R`Which is the first step of every decision-theory exam task?`, opts:[R`Build the outcome matrix from the story`,R`Compute expected values`,R`Choose α`,R`Draw a decision tree`], correct:0, exp:R`Story → matrix (actions × states), then cross out dominated actions.`}
+]},
+/* ------------------------------------------------------------ CLASS 12: PROBLEM SOLVING 2 ------------------------------------------------------------ */
+// "New Slides Class12.pdf" from Canvas (4 Dec 2026, 48 slides): every exam question type with new problems and full solutions. Added 7 Dec 2026.
+{id:'dt-c12', ch:12, title:'Problem Solving: Every Exam Question Type', date:'Class 12 (4 Dec)', drills:['pvadd','perp','mort','proj','irr','fwd','bond','dur','port','capm','dec'],
+examWeight:'Karapandža\'s own map of the exam: which question types came in 2012–2025, where the 90 points sit (FT 2025: Q12 decision theory 25, Q6 project NPV 13, Q5 bond 11, Q8 portfolio 11 = 60 of 90), plus a new practice problem with full solution for every type. Solve each problem on paper first, then compare.',
+summary:R`**Source:** "New Slides Class12.pdf" (Problem Solving Session 2, 4 Dec 2026). The announcement said the class covers "very relevant exam problems".
+
+**The same questions come back every year** (exams 2012, 2016–2019, Mock, 2024, 2025)
+- Asked in 8 of 8 :: project cash flows / NPV (Q6) · real, nominal, compounding (Q7) · portfolio weights, E(r), σ (Q8)
+- Asked in 7 of 8 :: PV adds up (Q1) · forward rate (Q3) · Treasury bond with spot rates (Q5) · duration · CAPM / beta
+- Asked in 6 of 8 :: mortgage (Q4) · decision theory (last question)
+- Asked in 5 of 8 :: perpetuity (Q2) · IRR in 3 of 8
+
+**Where the 90 points are (FT 2025):** Q12 decision theory 25 · Q6 project NPV 13 · Q5 bond 11 · Q8 portfolio 11 · Q3 forward 6 · Q2, Q4, Q7, Q11 4 each · Q9 CAPM 3 · Q10 duration 3 · Q1 2. The four long questions are 60 of 90 points, and every correct step earns partial points.
+
+**Six habits that earn points**
+- 1 point ≈ 1 minute :: start with what you know, come back to the rest
+- Formula first :: then the numbers, so every correct step earns partial points
+- Timeline :: for every cash-flow question (the exam rules ask for it)
+- Decimals :: keep 4 to 6 in between, round only the final answer
+- Units :: years or %, the compounding, € or $
+- Sanity check :: price below face if the coupon is below the rates; σ of a portfolio below the average σ
+
+**Q1 · PV adds up (new, 2 P).** A has PV €700 (arrives in 4 years), B has PV −€250 (arrives in 2 years), r = 5%. PV of A + B = 700 − 250 = **€450**. Trap: discounting values that are already in today's euros (700/1.05⁴ − 250/1.05² = 349.13). Variant: PV of €1 in 6 years is 0.79 → €500 today grows to 500 ÷ 0.79 = 632.91, not 500 × 0.79.
+
+**Q2 · Perpetuity starting today (new, 4 P).** €2,000 per month forever, first payment **today**, 4.2% nominal annual compounded monthly. r = 4.2%/12 = 0.35%. $PV = C + C/r = 2{,}000 + 2{,}000/0.0035 = 2{,}000 + 571{,}428.57 =$ **€573,428.57**. Traps: forgetting today's payment (571,428.57); a yearly rate with a monthly payment.
+
+**Q4 · Mortgage with an effective rate (new, 4 P).** €300,000, 25 years, monthly, first payment in one month, **effective** annual 4.5%. $r = 1.045^{1/12} - 1 = 0.003675$; annuity factor $1/r - 1/(r(1+r)^{300}) = 181.5793$; C = 300,000 / 181.5793 = **€1,652.17**. Trap: 4.5%/12 treats an effective rate like a nominal one (€1,667.50).
+
+**Q6 · Wind farm (new, 15 P).** Cost €3,400,000 today; nothing in years 1–2; year 3 €150,000, +10% a year until year 8 (241,576.50); from year 9 constant in real terms = +2% inflation forever (year 9: 246,408.03). Cost of capital 7.2% nominal, monthly.
+- b) effective rate :: $(1 + 0.072/12)^{12} - 1 =$ **7.4424%**
+- c) years 3–8 :: growing annuity, C = 150,000, g = 10%, T = 6. $\frac{150{,}000}{0.074424 - 0.10}\left(1 - \left(\frac{1.10}{1.074424}\right)^6\right) \approx 889{,}118.18$ = value in **year 2** → ÷ 1.074424² = **770,207.87**. The formula works with r < g for an annuity
+- d) year 9 on :: growing perpetuity $246{,}408.03/(0.074424 - 0.02) \approx 4{,}527{,}547.97$ = value in **year 8** → ÷ 1.074424⁸ = **2,549,511.12**. Trap: dividing by 1.074424⁹, the year of the first payment. The slide says the posted 2025 solution made exactly this mistake (now corrected on Canvas)
+- e) NPV :: −3,400,000 + 770,207.87 + 2,549,511.12 = **−80,281.01 < 0 → do not build**. With 7.2% instead of 7.4424% the NPV is +96,985 ("build"): the compounding convention decides
+- f) real check :: real rate 1.074424/1.02 − 1 = 5.3357%; year-9 payment in today's euros 246,408.03/1.02⁹ = 206,183.22; perpetuity (g = 0) 206,183.22/0.053357, discounted 8 years at the real rate → 2,549,511.12 = d) ✓. Nominal cash flows with the nominal rate, real with the real rate: same value
+- Rule :: add only values of the same date
+
+**Q11 · IRR with two payments (new, 4 P).** −1,000 today, +600 in years 1 and 2, cost of capital 10%. With x = 1 + IRR: 1,000x² − 600x − 600 = 0 → x = (600 + √(600² + 4·1,000·600))/2,000 = 1.1307 → **IRR 13.07% > 10% → invest**. Check: NPV at 10% = −1,000 + 545.45 + 495.87 = +41.32. Trap: (600 + 600)/1,000 − 1 = 20% ignores timing.
+
+**Q3 · Forward rates from three conventions (new, 14 P).** 1 year 3.60% effective · 2 years 3.90% nominal semiannual · 3 years 4.10% continuous.
+- a) growth factors :: 1.036000 · (1 + 0.039/2)⁴ = 1.080311 · e^(3·0.041) = 1.130884. First money, then rates
+- b) f(1,2) :: 1.080311/1.036 = 1.042772 → **4.2772%** effective
+- c) f(2,3) :: 1.130884/1.080311 = 1.046813 → **4.6813%** effective · semiannual 2·(1.046813^(1/2) − 1) = 4.6278% · continuous ln 1.046813 = 4.5751%. Trap: treating all quotes as effective → 4.50%
+- d) loan 4.60% nominal monthly :: effective (1 + 0.046/12)¹² − 1 = 4.6982% > 4.6813% → **more expensive**, although the quote looks lower
+- e) lock in today :: invest 0.9257 for 2 years (pays 1.0000 in year 2) and borrow 0.9257 for 3 years (repay 1.0468 in year 3) → net: get 1 in year 2, pay 1.0468 in year 3 = loan at the forward rate
+
+**Q5 · Bond, forward rate, par coupon (new, 14 P).** Spot rates (nominal, semiannual): 1Y 4.59% · 2Y 4.63% · 3Y 4.67% · 5Y 4.69%; 4Y missing → average of neighbours **4.68%**. Bond: face $1,000, 4% annual coupon, 4 years.
+- b) price :: discount factors (1 + r/2)^(2t): 1.046427 · 1.095865 · 1.148537 · 1.203271 → 38.23 + 36.50 + 34.83 + 864.31 = **$973.87**
+- c) f(3,4) :: (1.203271/1.148537) = 1.047655 → (1 + f/2) = 1.023550 → **4.7100%** nominal semiannual; 1,040/(1.023550² · 1.148537) = 864.31 = PV of the last payment ✓
+- d) par coupon :: $c = (1 - 0.831068)/3.569895 =$ **4.7321%**; the coupon 4% is lower, so the price in b) is below $1,000
+- e) (1 + r·t/2)^t is impossible: the exponent must count half-years (2t); it gives $1,062.73, above par although the coupon is below every rate
+
+**Q10 · Duration of a semiannual note (new, 10 P).** 3 years, face $1,000, 6% coupon semiannual, YTM 5% (semiannual) → 2.5% per half-year, 6 periods.
+- a) price :: **$1,027.54** (above face: coupon 6% > yield 5%)
+- b) duration :: Σ k·PV = 5,740.24 → D = 5,740.24/1,027.54 = 5.5864 half-years = **2.79 years**
+- c) modified :: 2.7932/1.025 = 2.7251 → yield +0.5% → −1.3625% → ≈ 1,013.54. Forgetting ÷ 2 doubles the change
+- d) exact :: at 2.75% per half-year $1,013.66 (−1.3513%): duration is a good guide for small changes
+- e) a 3-year zero has duration 3 > 2.79 → it reacts more (coupons pay money back early)
+
+**Q8 · Three stocks and T-bills (new, 16 P).** T-bills 3%. Rheinland Solar 1.2 bn shares × €50, E(r) 12%, σ 28% · Isar Pharma 800 m × €90, 8%, 18% · Elbe Logistics 2.0 bn × €24, 15%, 35%. Correlations R–I 0.3, R–E 0.6, I–E 0.2.
+- a) weights :: 60 + 72 + 48 = 180 bn → 33.33% · 40.00% · 26.67%. Keep one unit: 800 million = 0.8 billion
+- b) E(r) :: 0.3333·12% + 0.40·8% + 0.2667·15% = **11.20%**
+- c) σ :: sum of the 9 cells w·w·ρ·σ·σ = 0.0398 → **19.94%**
+- d) all ρ = 1 :: weighted average of σ = **25.87%**; correlations below 1 cut the risk to 19.94% at the same return = diversification
+- e) same risk as Isar (18%) :: x = 18%/19.94% = 0.9025 → 90.25% portfolio, 9.75% T-bills; E = 3% + 0.9025·(11.20% − 3%) = **10.40%** > 8% → Isar alone is dominated
+
+**Q9 · CAPM for a portfolio (new, 3 P).** r_f 3%, E(r_m) 8%, β_A 1.4, β_B 0.6, half each. β_P = 0.5·1.4 + 0.5·0.6 = 1.0 → r = 3% + 1.0·(8% − 3%) = **8%**. Trap: 3% + 1.0·8% = 11% (8% is the market return, not the premium).
+
+**Q12 · Decision theory: five steps, every time** (24 to 30 points, always the last question)
+- 1. Rows and columns :: rows = alternatives, columns = states (with probabilities if given)
+- 2. Translate the text :: every cell is **final wealth W**, not a return or profit. Most points are lost here: read every number twice
+- 3. Dominance :: never better and at least once worse → delete. Best in every state = dominant → every rule picks it
+- 4. Without probabilities :: maximin, maximax, Hurwicz H = α·best + (1 − α)·worst (α = weight on the best), Laplace = simple average
+- 5. With probabilities :: E(W) and E(U(W)); concave U such as √W = risk-averse
+
+**Example 1 · Festival stand (15 P).** Savings €2,000, stand fee €600; rain 30% / cloudy 40% / sun 30%. Cups (margin €2.50): 900 / 600 / 250; cones (margin €2): 100 / 500 / 1,100.
+- Matrix W :: A hot drinks 3,650 / 2,900 / 2,025 · B ice cream 1,600 / 2,400 / 3,600 · C both shared (80%, freezer 150) 3,210 / 3,250 / 3,510 · D both + terrace (400) + freezer, rain +20% cups 3,750 / 3,350 / 3,675 · E sublet 2,900 / 2,900 / 2,900
+- Result :: **D is dominant** → wins every rule (maximin 3,350 · maximax 3,750 · Hurwicz α 0.6 3,590 · Laplace 3,591.67 · EV 3,567.5 · E(√W) 59.71). Still write one line per rule
+
+**Example 2 · €100,000 for one year (25 P).** Recession 25% / normal 40% / boom 35%, W in € thousand.
+- Matrix :: Equity ETF 80 / 109 / 126 · Bund fund 104 / 102.5 / 101.5 · Gold 110 / 105 / 98 · Real-estate fund 95 / 112 / 111 · Savings certificate 101 / 101 / 101 (2% minus €1,000 fee)
+- Dominance :: savings certificate dominated by the Bund fund → remove. Gold is **not** dominated (worse in a boom)
+- Rules :: maximin **Bund fund** (101.5) · maximax **Equity ETF** (126) · Hurwicz α = 0.5 **Gold** (104 vs real estate 103.5) · Laplace **Real estate** (106) — Hurwicz ignores the normal year, where real estate is far ahead
+- EV vs EU :: EV picks the **ETF** (107.7 vs 107.4); E(√W) picks **real estate** (10.3574 vs 10.3409), because √W is concave: the ETF's 80 in a recession hurts more than its 126 helps
+
+**Example 3 · E-bikes (25 P).** Lease €600 per bike, each rented bike earns €1,000; demand 100 / 200 / 300 / 400 (20 / 40 / 30 / 10%); wealth €200,000. Flexible: up to 200 bikes, €750 per rented bike + €10,000 fixed.
+- Formula :: lease b → W = 200 + 1.0·min(b, d) − 0.6·b; flexible → W = 200 + 0.25·min(d, 200) − 10 (€ thousand)
+- Matrix :: lease 100 240 / 240 / 240 / 240 · lease 200 180 / 280 / 280 / 280 · lease 300 120 / 220 / 320 / 320 · lease 400 60 / 160 / 260 / 360 · flexible 215 / 240 / 240 / 240 → **flexible dominated by lease 100**
+- Rules :: maximin **lease 100** · maximax **lease 400** · Hurwicz α = 0.7 **lease 400** (270) · Laplace **lease 200** (255; lease 400 is worst with 210) · EV **lease 200** (260) · E(√W) **lease 200** (16.07)
+
+**Summary of the three examples:** a dominant alternative wins every rule; remove dominated ones first; Hurwicz looks at two outcomes, Laplace and the expected value at all of them.`,
+cards:[
+{q:R`Which question types came in 8 of 8 exams?`, a:R`Project cash flows / NPV, real vs nominal rates and compounding, and the three-stock portfolio (weights, E(r), σ).`},
+{q:R`Perpetuity with the first payment today`, a:R`$PV = C + C/r$. With a monthly payment use the monthly rate (nominal ÷ 12).`},
+{q:R`Mortgage quoted as an effective annual rate`, a:R`Monthly rate $= (1 + r_{eff})^{1/12} - 1$, not $r_{eff}/12$.`},
+{q:R`Where does the value of a growing annuity or perpetuity land?`, a:R`One period before the first payment (wind farm: annuity from year 3 → year 2; perpetuity from year 9 → year 8).`},
+{q:R`Forward rate from mixed conventions`, a:R`Turn every quote into a growth factor first, then take the ratio: $1 + f = G_{t+1}/G_t$. Express it in any convention afterwards.`},
+{q:R`Par coupon`, a:R`The coupon that makes price = face: $c = (1 - d_T)/\sum d_t$ with the discount factors $d_t$.`},
+{q:R`Modified duration, semiannual`, a:R`D in half-years ÷ 2 = D in years; $D_{mod} = D/(1 + y/2)$. % price change ≈ −D_mod × Δy.`},
+{q:R`Mixing a portfolio with T-bills to a target σ`, a:R`$x = \sigma_{target}/\sigma_P$; $E = r_f + x(E_P - r_f)$. The rest goes into T-bills.`},
+{q:R`Decision theory: the five steps`, a:R`Matrix (rows alternatives, columns states) → cells in final wealth W → dominance → maximin, maximax, Hurwicz, Laplace → EV and E(U).`},
+{q:R`Why can Hurwicz and Laplace pick different alternatives?`, a:R`Hurwicz uses only the best and the worst outcome; Laplace averages all states (including the middle ones).`}
+],
+quiz:[
+{q:R`A has PV €700 (in 4 years), B has PV −€250 (in 2 years), r = 5%. PV of A and B together?`, opts:[R`€450`,R`€349.13`,R`€950`,R`It needs the cash flows themselves`], correct:0, exp:R`Present values are already in today's euros: just add them. 349.13 discounts them a second time.`},
+{q:R`€2,000 every month forever, first payment today, 4.2% nominal annual compounded monthly. PV?`, opts:[R`€573,428.57`,R`€571,428.57`,R`€47,619.05`,R`€49,619.05`], correct:0, exp:R`r = 0.35% per month. PV = 2,000 + 2,000/0.0035 = 573,428.57. 571,428.57 forgets today's payment.`},
+{q:R`€300,000 mortgage, 25 years, monthly, effective annual rate 4.5%. Monthly payment?`, opts:[R`€1,652.17`,R`€1,667.50`,R`€1,125.00`,R`None of the above`], correct:0, exp:R`r = 1.045^(1/12) − 1 = 0.003675, annuity factor 181.5793 → 1,652.17. 1,667.50 uses 4.5%/12.`},
+{q:R`−€1,000 today, +€600 in years 1 and 2, cost of capital 10%. IRR and decision?`, opts:[R`13.07%, invest`,R`13.07%, do not invest`,R`20%, invest`,R`10%, indifferent`], correct:0, exp:R`1,000x² − 600x − 600 = 0 → x = 1.1307. 13.07% > 10% → invest (NPV at 10% = +41.32).`},
+{q:R`r_f = 3%, market 8%, β 1.4 and 0.6, half in each. CAPM expected return?`, opts:[R`8.0%`,R`11.0%`,R`5.0%`,R`10.0%`], correct:0, exp:R`β_P = 1.0 → 3% + 1.0 × 5% = 8%. 11% adds the market return instead of the premium.`},
+{q:R`Wind farm: growing perpetuity with first payment in year 9. To which year does C/(r − g) take you?`, opts:[R`Year 8`,R`Year 9`,R`Year 0`,R`Year 10`], correct:0, exp:R`One period before the first payment. Then discount 8 years. The old FT 2025 key made the 9-instead-of-8 mistake.`},
+{q:R`Wind farm NPV is −80,281 at 7.4424% but +96,985 at 7.2%. What is the lesson?`, opts:[R`Convert the nominal monthly rate to the effective annual rate before discounting annual cash flows`,R`Always use the lower rate`,R`The NPV rule fails for long projects`,R`Use the real rate for nominal cash flows`], correct:0, exp:R`Annual cash flows need an annual effective rate: (1 + 0.072/12)^12 − 1 = 7.4424%.`},
+{q:R`A 2-to-3-year loan at 4.60% nominal monthly vs a forward rate of 4.6813% effective. Cheaper?`, opts:[R`No: 4.6982% effective, more expensive`,R`Yes: 4.60% < 4.6813%`,R`Same price`,R`Cannot be compared`], correct:0, exp:R`(1 + 0.046/12)^12 − 1 = 4.6982% > 4.6813%. Compare rates only in the same convention.`},
+{q:R`Three stocks: σ with all correlations 1 is 25.87%, with the real correlations 19.94%. What does the gap show?`, opts:[R`Diversification: same expected return, less risk`,R`The weights are wrong`,R`The portfolio has more risk than its stocks`,R`CAPM does not hold`], correct:0, exp:R`With ρ = 1, σ is the weighted average of the σ. Correlations below 1 cut the risk.`},
+{q:R`Example 2: EV picks the equity ETF, E(√W) picks the real-estate fund. Why?`, opts:[R`√W is concave: the ETF's bad recession outcome hurts more than its boom helps`,R`The probabilities differ between the two rules`,R`EV ignores the boom`,R`√W is risk-seeking`], correct:0, exp:R`Concave utility = risk aversion. EV is risk-neutral.`},
+{q:R`E-bikes: flexible 215 / 240 / 240 / 240 vs lease 100 240 / 240 / 240 / 240. What is flexible?`, opts:[R`Dominated: equal in three states, worse in one`,R`Not dominated, because it is equal in three states`,R`Dominant`,R`Only dominated under Laplace`], correct:0, exp:R`At least as good everywhere and better once is enough for dominance.`}
 ]},
 /* ------------------------------------------------------------ OLDER PRACTICE EXAMS ------------------------------------------------------------ */
 // MockupExam (1).pdf and exam2012 (1).pdf from Canvas (online since July 2026) — older exam layout, worked solutions recomputed; key errors flagged.
